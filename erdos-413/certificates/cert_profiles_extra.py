@@ -1,6 +1,8 @@
 # Extra profiles checked with the cost table of cert_graded.py (run from this folder).
 # Importing cert_graded executes all of its assertions first (about one to two minutes).
 # Found by an AI review agent on 30 December 2026; not part of Codex's certificate.
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fractions import Fraction as F
 from cert_graded import charge, fixed, U
 

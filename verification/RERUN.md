@@ -53,19 +53,19 @@ The first three files are Codex's code exactly as printed in its replies (the on
 ## #414
 
 ```
-$ ./h1s 3 100000   (run in three pieces)
+$ ./h1s LO HI   (several overlapping runs covering k = 3 … 99,999; rows matched by k)
 ```
 All 99,997 rows (k = 3 … 99,999) are identical to `erdos-414/data/erdos414_rivers_k3_to_99999.csv`.
 
 ```
-$ ./hc 30000 35000
+$ ./hc 30000 35000 ; ./hc 100000 40000 ; ./hc 300000 40000 ; ./hc 1000000 40000 ; ./hc 3000000 40000
 k0=30000 squares=35000 merged=35000 hits=4424 rate=0.1264 hit*ln=2.785
 k0=100000 squares=40000 merged=40000 hits=4891 rate=0.1223 hit*ln=2.894
 k0=300000 squares=40000 merged=40000 hits=4423 rate=0.1106 hit*ln=2.816
 k0=1000000 squares=40000 merged=40000 hits=4030 rate=0.1008 hit*ln=2.792
 k0=3000000 squares=40000 merged=40000 hits=3867 rate=0.0967 hit*ln=2.886
 ```
-These five windows agree with the table in `erdos-414/README.md`. The two largest windows (K from 10,000,001 and from 30,000,001) were **not** re-run today because the job hit a time limit; their values in the table are from the original run of 30 December and from Codex's independent reproduction.
+These five windows agree with the table in `erdos-414/README.md`. The two largest windows (K from 10,000,001 and from 30,000,001) were **not** re-run today because the job hit a time limit; their values in the table are from the original run of 30 December and from Codex's independent reproduction; the numbers review agent reproduced both counts (3,595 and 1,759) with its own program.
 
 ## Independent reviews
 
@@ -73,6 +73,6 @@ Three separate AI review agents (fresh instances of Claude with no access to the
 
 - `review-proofs.md`: adversarial read of the upper bound, of Theorems G and G′ and of the certificate code.
 - `review-claims.md`: wording, credit, consistency, privacy.
-- `review-numbers.md`: independent recomputation of the numerical claims (if present).
+- `review-numbers.md`: independent recomputation of the numerical claims with the agent's own programs (added in a second commit; it found no wrong number).
 
 The reports describe the repository **before** the corrections they asked for were made. The main changes made in response: credit to Lau for the qualitative form of the graded theorems; credit for the known barrier counts; fuller prior-art note for the upper bound; the false "minimum 43 / optimal from shift 13" side-claims flagged and the stronger profiles added as Claim 5; description of the third-party reproduction of the #414 data made neutral.

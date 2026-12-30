@@ -56,6 +56,7 @@ python3 erdos-413/certificates/cert_tolerance4.py
 python3 erdos-413/certificates/cert_graded.py
 python3 erdos-413/certificates/cert_first_two_shifts.py
 (cd erdos-413/certificates && python3 cert_profiles_extra.py)
+# the certificates use `assert`: do not run them with python3 -O
 
 # barrier counts up to 10^9 (a few minutes; also writes barriers.txt and near.txt in the current folder)
 gcc -O2 -o b erdos-413/code/b.c -lm && ./b 1000000000

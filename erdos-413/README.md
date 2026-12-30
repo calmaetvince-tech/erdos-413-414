@@ -67,7 +67,7 @@ Certified costs (budget is 1):
 | Profile | Block loss | Shifts 1–22 | Tail allowance | Total |
 | --- | --- | --- | --- | --- |
 | G′: 4 for $k\le12$, then 0 | 0.0244 | 0.919049… | $(0.000985…+0.001)/0.77$ | $<0.947$ |
-| G: 4444444 333 22 11, then 0 | 0.0244 | 0.966581… | same | $<0.994$ |
+| G: 4444444 333 22 11, then 0 | 0.0244 | 0.966580… | same | $<0.994$ |
 
 Limits, as certified in the same file, **all under the restriction that every tolerance is at most 4**: zero tolerance from shift 12 does not pass (a lower bound for the cost, with every rounding taken in the method's favour, is 1.044986), and no profile of total tolerance 42 passes on the parameter grid used. Codex's text states these without the restriction ("$K_0=13$ is optimal", "minimum total tolerance 43"); as Claim 5 shows, that is wrong. With tolerances up to 6 on this grid the smallest passing total is 37 (the best profile of total 36 costs 1.0015). The tail $k\ge128$ (allowance 0.001) is bounded by a hand argument in the text, not by a script, and `cert_graded.py` takes the constant 0.77 from `cert_tolerance4.py`. All of these are statements about this proof architecture, not about the true problem.
 

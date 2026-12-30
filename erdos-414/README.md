@@ -43,7 +43,7 @@ A *gate* (or door) of an odd square $K^2$ is an even $j$ with $\tau(K^2-j)=j$, s
 
 Measurement ([`code/hc.c`](code/hc.c)): for each odd $K$ in a window, sieve the last 60,000 integers before $K^2$, run three odd starts, require them to have merged at least 2,000 before $K^2$, and record whether the merged orbit lands on $K^2$.
 
-| $K$ from | odd squares | hits | hits/squares × $\ln K^2$ |
+| $K$ from | odd squares | hits | hits / $\sum 1/\ln K^2$ (window average) |
 | --- | --- | --- | --- |
 | 30,001 | 35,000 | 4,424 | 2.785 |
 | 100,001 | 40,000 | 4,891 | 2.894 |
