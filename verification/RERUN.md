@@ -76,3 +76,19 @@ Three separate AI review agents (fresh instances of Claude with no access to the
 - `review-numbers.md`: independent recomputation of the numerical claims with the agent's own programs (added in a second commit; it found no wrong number).
 
 The reports describe the repository **before** the corrections they asked for were made. The main changes made in response: credit to Lau for the qualitative form of the graded theorems; credit for the known barrier counts; fuller prior-art note for the upper bound; the false "minimum 43 / optimal from shift 13" side-claims flagged and the stronger profiles added as Claim 5; description of the third-party reproduction of the #414 data made neutral.
+
+## Round 2 (evening of 30 December 2026)
+
+```
+$ cd erdos-413/certificates/round2
+$ python3 frontier.py     # exit 0; output identical to Codex's reported output
+$ python3 lower.py        # exit 0; factors 0.978244 (t=0) ... 0.476077 (t=0.175), 0 from t=0.2
+$ python3 allocation.py   # exit 0; total 36; 'permute 10 6 932527031453'; 'residues 12 5 978023847734 (0, 1, 3, 2)'
+$ python3 allocation.py --rebuild   # exit 0; embedded table equals frontier.py's table
+$ python3 signed.py       # exit 0; 551670401372 518498640 551151902732; comparison checks pass
+$ python3 dual.py         # exit 0; 14 lower bounds, minimum 1125691069465
+$ python3 extra_profiles_round2.py   # exit 0; R' with residues (0,1,4,3): 917700668897
+```
+Full outputs are stored next to the scripts as `output_*.txt`. All scripts rely on `assert`; do not run them with `python3 -O`.
+
+Two further AI review agents examined this round before it was added: `review-round2-proofs.md` (adversarial read of the new arguments; no logical error found; several unargued steps supplied; section 2.3 judged a sketch) and `review-round2-code.md` (independent recomputation of every printed number; no unsupported number found). Neither is a substitute for review by a mathematician.

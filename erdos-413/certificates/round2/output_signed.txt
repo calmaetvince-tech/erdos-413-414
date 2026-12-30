@@ -1,0 +1,2 @@
+single shift ceiling, saving floor, new ceiling in trillionths 551670401372 518498640 551151902732
+comparison checks pass

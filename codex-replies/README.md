@@ -17,6 +17,7 @@ These are the replies of Codex (OpenAI) to prompts prepared by Alexios Tsakalis 
 | `413-04-relaxed-barriers-c6-and-414-verification.txt` | Relaxed barriers with tolerance 6; reproduction of the #414 hit counts |
 | `413-05-tolerance-4.txt` | **Tolerance 4** with certificate |
 | `413-06-graded-barriers-and-joint-survival.txt` | **Graded barriers (Theorems G, G′)** with certificate; withdrawal of the tolerance-3 obstruction |
+| `413-07-corrected-frontier-reallocation-shift5.txt` | Accepts correction 5 below; **Theorems R, R′ (exact from shift 6, from shift 5)**, total tolerance 36, lower population factor, signed correction, new obstruction for tolerance 3. Links to Codex's local files were replaced by the file names; nothing else was changed |
 
 ## Corrections that later files make to earlier ones
 
@@ -30,6 +31,8 @@ Read the files with these in mind.
 5. **Optimality side-claims in 413-06 (found in review, not corrected by Codex).** 413-06 sections 1, 5.2, 6 and 18 say that total tolerance 43 is the minimum and that exact inequalities from shift 13 are optimal for its architecture. Its search only tried tolerances up to 4. With tolerances 5 and 6 the same cost table passes stronger profiles (see `erdos-413/README.md`, Claim 5). Theorems G and G′ themselves are not affected.
 6. **Consequence of correction 2.** The rows of 413-05 that record "PROVED failure" at tolerances 1 and 2 rest on the withdrawn obstruction and should be read as "not achieved".
 7. **Other self-corrections inside the #414 files and 413-02.** The #414 replies revise their own earlier models and statements in several places (for example in 414-02, 414-04, 414-05 and 414-07); when two files disagree, the later one is the intended reading.
+
+8. **Notes on 413-07 from the round-2 reviews.** (a) The assignment list in its section 5.2 is slot → shift; read the other way it fails. (b) "Minimum 37 / true original frontier" in sections 1 and 1.3 is an artefact of two rounded constants: total 36 already passes in the original schedule with tight constants. (c) Its section 2.3 is a sketch with an unargued step. (d) It says the `--rebuild` cross-check of `allocation.py` was not executed; it was executed for this repository and passes. (e) Its `alloc` output as first received was truncated; the full output is in `erdos-413/certificates/round2/output_allocation.txt`.
 
 The replies also contain Codex's judgments about other people's manuscripts (what they prove, how they were produced). These are Codex's unverified readings, not statements of fact by the author.
 

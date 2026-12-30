@@ -71,9 +71,36 @@ Certified costs (budget is 1):
 
 Limits, as certified in the same file, **all under the restriction that every tolerance is at most 4**: zero tolerance from shift 12 does not pass (a lower bound for the cost, with every rounding taken in the method's favour, is 1.044986), and no profile of total tolerance 42 passes on the parameter grid used. Codex's text states these without the restriction ("$K_0=13$ is optimal", "minimum total tolerance 43"); as Claim 5 shows, that is wrong. With tolerances up to 6 on this grid the smallest passing total is 37 (the best profile of total 36 costs 1.0015). The tail $k\ge128$ (allowance 0.001) is bounded by a hand argument in the text, not by a script, and `cert_graded.py` takes the constant 0.77 from `cert_tolerance4.py`. All of these are statements about this proof architecture, not about the true problem.
 
+## 3b. Round 2: exact inequalities from shift 5
+
+Source: [`../codex-replies/413-07-corrected-frontier-reallocation-shift5.txt`](../codex-replies/413-07-corrected-frontier-reallocation-shift5.txt); scripts and their outputs in [`certificates/round2/`](certificates/round2/); reviews in `../verification/review-round2-proofs.md` and `review-round2-code.md`. **This round has had one adversarial AI read and one AI code audit, and no human review.**
+
+Two changes to the construction of sections 2–3:
+
+1. *Re-assigning the roughness exponents.* The block sieve only uses **how many** shifts are forbidden in each block, not which. So the strongest cutoffs can be given to the shifts with zero tolerance instead of to shifts 1–5. The cost of putting shift $k$ in slot $i$ is the table entry $Q(\mathrm{block}(i),h_k)$, and the best assignment is a minimum-cost matching (exact Hungarian algorithm with a dual certificate in `allocation.py`).
+2. *Changing the residues of $n$ modulo 2, 3, 5, 7* (keeping $p\mid n$ for $11\le p\le w$), which changes how many small primes divide each $n-k$.
+
+**Theorem R.** At least $X\exp(-(\tfrac14+o(1))L^2)$ integers $n\le X$ satisfy $\omega(n-k)\le k+10$ for $1\le k\le5$ and $\omega(n-k)\le k$ for every $6\le k<n$. (Change 1 only; certified cost $<0.9326$, and $<0.9352$ with the original block loss.)
+
+**Theorem R′.** At least $X\exp(-(\tfrac14+o(1))L^2)$ integers $n\le X$ satisfy
+
+$$\omega(n-k)\le\begin{cases}k+12,&1\le k\le4,\\k,&5\le k<n.\end{cases}$$
+
+(Both changes. With $n\equiv0,1,3,2$ mod $2,3,5,7$: cost $<0.9781$. With $n\equiv0,1,4,3$, found by the code reviewer: cost $<0.9178$; see `extra_profiles_round2.py`.) In Codex's text the list "8, 9, 6, 7, 5, 10, 11, 13, 12, 1, 2, …" is the map **slot → shift**: the five strongest slots go to shifts 8, 9, 6, 7, 5.
+
+**Total tolerance 36.** The profile $5,5,4,4,3,4,3,2,2,2,1,1$, then 0 from $k=13$, passes (cost $<0.99890$ with re-optimised Bonferroni orders, which use 35.99985 of the budget 36). The proof reviewer notes that it already passes with the original orders once two rounded constants are tightened, so "37" in section 3 was an artefact of rounding, and that total 35 fails clearly in the original ordering.
+
+**Limits of the method (not of the problem).** Exact inequalities from shift 4 cannot pass at top exponent $1/36$ with single-subset charges added up, for any residue class (`allocation.py`, last two assertions). Uniform tolerance 3 costs more than 1.1256 for every schedule in the family of section 7.1 of the text: ratio $q=39/25$, $W\mid n$, any top exponent, any nested choice of protected shifts, any even orders (`dual.py`). Other ratios, other residues, signed majorants and joint-survival arguments are not covered. Statements of the form "smallest $K_0$ for cap $C$" in the tables of the text are "first passing on the grid", not proved minima, except $K_0=10$ (original order), 6 ($W\mid n$) and 5 (any residues).
+
+**A signed improvement.** A lower bound for the population with a forced divisor up to $X^{0.175}$ (`lower.py`) makes one negative correction term usable; it lowers the single-shift charge at $h=5$ from 0.551670 to 0.551152 (`signed.py`). Correct but far too small to matter yet.
+
+**Sketch: an explicit logarithmic bound.** Codex outlines a proof that $\omega(n-k)\le16\log(k+1)$ for all $1\le k<n$ holds for infinitely many $n$ (compare Lau's $\Omega(N-j)\le C\log j$ with unspecified $C$; this is for $\omega$ only and is not an extraction of Lau's constant). The arithmetic is checked; the proof reviewer found that the error terms need the prime number theorem with a de la Vallée Poussin error term rather than Mertens, and that uniformity in the large shifts is not argued. **Treat as a sketch.**
+
+Things the reviewers had to supply that the text does not argue: why the fixed allowance for $k\ge128$ survives the change of residues ($s(k)\le\log_2k+4$), the range $H<k\le L^2$ with the new residues, and the meaning of "compatible" forced divisors. See the round-2 proof review.
+
 ## 4. What is open
 
-- **Tolerance 3 (uniform).** Open. An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.
+- **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.
 - **Multiplying survival probabilities** instead of adding failure probabilities (the union bound). Heuristically the gain is large (for uniform tolerance 3 the first 22 failure bounds sum to 1.79 but the product of survivals is about 0.095). Not proved: near-independence of two shifts is proved only in the independent-residue model, and the transfer to actual integers is open.
 - **Tolerance 0**, i.e. Erdős's question. Untouched. Already the first two shifts together require $n-1$ to be a prime power and $\omega(n-2)\le2$ simultaneously, which is beyond what sieve methods are known to give (the parity problem).
 
