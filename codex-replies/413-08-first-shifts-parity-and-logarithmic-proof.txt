@@ -1,0 +1,1052 @@
+Erdős #413 — the first shifts, parity, and a repaired logarithmic proof
+PROVED — I can repair the logarithmic theorem. I found a simpler construction that avoids the disputed uniform Selberg estimate altogether. The replacement uses a common Brun-sieve budget, the prime number theorem with a classical error term, and explicit uniform CRT estimates.
+
+PROVED — the parity barrier is substantially farther away than the current \(K_0=5\) limitation. Generalized Chen already reaches the first-two-shift profile \((0,1)\) in isolation. There are also rigorous results prescribing small factor counts and their parities at consecutive integers.
+
+OPEN — I cannot combine those results with the entire \(R'\) population. I found both a concrete congruence obstruction in the published progressions and a more fundamental distribution problem after removing that obstruction.
+
+There is an important literature update, too. The premise that only logarithmically averaged results see two-point parity needs revision in light of several recent preprints. I distinguish their stated results from established results used in my proofs.
+Principal findings
+Question	Finding	Status
+Can shifts 1 and 2 reach tolerances \((0,1)\)?	Yes, in isolation, by generalized Chen	PROVED
+Can consecutive integers have prescribed small \(\Omega\) values and parities?	Yes, by GGPY	PROVED
+Can all four initial shifts be handled simultaneously by an almost-prime theorem?	Yes, with substantially weaker individual bounds	PROVED
+Can these theorems be imported into \(R'\)?	No valid intersection argument identified	OPEN
+Can full-density Chowla estimates detect the \(R'\) population?	Their current error scales are insufficient	PROVED as a comparison of bounds
+Is there meaningful bilinear structure?	Yes, but the necessary cancellation is missing	PROVED / OPEN
+Can parity improve one fixed factor-count bound?	Yes for a two-shift relaxation, with qualifications	PROVED
+Can it improve the published all-shift tolerance profile?	No such deduction obtained	OPEN
+Is \(\omega(n-k)\le16\log(k+1)\) provable?	Yes, with a replacement argument	PROVED
+Deliverables
+- Complete replacement proof of the logarithmic theorem (`logarithmic-proof.md`)
+- Executed exact-arithmetic Python checks (`round3_checks.py`)
+I did not change the public repository.
+1. Where is the real wall?
+1.1 The actual arithmetic requirements
+PROVED. For the first four shifts, the exact barrier conditions are
+\[
+\begin{aligned}
+\omega(n-1)&\le1,\\
+\omega(n-2)&\le2,\\
+\omega(n-3)&\le3,\\
+\omega(n-4)&\le4.
+\end{aligned}
+\]
+Consider the progression \(n=72m\). Then
+\[
+\begin{array}{c|c|c}
+k&n-k&\text{residual target}\\ \hline
+1&72m-1&\omega(72m-1)\le1\\
+2&2(36m-1)&\omega(36m-1)\le1\\
+3&3(24m-1)&\omega(24m-1)\le2\\
+4&4(18m-1)&\omega(18m-1)\le3
+\end{array}
+\]
+The displayed residual targets are sufficient and, here, equivalent because the residual factors are coprime to their displayed fixed factors.
+
+The four residual linear forms are admissible:
+- Modulo 2 and 3, they are all nonzero.
+- For every prime \(p\ge5\), they exclude at most four residue classes.
+Thus a useful stronger sufficient target is
+\[
+\boxed{(P_1,P_1,P_2,P_3)}
+\]
+for these residual forms, where \(P_r\) denotes an integer with at most \(r\) prime factors counted with multiplicity.
+
+The first two forms are particularly revealing. Writing \(q=36m-1\), they are
+\[
+q,\qquad 2q+1.
+\]
+Requiring both to be prime is a Sophie Germain-type prime-pair problem.
+
+PROVED. This precisely identifies a parity-sensitive subproblem in a natural admissible subfamily.
+
+OPEN. It does not prove that the original barrier problem is equivalent to the Sophie Germain conjecture. The original problem permits prime powers, and does not require this particular progression.
+1.2 What the classical parity problem actually says
+PROVED. Classical combinatorial sieve information, consisting of divisibility densities and sufficiently good remainder estimates, can be compatible with sequences having radically different distributions of the parity of \(\Omega\).
+
+The standard conceptual example compares weights involving
+\[
+1+\lambda(m)
+\qquad\text{and}\qquad
+1-\lambda(m),
+\]
+where
+\[
+\lambda(m)=(-1)^{\Omega(m)}.
+\]
+One weight vanishes on integers having an odd number of prime factors and the other vanishes on integers having an even number.
+
+For a fixed divisor \(d\),
+\[
+\sum_{\substack{m\le X\\d\mid m}}\lambda(m)
+=
+\lambda(d)\sum_{j\le X/d}\lambda(j).
+\]
+The prime number theorem makes this smaller than \(X/d\) by a factor tending to zero when \(X/d\to\infty\).
+
+Thus the local divisibility information alone can fail to distinguish sequences with opposite parity support.
+
+The parity-barrier discussion in [Polymath8b](https://arxiv.org/abs/1407.4897) and the extra bilinear hypothesis in [Friedlander–Iwaniec, Asymptotic sieve for primes](https://arxiv.org/abs/math/9811186) are particularly relevant.
+
+PROVED. The parity problem is a limitation on what follows from particular classes of sieve information.
+
+OPEN. There is no universal theorem that every method called a sieve is incapable of proving a particular tolerance profile. Chen's method, asymptotic sieves, and genuinely bilinear estimates already illustrate why such a blanket assertion would be misleading.
+1.3 Known simultaneous almost-prime results
+A. Chen — the first two shifts
+PROVED. A generalized form of Chen's theorem concerns primes \(p\) satisfying
+\[
+ap+b=cs,
+\]
+where \(s\) has at most two prime factors, under the usual fixed-coefficient coprimality and local conditions.
+
+A convenient published statement is Theorem 6 of García, Luca, Shi and Udell, citing Friedlander–Iwaniec, Theorem 25.11. [Paper, Section 3](https://arxiv.org/pdf/1906.05927).
+
+Take
+\[
+a=1,\qquad b=-1,\qquad c=2.
+\]
+The coefficients are pairwise coprime and \(2\mid abc\).
+
+The theorem supplies primes \(p\) with
+\[
+p-1=2s,\qquad \Omega(s)\le2.
+\]
+Put \(n=p+1\). Then
+\[
+\omega(n-1)=1,
+\]
+and
+\[
+\omega(n-2)=\omega(2s)\le3.
+\]
+Consequently,
+\[
+\boxed{(c_1,c_2)=(0,1)}
+\]
+is unconditionally attainable for infinitely many initial pairs.
+
+The quantitative form gives
+\[
+\#\{n\le X:\omega(n-1)\le1,\;\omega(n-2)\le3\}
+\gg \frac X{\log^2 X}.
+\]
+The reverse orientation is also useful. Apply the same theorem to \(2p+1=s\), and set \(n=2p+2\). This gives
+\[
+\omega(n-1)\le2,\qquad
+\omega(n-2)\le2.
+\]
+Hence
+\[
+\boxed{(c_1,c_2)=(1,0)}
+\]
+is also attainable in isolation.
+
+These are two different populations.
+B. Maynard — three and four linear forms
+PROVED. The relevant unconditional aggregate bounds are
+Number of admissible linear forms	Bound on \(\Omega\) of their product
+2	3
+3	7
+4	11
+Sources:
+- [Maynard, 3-tuples have at most 7 prime factors infinitely often](https://arxiv.org/abs/1205.5021).
+- [Maynard, Almost-prime \(k\)-tuples, Theorem 2.1](https://arxiv.org/pdf/1205.4610).
+- [Lewulis, Variants of the Selberg sieve, and almost prime \(k\)-tuples, Table A](https://arxiv.org/pdf/2203.09432).
+PROVED. Applying the four-form result to the admissible forms in Section 1.1 gives infinitely many \(m\) with
+\[
+\Omega\big((72m-1)(36m-1)(24m-1)(18m-1)\big)\le11.
+\]
+Each residual form exceeds one, so each individually has at most eight prime factors.
+
+It follows that there are infinitely many \(n\) with
+\[
+(\omega(n-1),\ldots,\omega(n-4))
+\le(8,9,9,9).
+\]
+Equivalently, one obtains the first-four tolerance profile
+\[
+\boxed{(7,7,6,5)}.
+\]
+The aggregate formulation is stronger and more informative than these individual worst-case bounds.
+
+PROVED. The aggregate result does not imply the desired asymmetric residual bounds \((1,1,2,3)\), or even \((1,2,2,3)\).
+
+For example, the residual factor-count vector \((4,3,2,2)\) has sum eleven and violates both targets.
+C. GGPY — exact small factor counts
+PROVED. Goldston, Graham, Pintz and Yıldırım establish considerably more information about exact counts at two consecutive integers.
+
+Their Theorems 1 and 2 imply:
+\[
+\Omega(x)=\Omega(x+1)=A
+\]
+infinitely often for every fixed \(A\ge4\), and
+\[
+\omega(x)=\omega(x+1)=A
+\]
+infinitely often for every fixed \(A\ge3\).
+
+Their Theorem 4 also gives consecutive integers sharing exponent pattern
+\[
+\{2,1,1,1\}.
+\]
+Source: [GGPY, Small gaps between almost primes, the parity problem, and some conjectures of Erdős on consecutive integers](https://arxiv.org/pdf/0803.2636).
+
+These results are especially relevant because they demonstrate that prescribing parity and a bounded number of prime factors is sometimes possible simultaneously.
+
+They do not give the barrier's first-two target \((1,2)\).
+1.4 What I expect a more sophisticated sieve to reach
+HEURISTIC. My principal target for the first four shifts would be
+\[
+\boxed{(c_1,c_2,c_3,c_4)=(0,1,0,0)}.
+\]
+In the \(72m\) progression, this would follow from residual factor bounds
+\[
+(P_1,P_2,P_2,P_3).
+\]
+The alternative orientation
+\[
+(1,0,0,0)
+\]
+is equally interesting.
+
+The first target retains one actual prime together with an almost-prime neighbor. It does not explicitly require two simultaneous primes.
+
+However, this is a target, not an established four-dimensional Chen theorem. Requiring two additional small almost-primes simultaneously is a substantial strengthening of the known two-form theorem.
+
+I would rank the targets as follows.
+Profile on shifts 1–4	Assessment
+\((7,7,6,5)\)	PROVED in isolation by the aggregate four-form result
+\((2,2,1,1)\)	HEURISTIC intermediate target
+\((1,1,0,0)\)	HEURISTIC ambitious sieve target
+\((0,1,0,0)\) or \((1,0,0,0)\)	HEURISTIC Chen-level target
+\((0,0,0,0)\)	OPEN, includes a genuine prime-pair obstruction in the natural subfamily
+I do not know a theorem establishing a sharp boundary between the middle three rows.
+1(b). Can we combine these results with \(R'\)?
+1.5 A concrete obstruction in both published progressions
+PROVED. Both of the published residue choices in \(R'\) impose
+\[
+n\equiv1\pmod3.
+\]
+Consequently,
+\[
+3\mid n-1.
+\]
+For sufficiently large \(n\), \(n-1\) cannot be prime.
+
+There is an even sharper observation.
+
+If the exact first-shift inequality holds in either progression, then
+\[
+\omega(n-1)\le1
+\quad\Longrightarrow\quad
+n-1=3^a.
+\]
+Therefore
+\[
+\#\{n\le X:n\equiv1\pmod3,\ \omega(n-1)\le1\}
+\le\frac{\log X}{\log3}.
+\]
+This proves that neither of those progressions can support the desired quantitative lower bound with \(c_1=0\).
+
+Indeed,
+\[
+\log X=o\!\left(Xe^{-(1/4+o(1))L^2}\right).
+\]
+This is an actual arithmetic obstruction, independent of parity or sieve efficiency.
+
+For the reviewer's wider-margin progression,
+\[
+n\equiv(0,1,4,3)\pmod{(2,3,5,7)},
+\]
+the forced small factors are
+Shift	Forced factors
+1	\(3\)
+2	\(2\)
+3	\(7\)
+4	\(2,3,5\)
+Thus the published residue optimization deliberately spends small-prime factors at the initial shifts to save later shifts.
+
+That trade must be reconsidered before importing a prime-producing argument.
+1.6 Why changing the progression is insufficient
+Suppose we redesign the population so that \(n-1\) has no forced small prime divisor.
+
+Let \(\mathcal A_X\) be the resulting population before imposing Chen's conclusion. Write its expected scale as
+\[
+M=X\exp\left(-\left(\frac14+o(1)\right)L^2\right).
+\]
+The ordinary Chen theorem controls a population on the scale \(X/\log^2X\).
+
+PROVED. Knowing that both sets have their respective sizes does not imply that they intersect.
+
+In fact,
+\[
+\frac{M}{X/\log^2 X}
+=
+\exp\left(-\frac14L^2+2L+o(L^2)\right)
+\longrightarrow0.
+\]
+The entire \(R'\)-type population could be contained inside an exceptional set negligible even relative to Chen's population.
+
+The issue is more specific than low density. An adaptation of Chen's proof would need distribution estimates for the prime sequence after imposing the other shift conditions.
+
+A schematic necessary input is control of expressions such as
+\[
+\sum_{d\le D}\alpha_d
+\left[
+\sum_{\substack{n\le X\\n\equiv2\pmod d}}
+a_X(n)\Lambda(n-1)
+-\mathcal M_X(d)
+\right],
+\]
+where \(a_X\) incorporates the remaining shifts, and \(\alpha_d\) are the actual sieve coefficients.
+
+One would also need the switching and bilinear estimates used to control the unwanted factor configurations.
+
+OPEN. I found no theorem supplying these estimates for the present population.
+
+An ordinary distribution theorem with error \(X/\log^A X\), for every fixed \(A\), is insufficient on its own because
+\[
+X/\log^A X\gg M
+\]
+eventually for every fixed \(A\).
+
+A method exploiting the structured sieve coefficients might do substantially better than this naive error comparison. That additional argument is precisely what is missing.
+2. Logarithmic averaging and parity
+2.1 What the established results give
+Let
+\[
+\lambda(m)=(-1)^{\Omega(m)}.
+\]
+Tao's two-point theorem
+PROVED. Tao established the logarithmically averaged two-point Chowla conjecture for nonproportional fixed affine forms.
+
+In particular,
+\[
+\sum_{3\le n\le X}
+\frac{\lambda(n-1)\lambda(n-2)}n
+=o(\log X).
+\]
+Source: [Tao, The logarithmically averaged Chowla and Elliott conjectures for two-point correlations](https://arxiv.org/abs/1509.05422).
+
+Together with the one-point mean-value theorem, this implies that for every fixed \(\varepsilon_1,\varepsilon_2\in\{-1,1\}\),
+\[
+\boxed{
+\sum_{\substack{3\le n\le X\\
+\lambda(n-1)=\varepsilon_1\\
+\lambda(n-2)=\varepsilon_2}}
+\frac1n
+=
+\left(\frac14+o(1)\right)\log X.
+}
+\]
+The proof is simply to expand
+\[
+\frac14(1+\varepsilon_1\lambda(n-1))
+(1+\varepsilon_2\lambda(n-2)).
+\]
+Tao–Teräväinen
+PROVED. Their odd-order logarithmic correlation results imply the expected logarithmic frequencies of Liouville patterns of length up to three. Every specified three-sign pattern has logarithmic density \(1/8\).
+
+Source: [Tao–Teräväinen, The structure of logarithmically averaged correlations of multiplicative functions](https://arxiv.org/abs/1708.02610).
+
+They do not supply a general four-point logarithmic Chowla theorem merely by virtue of the odd-order result.
+Matomäki–Radziwiłł–Tao
+PROVED. Every three-term Liouville sign pattern occurs with positive lower natural density.
+
+Source: [Matomäki–Radziwiłł–Tao, Sign patterns of the Liouville and Möbius functions](https://arxiv.org/abs/1509.01545).
+
+The underlying [Matomäki–Radziwiłł short-interval theorem](https://arxiv.org/abs/1501.04585) gives powerful cancellation results on almost all short intervals.
+
+These statements do not impose fixed upper bounds on \(\Omega(n-1)\) or \(\Omega(n-2)\).
+2.2 Important recent literature update
+VERIFIED as statements in retrieved preprints. I found more recent results that go beyond the logarithmically averaged framework described in the question.
+
+I have not independently verified their complete proofs and do not rely on them for any theorem claimed in this response.
+Ordinary two-point Chowla
+The September 2026 mathematical release contains a manuscript claiming a power-of-logarithm saving for ordinary two-point Liouville correlations along fixed affine forms. [OpenAI mathematical manuscripts, family 007](https://github.com/openai/math/blob/main/CONTENTS.md).
+
+Scott Hughes's December 2026 preprint, [Two-point Chowla and multiplicative functions at shifted primes](https://arxiv.org/pdf/2612.15815), states in its Corollary 9 that
+\[
+\#\{n\le X:\lambda(n)=\varepsilon_1,\lambda(n+\nu)=\varepsilon_2\}
+=
+\frac X4+
+O_\eta\left(\frac X{(\log X)^{1-\eta}}\right)
+\]
+for fixed nonzero \(\nu\).
+Parity at shifted primes
+The same preprint states estimates for
+\[
+\sum_{p\le X}\lambda(p+\nu),
+\qquad
+\sum_{p\le X}\mu(p+\nu),
+\]
+and a sifted-set result in Corollary 10.
+
+A separate preprint by Lü, Wang and Wu, [On the Hardy–Littlewood–Chowla conjecture](https://arxiv.org/pdf/2610.20242), claims cancellation of \(\mu(p+2)\) over primes.
+
+The [OpenAI manuscript catalogue](https://github.com/openai/math/blob/main/CONTENTS.md) also contains a result claiming infinitely many primes whose predecessor is squarefree with an even number of prime factors.
+
+OPEN for this investigation. I have not audited those manuscripts to the standard required for incorporating their deepest claims into an independent proof.
+
+They are nevertheless highly relevant. In particular, shifted-prime parity is now a more realistic direction to investigate than it appeared from the earlier literature alone.
+2.3 Why positive logarithmic density with fixed small factor counts is impossible
+There is a useful correction to the proposed formulation.
+
+PROVED. For every fixed \(r\),
+\[
+\#\{m\le X:\omega(m)\le r\}=o(X).
+\]
+This follows, for example, from the normal order of \(\omega\).
+
+Partial summation therefore gives
+\[
+\sum_{\substack{m\le X\\\omega(m)\le r}}\frac1m
+=o(\log X).
+\]
+Consequently, any condition imposing a fixed upper bound on even one of the first factor counts has logarithmic density zero.
+
+This rules out a statement of the form
+\[
+\delta_{\log}\{n:\Omega(n-1)\le r_1,\,
+\Omega(n-2)\le r_2,\,
+\text{specified signs}\}>0.
+\]
+It is impossible even if the parity conditions are removed.
+
+For the actual quantitative barrier population, there is a stronger observation.
+
+PROVED, using the previously established barrier upper bound. For every fixed bounded profile with maximum tolerance \(C\),
+\[
+\sum_{\substack{n\ge3\\n\text{ satisfies the profile}}}\frac1n<\infty.
+\]
+Indeed, its counting function is bounded eventually by
+\[
+X\exp(-L^2/8),
+\]
+and partial summation reduces the question to convergence of
+\[
+\int^\infty \exp\left(-\frac18(\log\log t)^2\right)\frac{dt}{t}.
+\]
+Substitute \(u=\log\log t\). The resulting integral is
+\[
+\int^\infty e^{-u^2/8+u}\,du<\infty.
+\]
+Thus even divergence of the reciprocal sum is too much to ask for this barrier problem.
+
+The right target is relative density inside a contemporaneous sifted population, or a quantitative lower bound on each large dyadic interval.
+2.4 A rigorous averaged statement on genuinely sifted sets
+PROVED.
+
+Let \(y\) be fixed, and impose an arbitrary nonempty set of admissible residue conditions modulo
+\[
+W_y=\prod_{p\le y}p.
+\]
+For example, exclude all small prime divisors from \(n-1\), and exclude odd small prime divisors from \(n-2\).
+
+Let \(\mathcal S_y\) denote the resulting periodic set, of density \(\delta_y>0\).
+
+Then, for every pair of Liouville signs,
+\[
+\sum_{\substack{n\le X,\ n\in\mathcal S_y\\
+\lambda(n-1)=\varepsilon_1\\
+\lambda(n-2)=\varepsilon_2}}
+\frac1n
+=
+\left(\frac{\delta_y}{4}+o_y(1)\right)\log X.
+\]
+Proof
+Split \(\mathcal S_y\) into its finitely many residue classes \(n=W_ym+a\).
+
+The two shifted arguments become
+\[
+W_ym+a-1,\qquad W_ym+a-2.
+\]
+They are nonproportional because the determinant is nonzero.
+
+Apply Tao's two-point theorem on each class and the one-point prime number theorem in fixed progressions to the linear terms in the sign expansion.
+
+The difference between \(1/(W_ym+a)\) and \(1/(W_ym)\) is absolutely summable.
+
+Summing over the allowed residue classes proves the assertion. \(\square\)
+
+There is a modest extension.
+
+PROVED. By diagonalization, one can take some sufficiently slowly growing function \(y(X)\to\infty\) and retain relative sign equidistribution in the corresponding sifted sets.
+
+For each integer \(j\), choose \(X_j\) such that the relative error for the fixed set \(\mathcal S_j\) is at most \(1/j\) whenever \(X\ge X_j\). Make the \(X_j\) strictly increasing and define \(y(X)=j\) between successive thresholds.
+
+This proves the assertion.
+
+OPEN. It gives no useful prescribed growth rate for \(y(X)\), and certainly does not by itself justify a threshold \(X^{1/36}\) or the many simultaneous prescribed-factor conditions of \(R'\).
+2.5 Do the recent sparse-set results reach our scale?
+VERIFIED as a comparison with the retrieved Hughes preprint.
+
+Corollary 10 includes parity information on primes \(p\) for which \(p+\nu\) is squarefree and has no prime factor below \(Z_0\), for even \(\nu\), in the range
+\[
+\log Z_0\le(\log X)^{1/2-2\eta}.
+\]
+This is genuinely relevant sparse-set information. [Hughes, Corollary 10](https://arxiv.org/pdf/2612.15815).
+
+But the \(R'\) cutoff has
+\[
+\log Z_0=\frac1{36}\log X,
+\]
+which is outside that range for sufficiently large \(X\).
+
+There is an additional mismatch. The same manuscript's Corollary 11 gives a shifted-prime Sathe–Selberg-type asymptotic for \(\Omega(p+2)=k\) when
+\[
+\frac{k-1}{\log\log X}
+\]
+lies in a compact subset of \((0,3)\).
+
+Fixed \(k\) lies outside that regime.
+
+PROVED. Even accepting the stated preprint estimates, neither of those parameter ranges reaches our fixed five-factor threshold in the strongly sifted \(R'\) population.
+What would suffice?
+Let \(a_X(n)\) represent the population after all desired restrictions except the relevant final parity selection.
+
+A direct sufficient hypothesis would be
+\[
+\sum_{X/2<n\le X}a_X(n)\lambda(n-j)
+=o\left(\sum_{X/2<n\le X}a_X(n)\right)
+\]
+for \(j=1,2\), together with
+\[
+\sum_{X/2<n\le X}a_X(n)\lambda(n-1)\lambda(n-2)
+=o\left(\sum_{X/2<n\le X}a_X(n)\right).
+\]
+Then the standard sign expansion gives relative density \(1/4+o(1)\) for every sign pair.
+
+PROVED. This implication requires no independence assumption beyond the three displayed correlations.
+
+OPEN. Proving these estimates for the actual population, with the appropriate factor-count restrictions included, is the missing theorem. They are much stronger than a corresponding ambient logarithmic average.
+2(d). Can parity rigorously buy one unit?
+There are three different answers, depending on how much of the original problem we retain.
+2.6 The elementary parity-saving lemma
+PROVED.
+
+Suppose a set of integers satisfies
+\[
+\Omega(n-j)\le h.
+\]
+If on a nonempty subpopulation one also knows
+\[
+\lambda(n-j)=(-1)^{h-1},
+\]
+then throughout that subpopulation
+\[
+\omega(n-j)\le\Omega(n-j)\le h-1.
+\]
+This follows because the integer \(\Omega(n-j)\) cannot equal \(h\) with the opposite parity.
+
+In particular, suppose the first Chen orientation gives
+\[
+n-1=p,\qquad n-2=2s,\qquad\Omega(s)\le2.
+\]
+If one could establish infinitely many instances with \(\lambda(s)=-1\), then necessarily \(\Omega(s)=1\), so \(s\) is prime.
+
+That would give the exact first two barrier inequalities.
+
+PROVED. This apparent one-unit improvement is precisely the passage from a Chen pair to a Sophie Germain prime pair in that subfamily.
+
+It is not a cheap consequence of knowing the average parity of \(p-1\) over all primes.
+2.7 A concrete unconditional two-shift lemma
+Here is a weaker rigorous result with prescribed parity and a bounded factor count. I derived it from the GGPY Basic Theorem using an explicit admissible triple.
+Lemma P
+PROVED. There are infinitely many positive integers \(x\) satisfying
+\[
+\boxed{\Omega(x)=3,\qquad \Omega(x+1)\le4.}
+\]
+In particular,
+\[
+\lambda(x)=-1.
+\]
+Proof
+Consider
+\[
+L_1(t)=3t+1,\qquad
+L_2(t)=10t+3,\qquad
+L_3(t)=4t+1.
+\]
+These forms are pairwise nonproportional and individually primitive.
+
+The triple is admissible:
+- Modulo 2, take \(t=0\).
+- Modulo 3, take \(t=1\).
+- For primes \(p\ge5\), at most three residues are forbidden.
+The three exact relations are
+\[
+10L_1-3L_2=1,
+\]
+\[
+4L_1-3L_3=1,
+\]
+\[
+2L_2-5L_3=1.
+\]
+By the [GGPY Basic Theorem](https://arxiv.org/pdf/0803.2636), some pair of forms simultaneously takes values that are products of two distinct primes greater than 5, infinitely often.
+
+There are three possibilities.
+Simultaneous pair	\(x\)	\(x+1\)	\((\Omega(x),\Omega(x+1))\)
+\(L_1,L_2\)	\(3L_2\)	\(10L_1\)	\((3,4)\)
+\(L_1,L_3\)	\(3L_3\)	\(4L_1\)	\((3,4)\)
+\(L_2,L_3\)	\(5L_3\)	\(2L_2\)	\((3,3)\)
+Every possibility has the required property. \(\square\)
+
+VERIFIED. I checked the primitive coefficients, determinants, admissibility at 2 and 3, and all three affine identities in the executed Python script.
+
+PROVED. With \(n=x+2\), this gives
+\[
+\omega(n-1)\le4,\qquad
+\omega(n-2)\le3,\qquad
+\lambda(n-2)=-1.
+\]
+Compared with the symmetric \(\Omega\le4\) conclusion, the second factor-count entry is improved by one while fixing its parity.
+
+This is an example of a parity-sensitive bounded-factor construction. It is not a stronger result than Chen in terms of the two \(\omega\)-upper bounds alone, nor do I claim priority for this particular consequence.
+2.8 What remains unsuccessful
+OPEN. I do not have a proof that parity information reduces any entry of the all-shift \(R'\) profile by one.
+
+The reason is concrete. The progression, prescribed-factor sieve, and remaining shift constraints need to be maintained during the parity selection. Neither the GGPY construction above nor the existing broad two-point correlation estimates provide that simultaneous control.
+3. Bilinear structure
+3.1 Why the residue concentration does not itself break parity
+PROVED. In the main prime-pair regime,
+\[
+n-1=p,\qquad n-2=2^a q,
+\]
+with \(p,q>5\), we have
+\[
+n\equiv0\pmod2,
+\]
+\[
+n\not\equiv1,2\pmod3,
+\]
+and
+\[
+n\not\equiv1,2\pmod5.
+\]
+Thus
+\[
+n\equiv0\pmod3,\qquad
+n\bmod5\in\{0,3,4\},
+\]
+which gives
+\[
+\boxed{n\bmod30\in\{0,18,24\}.}
+\]
+This is local congruence structure. It is not yet a source of cancellation in bilinear sums.
+
+VERIFIED from the public rerun log, not independently recomputed this round. The numerical concentration and counts are recorded in [verification/RERUN.md](https://github.com/calmaetvince-tech/erdos-413-414/blob/main/verification/RERUN.md).
+3.2 A natural Type I/Type II decomposition
+There is a genuine bilinear formulation.
+
+Fix \(a\), and define
+\[
+B_a(q)=
+\prod_{k\ge3}
+1_{\{\omega(2^a q+2-k)\le k\}},
+\]
+with the product restricted to valid shifts.
+
+A prime-pair subfamily of the original problem is encoded by
+\[
+\sum_{q\le X/2^a}
+\Lambda(q)\Lambda(2^a q+1)B_a(q).
+\]
+Prime-power contributions can be handled separately in a prospective lower-bound argument.
+
+Apply a Vaughan or Heath-Brown identity to \(\Lambda(q)\).
+
+One obtains sums of the schematic form
+\[
+\sum_{d\sim D}\alpha_d
+\sum_{m\sim M}
+\Lambda(2^adm+1)B_a(dm)
+\]
+and genuinely bilinear sums
+\[
+\boxed{
+\sum_{d\sim D}\sum_{m\sim M}
+\alpha_d\beta_m
+\Lambda(2^adm+1)B_a(dm).
+}
+\]
+Here \(DM\asymp X/2^a\).
+
+PROVED. This is legitimate bilinear structure arising from the factorization variable \(q=dm\).
+
+The issue is whether it is useful.
+3.3 Where Type I has some chance
+PROVED. If the barrier weight is replaced by a short divisor expansion, then for a fixed \(d\) and fixed divisor conditions \(e_k\mid 2^adm+2-k\), one has a system of linear congruences in \(m\).
+
+The resulting prime variable belongs to an arithmetic progression, subject to compatibility conditions.
+
+For sufficiently small combined moduli, distribution results for primes in arithmetic progressions become relevant.
+
+This is a plausible route to Type I estimates.
+
+However, every extra shift consumes modulus budget, and the original population construction uses a large collection of such conditions.
+3.4 Where Type II breaks
+PROVED as an identification of the missing estimate.
+
+In the balanced range \(D,M\asymp X^{1/2}\), Cauchy–Schwarz and differencing lead toward correlations resembling
+\[
+\sum_m
+\Lambda(2^ad_1m+1)
+\Lambda(2^ad_2m+1)
+B_a(d_1m)B_a(d_2m).
+\]
+The two prime arguments are different affine forms. The remaining barrier weights introduce many additional shifted divisibility restrictions.
+
+The necessary cancellation is not a consequence of the elementary CRT factorization of local densities.
+
+Friedlander and Iwaniec's asymptotic sieve introduces an additional bilinear hypothesis specifically to overcome this difficulty. See hypothesis (B) in [Asymptotic sieve for primes](https://arxiv.org/pdf/math/9811186).
+
+Their famous application to [primes represented by \(x^2+y^4\)](https://arxiv.org/abs/math/9811185) has additional algebraic structure supporting such estimates.
+
+HEURISTIC. The barrier sequence currently appears less favorable because its natural prime-pair core is linear, with no comparable norm-form parameterization or independent geometric variable providing cancellation.
+
+The most useful test is to remove the tail temporarily:
+\[
+B_a(q)=1.
+\]
+Then the target is already
+\[
+\sum_{q\le X/2^a}\Lambda(q)\Lambda(2^aq+1).
+\]
+For \(a=1\), this is the Sophie Germain prime correlation.
+
+Thus an argument that treated the difficult bilinear estimate simply by discarding \(B_a\) would already need to overcome a classical prime-pair difficulty.
+
+OPEN. The barrier weight itself might introduce useful averaging, but I have not found a mechanism showing that it does.
+
+My assessment is that Type I is worth studying for a Chen-type relaxation. A direct Friedlander–Iwaniec-style attack on the exact barrier currently lacks its essential Type II input.
+4. Repairing the logarithmic theorem
+The reviewer's two objections were legitimate. I read the relevant discussion in [review-round2-proofs.md](https://github.com/calmaetvince-tech/erdos-413-414/blob/main/verification/review-round2-proofs.md).
+
+Rather than leave a uniform Selberg-limit argument implicit, I changed the construction so that the required upper and lower bounds both use elementary Bonferroni expansions.
+Theorem L
+PROVED. For all sufficiently large \(X\), at least
+\[
+\boxed{X^{1-o(1)}}
+\]
+integers \(X/2<n\le X\) satisfy
+\[
+\boxed{\omega(n-k)\le16\log(k+1)
+\qquad\text{for every }1\le k<n.}
+\]
+This concerns \(\omega\), not \(\Omega\).
+
+The complete proof is in logarithmic-proof.md (`logarithmic-proof.md`). I give the main argument here, including both previously missing error estimates.
+4.1 New parameters
+PROVED. Write \(Y=\log X\), \(L=\log Y\), and take
+\[
+H=\lfloor Y^{3/10}\rfloor,\quad
+w=H^{3/2},\quad
+W=\prod_{p\le w}p,\quad
+z=X^{H^{-3}}.
+\]
+Require \(W\mid n\).
+
+For primes in \((w,z]\), exclude the first \(H\) residues.
+
+For larger primes, take
+\[
+y_b=X^{1/(72\cdot2^b)},
+\]
+\[
+m_b=\min(H,\lfloor2(13/10)^b\rfloor),
+\qquad
+R_b=4m_b+4.
+\]
+In the block
+\[
+(\max(z,y_{b+1}),y_b]
+\]
+exclude residues \(1,\ldots,m_b\).
+
+Since
+\[
+(13/10)^3>2,
+\]
+the blocks extend far enough to protect every shift up to \(H\).
+
+The raw population main term is
+\[
+M=\frac{X}{2W}\prod_{p>w}(1-\nu_p/p),
+\]
+where \(\nu_p\) counts the excluded residues at \(p\).
+
+Because \(\nu_p\le H\), \(H/w=o(1)\), and
+\[
+\sum_{p>w}\frac{\nu_p}{p}=O(HL),
+\]
+we have
+\[
+M=X^{1-o(1)}.
+\]
+4.2 Fixing the prime-sum error
+PROVED. Here
+\[
+\log z\asymp Y^{1/10}.
+\]
+Use the prime number theorem with de la Vallée Poussin error and partial summation to obtain uniformly for \(v\ge u\ge z\),
+\[
+\sum_{u<p\le v}\frac1p
+=
+\log\frac{\log v}{\log u}
++O(e^{-c\sqrt{\log u}}).
+\]
+Crucially,
+\[
+H e^{-c\sqrt{\log z}}=o(1).
+\]
+In fact this remains true after multiplication by any fixed power of \(Y\).
+
+This is exactly the uniformity missing from the earlier sketch.
+
+For each larger-prime block,
+\[
+\lambda_b=\sum_{p\text{ in block }b}\frac{m_b}{p}
+\le0.7m_b
+\]
+eventually, uniformly over all active blocks.
+
+The reciprocal survival product is bounded by
+\[
+\prod_{p\text{ in block }b}(1-m_b/p)^{-1}
+\le3^{m_b}.
+\]
+The quadratic error is harmless since
+\[
+\sum_{p>z}\frac{H^2}{p^2}=O(H^2/z).
+\]
+4.3 Lower and upper sieve factors
+For an even Bonferroni order \(R_b\), the relative truncation error is at most
+\[
+\delta_b
+\le
+3^{m_b}\frac{(0.7m_b)^{R_b}}{R_b!}.
+\]
+Using \(R!\ge(R/e)^R\),
+\[
+\delta_b
+\le
+\frac1{16}(3/16)^{m_b}.
+\]
+Since \(m_b\ge2+\lfloor b/2\rfloor\) throughout the active range for large \(X\),
+\[
+\sum_b\delta_b
+\le
+\frac2{16}\frac{(3/16)^2}{1-3/16}
+<0.006.
+\]
+The small-prime block \((w,z]\) uses order
+\[
+R_*=2\lceil100HL\rceil,
+\]
+whose relative loss is \(o(1)\).
+
+The combined relative loss is below \(0.007\).
+
+The pointwise vector-sieve inequalities are proved in the linked proof. They give a lower main term \(0.993M\) and upper main terms bounded by \(1.01\) times the corresponding local main term.
+
+No Selberg probability approximation is required.
+4.4 Fixing the uniform CRT error
+PROVED. For any squarefree forced divisor \(d\le X^\rho\), take
+\[
+\rho=\frac{11}{20}.
+\]
+The total support of the Bonferroni expansion, excluding \(d\), is at most
+\[
+X^{\beta+o(1)},
+\]
+where
+\[
+\begin{aligned}
+\beta
+&=\frac1{72}
+\left(\frac8{1-1.3/2}+8\right)\\
+&=\frac37.
+\end{aligned}
+\]
+The small-prime expansion uses modulus
+\[
+z^{O(HL)}=X^{O(L/H^2)}=X^{o(1)}.
+\]
+For each selected squarefree modulus, the number of residue choices is at most
+\[
+H^{O(HL)}
+=
+\exp(O(HL\log H))
+=X^{o(1)}.
+\]
+The CRT counting error per residue choice is \(O(1)\), uniformly in \(d,k\).
+
+Therefore the total remainder per forced divisor is
+\[
+O(X^{\beta+o(1)}).
+\]
+The number of possible forced divisors per shift is at most \(X^\rho\), independently of the number of prime factors used to construct them.
+
+Hence the error per shift is
+\[
+O(X^{\beta+\rho+o(1)}).
+\]
+But
+\[
+\boxed{\beta+\rho=\frac{137}{140}<0.98.}
+\]
+This is the fixed slack needed for the all-shift argument.
+4.5 Uniform violation estimates
+Define
+\[
+h_k=
+\lfloor16\log(k+1)\rfloor+1-\omega_{\le w}(k).
+\]
+Then
+\[
+h_k>14.5\log(k+1).
+\]
+Choose \(r_k=\lfloor h_k/3\rfloor\).
+
+The weighted-subset inequality gives
+\[
+Q_k\le
+\frac{\mu_k^{r_k}}
+{(h_k)_{r_k}(1-r_k/(\rho h_k))}.
+\]
+For \(k\le H\), write \(b(k)\) for the first block protecting that shift. Partial summation gives
+\[
+\mu_k\le
+2.71+0.694b(k).
+\]
+For \(k\ge3\),
+\[
+b(k)\le1+\frac{\log(k/2)}{\log1.3},
+\]
+and consequently
+\[
+\mu_k\le3.404+2.7\log(k/2)
+<\frac{29}{8}\log(k+1)
+<h_k/4.
+\]
+The cases 1 and 2 are checked separately.
+
+For \(k>H\), a forced prime either conflicts with the original sieve or has conditional local factor \(1/(p-\nu_p)\).
+
+The correction to the original reciprocal mass is
+\[
+\sum_{p>w}\left(\frac1{p-\nu_p}-\frac1p\right)
+=O(H/w)=o(1).
+\]
+Thus uniformly
+\[
+\mu_k\le L+O(1).
+\]
+On the other hand,
+\[
+h_k/4>
+\frac{29}{8}\log(k+1)
+\ge\frac{87}{80}L+o(1).
+\]
+Therefore \(\mu_k\le h_k/4\) throughout both ranges.
+
+It follows that
+\[
+Q_k
+\le3(3/8)^{\lfloor h_k/3\rfloor}
+\le8(k+1)^{-9/2}.
+\]
+The sum of these bounds is below \(0.57\).
+4.6 Summing over the large shifts
+PROVED. Uniformly for \(m\le X\),
+\[
+\omega(m)=O\left(\frac YL\right),
+\]
+because \(\omega(m)!\le m\).
+
+Therefore violations are possible only for
+\[
+k\le\exp(O(Y/L))=X^{o(1)}.
+\]
+Multiplying the previously uniform CRT remainder by this number of shifts still gives
+\[
+O(X^{\beta+\rho+o(1)})=o(M).
+\]
+Finally, the population of survivors is at least
+\[
+(0.993-1.01\cdot0.57-o(1))M
+=
+(0.4173-o(1))M.
+\]
+Since \(M=X^{1-o(1)}\), this proves Theorem L. \(\square\)
+
+PROVED. Integrality also gives the earlier stated conversion:
+\[
+\omega(n-k)\le k+29
+\]
+for every shift, and
+\[
+\omega(n-k)\le k
+\]
+for every \(k\ge67\).
+
+The maximum of \(16\log(k+1)-k\) occurs at \(k=15\), and its value is below 30. At \(k=67\), the difference is below one and decreasing thereafter.
+
+This theorem is weaker than \(R'\) for the first shifts. Its advantage is explicit logarithmic control across the entire range.
+5. Code execution and evidence
+VERIFIED by execution. I ran the new Python file with Python 3.14.4 using the installed interpreter.
+
+The successful output was
+Logarithmic proof: budget, mass, block losses and summability passed.
+GGPY triple: admissibility and three affine identities passed.
+The file uses exact rational arithmetic through fractions.Fraction, factorial inequalities and elementary integer checks.
+
+I also used an independent JavaScript search for three linear forms admitting the factor-count relations of Lemma P.
+
+VERIFIED from retrieved sources. I checked the public repository's updated README, round-two proof review, and numerical rerun log, together with the literature linked above.
+
+OPEN / not independently verified in this round.
+- I did not rerun the previous \(R'\) population certificate or the census through \(10^9\).
+- I did not independently verify the complete proofs of the recent ordinary Chowla and shifted-prime preprints.
+- I consulted the OpenAI manuscript catalogue rather than independently auditing its complete manuscripts.
+- I could access the Polymath8b abstract but the direct PDF request failed.
+- I did not obtain the original Friedlander–Iwaniec book text for generalized Chen. I used the published theorem statement reproduced by García and collaborators.
+- The Python certificate checks finite arithmetic, not the analytic proof itself.
+- No claim of literature priority is made for Lemma P or the replacement proof of Theorem L.
+6. Final classification
+Claim	Status	What remains
+Chen reaches \((0,1)\) and \((1,0)\) separately	PROVED	Later shifts uncontrolled
+Four admissible residual forms admit aggregate \(\Omega\le11\)	PROVED	Insufficient individual bounds
+Explicit admissible triple gives \(\Omega(x)=3,\Omega(x+1)\le4\)	PROVED	No control of the remaining shifts
+Present \(R'\) progressions cannot give the quantitative first-shift exact condition	PROVED	Must redesign residues
+Current cutoff 5 equals the fundamental parity barrier	Refuted as a methodological interpretation	It is an architecture-specific obstruction
+Every Liouville pair has logarithmic density \(1/4\)	PROVED	Does not persist automatically under strong sifting
+Fixed bounded factor counts can have positive ambient logarithmic density	PROVED false	Relative density is required
+Fixed periodic sifting preserves logarithmic sign equidistribution	PROVED	No adequate growing-sieve uniformity
+Parity improves the all-shift \(R'\) profile	OPEN	Missing sparse conditional correlations
+Bilinear decomposition exists	PROVED	Type II cancellation unavailable
+\(\omega(n-k)\le16\log(k+1)\) simultaneously	PROVED	Complete replacement proof supplied, awaiting external review
+Uniform tolerance three by arbitrary sieve methods	OPEN	The previous obstruction covered only a restricted family
+Exact Erdős #413	OPEN	Neither the prime-pair nor the remaining intersection difficulty is resolved
+My recommendation for the next round
+HEURISTIC. The best next problem is to formulate a Chen theorem inside a population with finitely many additional sifted shifts, beginning with just one additional shift.
+
+Specifically, investigate
+\[
+\#\left\{
+p\le X:
+p\text{ prime},\
+\Omega((p-1)/2)\le2,\
+P^-(p-2)>X^\delta
+\right\},
+\]
+for a small explicit \(\delta>0\), with suitable local congruence restrictions.
+
+Here \(P^-(m)\) denotes the least prime divisor of \(m\).
+
+A lower bound of order \(X/\log^3X\) would demonstrate that a Chen-type first pair can survive a simultaneous power-sized roughness restriction on the next shift. It would test the precise intersection mechanism that the present proof lacks, before attempting the entire growing collection of barrier constraints.
+
+That is where I would concentrate the next research effort.

@@ -92,3 +92,12 @@ $ python3 extra_profiles_round2.py   # exit 0; R' with residues (0,1,4,3): 91770
 Full outputs are stored next to the scripts as `output_*.txt`. All scripts rely on `assert`; do not run them with `python3 -O`.
 
 Two further AI review agents examined this round before it was added: `review-round2-proofs.md` (adversarial read of the new arguments; no logical error found; several unargued steps supplied; section 2.3 judged a sketch) and `review-round2-code.md` (independent recomputation of every printed number; no unsupported number found). Neither is a substitute for review by a mathematician.
+
+## Round 3 (late evening of 30 December 2026)
+
+```
+$ python3 erdos-413/certificates/round3/round3_checks.py
+Logarithmic proof: budget, mass, block losses and summability passed.
+GGPY triple: admissibility and three affine identities passed.
+```
+Exit 0 (30 assert statements). This round has not been examined by review agents.

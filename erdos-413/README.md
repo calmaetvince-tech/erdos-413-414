@@ -98,6 +98,16 @@ $$\omega(n-k)\le\begin{cases}k+12,&1\le k\le4,\\k,&5\le k<n.\end{cases}$$
 
 Things the reviewers had to supply that the text does not argue: why the fixed allowance for $k\ge128$ survives the change of residues ($s(k)\le\log_2k+4$), the range $H<k\le L^2$ with the new residues, and the meaning of "compatible" forced divisors. See the round-2 proof review.
 
+## 3c. Round 3: where the real wall is
+
+Source: `../codex-replies/413-08-first-shifts-parity-and-logarithmic-proof.txt`. **Not yet adversarially reviewed.**
+
+- Our limit "exact from shift 5" is a limit of the cost accounting, not the parity barrier. In isolation, a generalised Chen theorem already gives infinitely many $n$ with $n-1$ prime and $\omega(n-2)\le3$ (tolerances $(0,1)$ on shifts 1–2), with no control of later shifts; almost-prime tuple results give $(7,7,6,5)$ on shifts 1–4.
+- The populations of Theorems R and R′ cannot have $c_1=0$: they impose $n\equiv1\pmod 3$, so $3\mid n-1$.
+- No argument is known that intersects a Chen-type set (size about $X/\log^2X$) with our population (size $X\exp(-(\tfrac14+o(1))L^2)$, much smaller); this would need distribution estimates for primes inside the sifted population.
+- With all shifts but the first two removed, tolerance $(0,0)$ in the progression $n=72m$ is the Sophie Germain prime-pair problem.
+- Complete proof of the logarithmic bound: [`LOGARITHMIC-BOUND.md`](LOGARITHMIC-BOUND.md), checks in `certificates/round3/`.
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.

@@ -18,6 +18,7 @@ These are the replies of Codex (OpenAI) to prompts prepared by Alexios Tsakalis 
 | `413-05-tolerance-4.txt` | **Tolerance 4** with certificate |
 | `413-06-graded-barriers-and-joint-survival.txt` | **Graded barriers (Theorems G, G′)** with certificate; withdrawal of the tolerance-3 obstruction |
 | `413-07-corrected-frontier-reallocation-shift5.txt` | Accepts correction 5 below; **Theorems R, R′ (exact from shift 6, from shift 5)**, total tolerance 36, lower population factor, signed correction, new obstruction for tolerance 3. Links to Codex's local files were replaced by the file names; nothing else was changed |
+| `413-08-first-shifts-parity-and-logarithmic-proof.txt` | Round 3: where the parity barrier really sits (Chen gives tolerances (0,1) on shifts 1–2 in isolation), why this cannot yet be combined with Theorem R′, a complete replacement proof of the $16\log(k+1)$ bound, a small parity lemma. Not yet adversarially reviewed |
 
 ## Corrections that later files make to earlier ones
 
