@@ -1,0 +1,1099 @@
+Erdős #413 — lowering the additive tolerance
+The main result is that \(c=4\) is reachable. The improvement comes from changing the upper-bound sieve used to estimate violations, while retaining the block Brun sieve for constructing the initial population.
+
+I also obtain a limitation for this specific family of arguments at \(c=3\).
+Result	Status
+Your improved \(c=6\) parameters work	PROVED
+Original five-parameter method reaches \(c=5\)	Not achieved
+Revised method reaches \(c=5\)	PROVED, cost below 0.394
+Revised method reaches \(c=4\)	PROVED, cost below 0.848
+Single weighted-subset bound with the stated Brun budget reaches \(c=3\)	PROVED impossible within the specified family
+Infinitely many 3-relaxed barriers by other methods	OPEN
+Infinitely many 1-relaxed barriers	OPEN
+The quantitative conclusion is
+\[
+\boxed{
+ B_4(X)\ge X\exp\left(-\left(\frac14+o(1)\right)
+ (\log\log X)^2\right).
+}
+\]
+Combining this with our previous upper bound gives
+\[
+\boxed{
+\log\frac{X}{B_c(X)}
+\sim\frac14(\log\log X)^2
+\qquad\text{for every fixed }c\ge4.
+}
+\]
+I give the proof, the numerical audit, the precise limitation, and a runnable rational certificate below. The proof has not been independently peer-reviewed or formalized in Lean. I make no priority claim.
+A. Independent audit of the existing method
+A1. Reconstructing the objective function
+PROVED. Write
+\[
+m_b=\lfloor m_0g^b\rfloor,\qquad
+R_b=2\left\lceil\frac{\kappa m_b}{2}\right\rceil,
+\qquad
+y_b=X^{1/(Aq^b)}.
+\]
+For the limiting numerical optimization, define
+\[
+Z=\sum_{b\ge0}\frac{R_b}{q^b},
+\qquad
+A=\frac Z{0.992-\rho}.
+\]
+The block mass is
+\[
+\lambda_b=m_b\log q.
+\]
+The limiting Bonferroni loss used in the existing argument is bounded by
+\[
+E=\sum_{b\ge0}e^{\lambda_b}
+                    \frac{\lambda_b^{R_b}}{R_b!}.
+\]
+For
+\[
+b(k)=\min\{b:m_b\ge k\},
+\]
+the limiting reciprocal weighted prime sum is
+\[
+\mu_k=\log(A\rho q^{b(k)})-1+
+                \frac1{A\rho q^{b(k)}}.
+\]
+The original objective is therefore
+\[
+E+\sum_k\min_{1\le r<\rho h_k}
+\frac{\mu_k^r}{(h_k)_r(1-r/(\rho h_k))},
+\]
+where \((h)_r=h(h-1)\cdots(h-r+1)\).
+
+I implemented this independently.
+A2. Numerical comparison
+VERIFIED. Using the limiting masses without additional rounding margins:
+Parameters	\(c\)	Block loss	Violation sum	Total
+Original \(A=76\)	6	0.009245	0.860491	0.869736
+Original \(A=76\)	5	0.009245	1.711991	1.721237
+Your improved \(A=83.1\)	6	0.024113	0.754616	0.778729
+Your improved \(A=83.1\)	5	0.024113	1.501822	1.525935
+Your improved \(A=83.1\)	4	0.024113	2.751568	2.775681
+Your improved \(A=83.1\)	3	0.024113	4.377160	4.401273
+There are two discrepancies worth recording.
+- Your original reported components \(0.0113+0.8634\) sum to \(0.8747\), rather than \(0.885\).
+- My reconstructed limiting objective is slightly lower than your reported values. I cannot identify the precise source of that difference without your implementation. Using conservative upper approximations for the logarithms and the block probabilities would explain part of it.
+The budget itself agrees:
+\[
+Z_{\rm original}=33.5202659231\ldots
+\]
+and therefore
+\[
+A_{\min}=\frac{33.5202659231}{0.992-0.55}
+=75.8377057084\ldots.
+\]
+For your new parameters,
+\[
+Z=35.5125387477\ldots,\qquad
+A_{\min}=82.9732213731\ldots.
+\]
+A3. Further parameter optimization
+VERIFIED. I performed an independent random search followed by local refinement, retaining the same objective.
+Parameter	Best \(c=6\) point found	Best \(c=5\) point found
+\(\rho\)	0.56715	0.54160
+\(q\)	1.58909	1.59568
+\(m_0\)	5	5
+\(g\)	1.14870	1.15846
+\(\kappa\)	1.84662	1.81085
+\(A\), rounded upwards	79.777	75.556
+Total	0.769639	1.492060
+The best unrounded \(c=5\) objective I found was approximately 1.492051.
+
+OPEN. This is a numerical minimum found by search. I have no certificate of global optimality over the continuous parameter space.
+
+Your diagnosis is correct concerning the first shifts. At my best rounded \(c=5\) point the individual contributions begin
+\[
+0.377261,\quad
+0.377261,\quad
+0.198177,\quad
+0.103311,\quad
+0.042530,\quad
+0.135561.
+\]
+Their sum already exceeds one.
+B. The improved method
+There are two separate losses in the previous argument.
+1. Replacing the product constraint on the selected primes by a product of individual linear weights.
+2. Charging the full Brun modulus budget again when estimating each exceptional set.
+Both can be addressed rigorously.
+B1. Keep the product constraint
+Lemma 1 — weighted subset inequality
+PROVED. Suppose \(p_1,\ldots,p_h\) are distinct primes with product at most \(X\). For any integer \(1\le r<\rho h\),
+\[
+\sum_{\substack{S\subseteq\{1,\ldots,h\}\\|S|=r}}
+\left(1-\frac{\log\prod_{i\in S}p_i}
+{\rho\log X}\right)_+
+\ge
+{h\choose r}\left(1-\frac r{\rho h}\right).
+\]
+Proof. Put \(u_i=\log p_i/\log X\), so \(\sum u_i\le1\). Since \(x_+\ge x\), the left side is at least
+\[
+{h\choose r}
+-\frac1\rho {h-1\choose r-1}\sum_i u_i
+\ge
+{h\choose r}\left(1-\frac r{\rho h}\right).
+\]
+\(\square\)
+
+The previous proof then used
+\[
+\left(1-\frac{\sum_i u_i}{\rho}\right)_+
+\le
+\prod_i(1-u_i/\rho)_+.
+\]
+That factorization is convenient but lossy.
+
+Instead retain the exact integral over the region \(\sum u_i<\rho\):
+\[
+\mathcal I_r(E,\rho)=
+\int_{\substack{u_i\ge E\\\sum u_i<\rho}}
+\left(1-\frac{\sum u_i}{\rho}\right)
+\frac{du_1\cdots du_r}{u_1\cdots u_r}.
+\]
+This is where the first saving occurs.
+B2. Separate the lower and upper sieve budgets
+PROVED. The lower-bound sieve establishing the size of the initial population and the upper-bound sieve estimating a subset of that population may use different moduli.
+
+We require an inequality of the form
+\[
+\#\{\text{good integers}\}
+\ge
+\#\{\text{initial population}\}
+-\sum_k\#\{\text{population violating shift }k\}.
+\]
+Each term is evaluated separately.
+
+In the original scheme we imposed
+\[
+\frac ZA+\rho<1.
+\]
+That is sufficient when using the same full Brun expansion in both calculations.
+
+The improved approach uses
+\[
+\frac ZA<1
+\]
+for the population construction, followed by a variable-level Selberg upper bound for each forced divisor \(d\).
+
+If
+\[
+t=\frac{\log d}{\log X},
+\]
+the Selberg weights can have support up to
+\[
+R(d)=X^{(0.998-t)/2}.
+\]
+The resulting modulus is at most
+\[
+dR(d)^2=X^{0.998}.
+\]
+Thus a small forced divisor leaves a much larger upper-sieve budget.
+
+This is the principal structural change.
+C. Proof for \(c=4\)
+C1. Parameters
+We use
+\[
+\boxed{
+A=36,\quad q=\frac{39}{25},\quad
+g=\frac{1149}{1000},\quad
+m_0=5,\quad \kappa=\frac{911}{500}.
+}
+\]
+Let
+\[
+L=\log\log X,\quad
+H=\lceil10L\rceil,\quad
+w=L^{3/2},\quad
+W=\prod_{p\le w}p,\quad
+z=X^{1/L^5}.
+\]
+For the prime blocks, use
+\[
+m_b=\min\{H,\lfloor5g^b\rfloor\},
+\quad
+R_b=2\left\lceil\frac{911m_b}{1000}\right\rceil,
+\quad
+y_b=X^{1/(36q^b)}.
+\]
+For each \(k\le H\), prescribe
+\[
+h_k=\min\{k+5-\omega(k),100+\lceil\sqrt k\rceil\},
+\]
+\[
+a_k=\min\{\lfloor L\rfloor,k+5-\omega(k)-h_k\}.
+\]
+The construction demands exactly \(a_k\) distinct prime factors of \(n-k\) between \(w\) and \(z\).
+
+For primes in \((y_{b+1},y_b]\cap(z,\infty)\), exclude divisibility of \(n-k\) for the first \(m_b\) shifts.
+
+The first twelve \(h_k\) are
+\[
+6,6,7,8,9,9,11,12,13,13,15,15.
+\]
+Lower-sieve budget
+VERIFIED with rational bounds.
+\[
+Z<35.513,\qquad
+Z/36<0.987.
+\]
+The lower sieve therefore has a fixed positive margin below one.
+
+The total block loss is below
+\[
+\boxed{0.0244.}
+\]
+The details of this certificate are in Section E.
+C2. Size of the initial sifted population
+PROVED. Let \(M\) denote the independent-residue main term for the above constraints, including the factor \(X/(2W)\) from the progression \(W\mid n\).
+
+Then
+\[
+M=X\exp\left(-\frac14L^2+o(L^2)\right),
+\]
+and the number of integers satisfying the initial constraints is at least
+\[
+(1-0.0244-o(1))M.
+\]
+Proof
+For \(w<p\le z\), the \(H\) shift classes are distinct. Their generating function is
+\[
+\prod_{w<p\le z}
+\left(1-\frac Hp+\frac{u_1+\cdots+u_H}{p}\right).
+\]
+Put \(\mu=\sum_{w<p\le z}1/p=L+O(\log L)\).
+
+Extracting the coefficient corresponding to the \(a_k\)'s gives logarithm
+\[
+-H\mu+\sum_{k\le H}
+\big(a_k\log\mu-\log(a_k!)\big)+o(L^2).
+\]
+For completeness, the lower coefficient bound follows by extracting the constant local factors and restricting assigned primes to \(p>L^6\). The lost reciprocal mass is \(O(\log L)\). With \(O(L^2)\) assigned primes, the probability of collisions in sampling independently with replacement is \(o(1)\), by the sum of squared normalized prime weights.
+
+The corresponding upper estimate follows by allowing repetitions.
+
+Since
+\[
+a_k=\min(k,L)+O(\sqrt L+\log L),
+\]
+Stirling's formula gives
+\[
+\log P_{\rm small}
+=
+-L^2\int_0^1(1-t+t\log t)\,dt+o(L^2)
+=-L^2/4+o(L^2).
+\]
+The progression costs \(\log W=O(L^{3/2})\).
+
+The number of blocks above \(z\) is \(O(\log L)\). Their total main-term cost is \(\exp(-O(L\log L))\).
+
+To transfer the small-prime constraints to integers, enumerate the assigned primes and use even Bonferroni truncation at \(2\lceil100L^2\rceil\) on the remaining forbidden prime classes, together with the preceding odd truncation for the lower estimate. Their normalized difference is \(o(1)\) by the factorial bound with total mass at most \((10+o(1))L^2\).
+
+All small-prime moduli involved are \(X^{o(1)}\).
+
+For the larger-prime blocks let \(I_b,U_b,L_b\) be the true indicator, even truncation and preceding odd truncation. Pointwise,
+\[
+\prod I_b\ge
+\prod U_b-\sum_b(U_b-L_b)\prod_{a\ne b}U_a.
+\]
+The same holds after adjoining the small-prime truncation. Taking main terms by CRT yields at least
+\[
+(1-0.0244-o(1))M,
+\]
+because each upper mean dominates its exact independent-residue mean, and the sum of the relative differences is below 0.0244.
+
+The aggregate rounding error is \(X^{0.987+o(1)}\). Indeed, each selected block modulus is at most \(X^{0.987}\), the number of selected block primes is \(O(L\log L)\), and the class assignments and small-prime choices contribute \(X^{o(1)}\).
+
+This proves the assertion. \(\square\)
+C3. The Selberg upper-bound lemma
+This is the key additional ingredient.
+
+PROVED. Write \(\mathcal P\) for the primes in the larger-prime blocks, and let \(m(p)\) denote the number of forbidden residue classes at \(p\). Define
+\[
+V=\prod_{p\in\mathcal P}\left(1-\frac{m(p)}p\right).
+\]
+Introduce independent Bernoulli variables \(B_p\) with probabilities
+\[
+\Pr(B_p=1)=\frac{m(p)}p.
+\]
+Define
+\[
+S_X=36\sum_{p\in\mathcal P}
+B_p\frac{\log p}{\log X}.
+\]
+Let \(d\) be a squarefree forced divisor supported on primes above \(z\), with
+\[
+t=\log d/\log X<0.998.
+\]
+For a compatible condition \(d\mid n-k\), the number of integers in the initial population satisfying it has upper main term
+\[
+\boxed{
+\frac{M}{d}
+\frac{1+o(1)}
+{\Pr(S_X\le18(0.998-t))}.
+}
+\]
+The aggregate errors can be summed over the forced divisors used below.
+Proof
+At a prime dividing \(d\), either the forced class is forbidden, contributing zero, or we remove that prime from the upper sieve.
+
+For the other primes, the classical Selberg denominator at support \(R\) is
+\[
+G(R)=
+\sum_{\substack{e\le R\\e\mid\prod_{p\in\mathcal P}p}}
+\prod_{p\mid e}\frac{m(p)}{p-m(p)}.
+\]
+Expanding the Bernoulli probabilities gives the identity
+\[
+VG(R)=
+\Pr\left(\prod_{p\in\mathcal P}p^{B_p}\le R\right).
+\]
+The Selberg upper sieve with support \(R\) has main term equal to the unsieved main term divided by \(G(R)\). This follows by minimizing the standard quadratic form
+\[
+\sum_{a,b\le R}\lambda_a\lambda_b
+\prod_{p\mid[a,b]}\frac{m(p)}p,
+\qquad \lambda_1=1.
+\]
+For clarity, put \(g(e)=\prod_{p\mid e}m(p)/p\) and
+\(h(e)=\prod_{p\mid e}m(p)/(p-m(p))\).
+The identity
+\[
+g([a,b])=g(a)g(b)\sum_{e\mid(a,b)}\frac1{h(e)}
+\]
+diagonalizes the form. Writing
+\(Y_e=\sum_{e\mid a}\lambda_ag(a)\), the constraint is
+\(\sum_e\mu(e)Y_e=1\). Cauchy–Schwarz gives the minimum \(1/G(R)\), attained by \(Y_e=\mu(e)h(e)/G(R)\).
+
+Deleting the primes dividing \(d\) can only increase the Bernoulli lower-tail probability. Its local product correction is
+\[
+\prod_{\substack{p\mid d\\p\in\mathcal P}}
+(1-m(p)/p)^{-1}=1+o(1)
+\]
+uniformly, since \(p>z\).
+
+Take
+\[
+R=X^{(0.998-t)/2}.
+\]
+The forced modulus times the upper sieve modulus is at most \(X^{0.998}\). The Selberg coefficients are \(X^{o(1)}\), as follows from the diagonalization and Möbius inversion, since every selected prime exceeds \(z\) and there are at most \(L^5\) such factors per modulus.
+
+Summing the rounding errors over the forced divisors and the two Selberg indices costs at most
+\[
+X^{o(1)}\sum_{d\le X^\rho}\frac{X^{0.998}}d
+=X^{0.998+o(1)}.
+\]
+The small-prime upper truncation introduces only another \(X^{o(1)}\) factor. This is negligible relative to \(M\).
+
+\(\square\)
+C4. A rigorous lower bound on the Selberg denominator
+PROVED. In the limit, \(S_X\) has the distribution of a sum of independent Poisson jumps with intensity
+\[
+m(u)\frac{du}{u},
+\qquad
+m(u)=\lfloor5g^b\rfloor
+\quad(q^{-b-1}<u\le q^{-b}).
+\]
+Here the jump coordinate is \(u=36\log p/\log X\).
+
+For any fixed finite partition bounded away from zero, the Bernoulli generating functions converge to those of independent Poisson counts. This follows from Mertens' theorem and
+\[
+\sum_{p\in\mathcal P}\left(\frac{m(p)}p\right)^2=o(1).
+\]
+The small jumps are controlled by their first two moments, so we need no unproved probabilistic independence assumption concerning actual integer factorizations. The probability space comes from the explicit Selberg denominator identity.
+Discretization
+Set \(D=200\).
+
+Separate the jumps with \(u\le1/D\). Their limiting mean is below \(0.178\), and their variance is below \(0.000364\).
+
+For \(j=1,2\), the moment bound is obtained directly from
+\[
+\frac1j\left[
+23(D^{-j}-q^{-12j})
++
+5\left(\frac{g}{q^j}\right)^{12}
+\frac{1-q^{-j}}{1-g/q^j}
+\right].
+\]
+Cantelli's inequality gives
+\[
+\Pr(S_{\rm small}\le0.30)
+\ge
+1-\frac{0.000364}{0.000364+0.122^2}
+>0.97.
+\]
+Round every larger jump upwards to the nearest multiple of \(1/D\). Denote by \(\lambda_j\) the intensity of jumps rounded to \(j/D\).
+
+Its mass function \(P_i\) satisfies the exact compound-Poisson recurrence
+\[
+P_0=e^{-\sum_j\lambda_j},
+\qquad
+P_i=\frac1i\sum_{j=2}^{\min(i,D)}j\lambda_jP_{i-j}.
+\]
+Let \(F_i=\sum_{a=0}^iP_a\).
+
+Rounding upwards gives the rigorous lower bound
+\[
+\boxed{
+\Pr(S_X\le s)\ge
+0.97 F_{\lfloor D(s-0.30)\rfloor}-o(1).
+}
+\]
+The certificate below evaluates lower bounds for \(F_i\) using integer arithmetic, with the logarithms bounded from below by their positive-series expansions.
+C5. The first twelve shifts
+Use the common cutoff
+\[
+\rho=0.72
+\]
+and choose the subset orders
+\[
+(r_1,\ldots,r_{12})=
+(3,3,4,5,5,5,6,7,7,7,8,8).
+\]
+For shift \(k\) put \(E_k=1/(36q^{b(k)})\).
+
+The Selberg lemma and Lemma 1 bound its relative violation cost by
+\[
+\frac1{(h_k)_{r_k}}
+\int_{\substack{u_i\ge E_k\\s=\sum u_i<\rho}}
+\frac{\rho-s}{\rho-r_k/h_k}
+\frac{1}{\Pr(S_X\le18(0.998-s))}
+\prod_i\frac{du_i}{u_i}
++o(1).
+\]
+The integral is evaluated as an upper sum, using bins of width \(1/600\).
+
+In a bin tuple whose lower indices sum to \(i\),
+- the numerator is at most \(\rho-i/600\);
+- its Selberg denominator is bounded from below using \(s\le(i+r_k)/600\);
+- the reciprocal prime mass of each individual bin is bounded from above by\[
+  \log(b/a)\le\frac{b^2-a^2}{2ab}.
+  \]
+Thus no numerical integration assumption is needed.
+
+VERIFIED. My directed integer computation gives the following upper bounds.
+\(k\)	\(h_k\)	\(r_k\)	Upper cost
+1	6	3	0.268655
+2	6	3	0.268655
+3	7	4	0.099378
+4	8	5	0.030771
+5	9	5	0.007901
+6	9	5	0.060357
+7	11	6	0.016710
+8	12	7	0.013824
+9	13	7	0.011363
+10	13	7	0.011363
+11	15	8	0.003554
+12	15	8	0.008085
+Sum before rounding rows			0.800610581
+In particular,
+\[
+\boxed{\sum_{k=1}^{12}Q_k<0.801.}
+\]
+C6. Shifts \(13\le k\le H\)
+Use the simpler factored bound with \(\rho=0.55\), retaining the Selberg upper sieve.
+
+For forced divisors at most \(X^{0.55}\), the denominator argument is at least
+\[
+18(0.998-0.55)=8.064.
+\]
+VERIFIED. The lower CDF certificate gives \(F_{1548}>0.7969\). Consequently the Selberg denominator probability exceeds 0.77.
+
+The weighted reciprocal mass satisfies
+\[
+\mu_k\le 2.037+0.445b(k)
+\]
+for all sufficiently large \(X\), using
+\[
+\log(36\cdot0.55)-1+\frac1{36\cdot0.55}
+=2.0361869\ldots.
+\]
+The exact finite calculation gives
+\[
+\sum_{k=13}^{127}Q_k<0.016.
+\]
+For \(k\ge128\),
+\[
+b(k)\le1+\frac{\log(k/5)}{\log1.149},
+\]
+which implies
+\[
+\mu_k\le2.482+3.21\log(k/5)
+\le\frac{100+\sqrt k}{4}.
+\]
+The last inequality follows by differentiation, or by checking the minimum of the difference at \(\sqrt k=25.68\).
+
+Taking \(r=\lfloor h_k/3\rfloor\) gives
+\[
+Q_k\le3(3/8)^{\lfloor h_k/3\rfloor}.
+\]
+Grouping \(k\) by \(\lfloor\sqrt k\rfloor\) shows the infinite tail is less than 0.001.
+
+Thus the entire contribution from \(13\le k\le H\) is below
+\[
+\boxed{\frac{0.017}{0.77}<0.02208.}
+\]
+C7. Remaining shifts and conclusion
+PROVED. The argument for \(H<k\le L^2\) must account for the fact that the new lower Brun sieve spends nearly the entire modulus budget. We therefore also use the Selberg upper bound here.
+
+As before, the factors up to \(w\) contribute at most \(\omega(k)\). Assigned primes from earlier shifts cannot divide \(n-k\) when \(k<w\). For \(k\ge w\), at most one assigned prime from each earlier shift can divide \(n-k\), since \(k-j\le L^2<w^2\). The total assigned contribution is then at most \(H=o(k)\).
+
+A violation requires \(0.9k\) additional factors for large \(X\).
+
+Use \(r=\lfloor0.3k\rfloor\), \(\rho=0.55\), and the Selberg denominator bound 0.77. In applying the forced-divisor estimate, primes between \(w\) and \(z\) belonging to the additional divisor must be removed from the small-prime forbidden set. The reciprocal cost is at most \(1/(p-H)\). Assigned primes are omitted from this count.
+
+The total reciprocal mass is at most \(1.1L\), since the denominator change adds \(O(H/w)=o(1)\). Hence the total contribution is
+\[
+\ll\sum_{k>10L}
+\left(\frac{1.1L}{0.6k}\right)^{\lfloor0.3k\rfloor}
+=o(1).
+\]
+For \(k>L^2\), the elementary bound
+\[
+\sum_{m\le X}2^{\omega(m)}\ll X\log X
+\]
+gives
+\[
+\#\{\text{violations beyond }L^2\}
+\ll X\log X\sum_{k>L^2}2^{-k}
+=o(M).
+\]
+Combining all costs, the proportion of the main term lost is at most
+\[
+\begin{aligned}
+0.0244+0.801+\frac{0.017}{0.77}+o(1)
+&<0.848+o(1)\\
+&<1.
+\end{aligned}
+\]
+A positive proportion of \(M\) therefore consists of 4-relaxed barriers.
+
+This proves
+\[
+\boxed{
+B_4(X)\ge X\exp(-L^2/4+o(L^2)).
+}
+\qquad\square
+\]
+The \(c=5\) calculation
+With exactly the same population architecture and subset orders
+\[
+(3,3,4,4,5,4,5,6,6,6,7,7)
+\]
+I obtain:
+Contribution	Upper bound
+Block loss	0.0244
+First twelve shifts	0.359
+Remaining shifts through \(H\)	\(0.008/0.77\)
+Total	0.393790
+PROVED. This independently gives \(c=5\), although it also follows from monotonicity and the \(c=4\) theorem.
+D. Why the same family stops at \(c=3\)
+Here there is a stronger answer than an unsuccessful parameter search.
+D1. A limitation theorem
+PROVED. Consider any construction satisfying all the following conditions:
+1. Each shift \(k\) has an upper roughness exponent \(E_k\), meaning the selected intermediate primes for that shift extend to \(X^{E_k}\).
+2. The initial lower bound uses the block Bonferroni loss\[
+   e^{\lambda_b}\lambda_b^{R_b}/R_b!
+   \]
+   and a modulus budget at most one.
+3. Each shift is charged separately by a single weighted-subset inequality of Lemma 1, with any permitted \(r_k,\rho_k\), including the exact product-simplex integral.
+4. The violation costs are summed by a union bound.
+Then this certificate cannot prove positivity for \(c\le3\), even granting ideal forced-divisor main terms with no upper-sieve losses.
+Step 1. Necessary budget inequality
+A successful block must have
+\[
+e^{\lambda_b}\lambda_b^{R_b}/R_b!<1.
+\]
+For every even \(R\ge2\),
+\[
+e^{R/2}(R/2)^R/R!>1.
+\]
+Indeed the expression exceeds one at \(R=2\), and the ratio of successive integer-order expressions is
+\[
+\frac{\sqrt e}{2}(1+1/R)^R>1.
+\]
+Therefore \(R_b>2\lambda_b\).
+
+If the exponent interval for block \(b\) is \((v_b,u_b]\), and it removes \(m_b\) classes, then
+\[
+\lambda_b=m_b\log(u_b/v_b).
+\]
+Consequently,
+\[
+R_bu_b>2m_bu_b\log(u_b/v_b)
+\ge2m_b(u_b-v_b).
+\]
+Summing over blocks and using the modulus budget,
+\[
+\boxed{\sum_{k=1}^{50}E_k\le\frac12+o(1).}
+\]
+This argument allows different block ratios and different upper cutoffs for each shift. The vanishing lower endpoint at \(z\) is absorbed into the \(o(1)\).
+Step 2. A lower bound on any single weighted-subset cost
+Fix \(h\) and \(E\). If \(E<1/h\), define \(x>0\) by
+\[
+E=\frac{1-e^{-x}}{hx}.
+\]
+This corresponds to choosing \(T=Ee^x\) so that
+\[
+\frac{\int_E^T du}{\int_E^T du/u}
+=\frac1h.
+\]
+Consider the ideal product-simplex cost. Restrict its integral to the cube \([E,T]^r\), extending the integrand by zero outside its support.
+
+Under the normalized measure \(du/(xu)\), each coordinate has mean \(1/h\).
+
+By Jensen's inequality for the convex function \(s\mapsto(\rho-s)_+\),
+\[
+\mathbb E(\rho-U_1-\cdots-U_r)_+
+\ge \rho-r/h.
+\]
+Therefore any such charge is at least
+\[
+\frac{x^r}{(h)_r}.
+\]
+Include the trivial upper bound 1 as an option and define
+\[
+b_h(x)=\min\left(1,\min_{1\le r<h}\frac{x^r}{(h)_r}\right).
+\]
+For \(E\ge1/h\) the bound needed below is immediate from the budget penalty alone for the relevant \(h\) when \(10/h\) is used as the limiting value at \(x=0\).
+
+More generally,
+\[
+Q_k+10E_k\ge
+\inf_{x\ge0}\left[
+b_{h_k}(x)+
+10\frac{1-e^{-x}}{h_kx}\right].
+\]
+For \(E=0\) the limiting value \(x=\infty\) applies.
+Step 3. Exact finite obstruction
+For \(c=3\), \(h_k=k+4-\omega(k)\) on the first fifty shifts.
+
+The certificate below establishes
+\[
+\sum_{k=1}^{50}
+\inf_{x\ge0}
+\left[
+b_{h_k}(x)+10\frac{1-e^{-x}}{h_kx}
+\right]
+>6.242.
+\]
+It uses intervals of width \(1/20\), monotonicity of the two terms in opposite directions, and
+\[
+e^{-y}\le(1+y/200)^{-200}.
+\]
+It follows that
+\[
+\sum_{k=1}^{50}Q_k
+>6.242-10\sum_{k=1}^{50}E_k
+\ge1.242-o(1).
+\]
+Thus the first fifty shifts alone exceed the entire permitted loss.
+\[
+\boxed{\text{This family of certificates fails at }c=3.}
+\]
+The same calculation gives stronger obstructions for smaller \(c\).
+\(c\)	Lower bound on shifted objective	Necessary violation cost
+1	8.3924	\(>3.3924\)
+2	7.3203	\(>2.3203\)
+3	6.2420	\(>1.2420\)
+4	4.9753	Inconclusive
+This is a restriction on the certificate architecture. It is not a theorem about the true scarcity of relaxed barriers.
+Direct numerical failure at \(c=3\)
+VERIFIED. Using the same \(A=36\) Selberg calculation, with attempted subset orders
+\[
+(2,2,3,4,5,4,5,6,6,6,7,7),
+\]
+the first twelve upper charges sum to
+\[
+1.885452212.
+\]
+The obstruction above explains why further tuning of these particular ingredients cannot suffice.
+E. Exact-arithmetic certificate and audit of \(c=6\)
+E1. All inequalities for the proposed \(c=6\) parameters
+For
+\[
+\rho=.564,\quad q=1.56,\quad
+m_0=5,\quad g=1.149,\quad
+\kappa=1.822,\quad A=83.1,
+\]
+the required inequalities are as follows.
+Requirement	Certified bound
+Geometric budget convergence	\(g/q<1\)
+Coverage through \(H\) before \(z\)	\(5\log g/\log q>1\)
+Block reciprocal mass	\(\log q<0.445\)
+Infinite unscaled budget	\(Z<35.513\)
+Combined modulus	\(35.513/83.1+0.564<0.992\)
+Block loss	\(<0.0244\)
+Initial weighted reciprocal mass	\(<2.870\)
+\(k\le127\) violation sum	\(<0.760\)
+\(k\ge128\), through \(H\)	\(<0.001\)
+\(H<k\le L^2\)	\(o(1)\)
+\(k>L^2\)	\(o(M)\)
+Thus the original argument gives the conservative total
+\[
+\boxed{0.0244+0.760+0.001=0.7854.}
+\]
+PROVED. Your improved \(c=6\) parameters are valid.
+
+The difference between 0.7854 and the floating-point objective 0.778729 is deliberate. The former uses inequalities with outward margins.
+Block remainder
+For \(b\ge20\), the uncapped \(m_b\) begin at 80 and are strictly increasing. Using \(R!\ge(R/e)^R\),
+\[
+e^{\lambda_b}\frac{\lambda_b^{R_b}}{R_b!}
+\le
+\left[1.56
+\left(\frac{2.72\cdot0.445}{1.822}\right)^{1.822}\right]^{m_b}
+<
+(3/4)^{m_b}.
+\]
+The remaining uncapped loss is therefore bounded by \(4(3/4)^{80}\). The blocks capped at \(H\) contribute \(o(1)\).
+
+The unscaled modulus tail after block 49 is bounded by
+\[
+\frac{9.11(g/q)^{50}}{1-g/q}
++\frac{2q^{-50}}{1-q^{-1}}.
+\]
+These estimates account for the changed \(q\).
+E2. Runnable exact certificate
+VERIFIED. I executed the finite calculations using independent JavaScript implementations, including directed BigInt arithmetic for the block, CDF, integral and obstruction calculations.
+
+Below is a self-contained Python version using only standard-library integers and rational arithmetic. I did not execute this Python transcription itself because the local command host was unavailable. The numerical results above come from the executed JavaScript implementations.
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+Q = F(39, 25)
+G = F(1149, 1000)
+S = 10**70
+
+def ceildiv(a, b):
+    return (a + b - 1) // b
+
+def omega(n):
+    w = 0
+    p = 2
+    while p <= n:
+        if n % p == 0:
+            w += 1
+            while n % p == 0:
+                n //= p
+        p += 1
+    return w
+
+def m(b):
+    return int(5 * G**b)
+
+def R(b):
+    return 2 * ceildiv(911 * m(b), 1000)
+
+def block_index(k):
+    b = 0
+    while m(b) < k:
+        b += 1
+    return b
+
+# Upper bound log(x), for rational x >= 1.
+def log_upper(x, n=1000):
+    t = (x - 1) / (x + 1)
+    if t == 0:
+        return F(0)
+    s = sum(t**(2*i+1) / (2*i+1)
+            for i in range(n))
+    return 2 * (
+        s + t**(2*n+1) /
+        ((2*n+1) * (1-t*t))
+    )
+
+assert log_upper(Q, 12) < F(445, 1000)
+assert G**5 > Q
+
+# Block modulus.
+Z = sum(F(R(b)) / Q**b for b in range(50))
+Z += F(911, 100) * (G/Q)**50 / (1-G/Q)
+Z += 2 * Q**(-50) / (1-1/Q)
+
+assert Z < F(35513, 1000)
+assert Z / 36 < F(987, 1000)
+assert Z / F(831, 10) + F(564, 1000) < F(992, 1000)
+
+# Block Bonferroni loss.
+loss = sum(
+    Q**m(b) * (F(445, 1000)*m(b))**R(b)
+    / factorial(R(b))
+    for b in range(20)
+)
+
+assert m(20) >= 80
+assert F(272,100)*F(445,1000)/F(1822,1000) < F(2,3)
+assert Q**500 * F(2,3)**911 < F(3,4)**500
+
+loss += 4 * F(3,4)**80
+assert loss < F(244,10000)
+
+# Linear weight reciprocal sums.
+for A, rho, bound in [
+    (F(831,10), F(564,1000), F(287,100)),
+    (F(36), F(55,100), F(2037,1000))
+]:
+    x = A*rho
+    assert log_upper(x) - 1 + 1/x < bound
+
+# Original factored violation bound.
+def factored_cost(c, first, rho, mu0):
+    total = F(0)
+    for k in range(first, 128):
+        h = min(k+c+1-omega(k), 101+isqrt(k-1))
+        mu = mu0 + F(445,1000)*block_index(k)
+        v = F(1)
+        best = F(1)
+        for r in range(1, h):
+            if r >= rho*h:
+                break
+            v *= mu / (h+1-r)
+            best = min(best, v / (1-F(r)/(rho*h)))
+        total += best
+    return total
+
+assert factored_cost(
+    6, 1, F(564,1000), F(287,100)
+) < F(760,1000)
+
+assert factored_cost(
+    4, 13, F(55,100), F(2037,1000)
+) < F(16,1000)
+
+assert factored_cost(
+    5, 13, F(55,100), F(2037,1000)
+) < F(7,1000)
+
+# Small jumps of the Selberg denominator.
+D = 200
+
+def small_moment(j):
+    return (
+        23 * (F(1,D)**j - Q**(-12*j))
+        + 5 * (G/Q**j)**12
+          * (1-Q**(-j)) / (1-G/Q**j)
+    ) / j
+
+assert small_moment(1) < F(178,1000)
+assert small_moment(2) < F(364,10**6)
+
+assert F(364,10**6) / (
+    F(364,10**6)+F(122,1000)**2
+) < F(3,100)
+
+# Lower logarithm bounds by atanh series.
+# Each value below is a lower bound scaled by S.
+lam = [0]*(D+1)
+p0 = S
+
+for b in range(12):
+    a = Q**(-b-1)
+    btop = Q**(-b)
+    for j in range(2, D+1):
+        lo = max(a, F(j-1,D))
+        hi = min(btop, F(j,D))
+        if hi <= lo:
+            continue
+        t = (hi-lo)/(hi+lo)
+        for z in range(1,12,2):
+            lam[j] += int(2*m(b)*S*t**z/z)
+        p0 = int(p0*(lo/hi)**m(b))
+
+# Panjer recurrence, rounded down.
+p = [p0]
+cdf = [p0]
+
+for i in range(1,2200):
+    a = sum(j*lam[j]*p[i-j]
+            for j in range(2,min(D,i)+1))
+    p.append(a//(S*i))
+    cdf.append(cdf[-1]+p[-1])
+
+assert 100*cdf[1548] > 79*S
+assert 97*cdf[1548] > 77*S
+
+# Exact upper sums for the simplex integrals.
+N = 600
+C = 432                 # 0.72 * N
+
+def simplex_cost(c, orders):
+    total = 0
+    for k, r in enumerate(orders, start=1):
+        h = k+c+1-omega(k)
+        assert h*C > N*r
+
+        E = 1/(36*Q**block_index(k))
+        weights = []
+
+        for i in range(C):
+            a = max(F(i,N), E)
+            b = F(i+1,N)
+            if b <= a:
+                continue
+            # log(b/a) <= (b^2-a^2)/(2ab)
+            z = (b*b-a*a)/(2*a*b)
+            weights.append((
+                i, ceildiv(S*z.numerator,z.denominator)
+            ))
+
+        coeff = [S]
+        falling = 1
+
+        # Truncated polynomial convolution.
+        # All coefficients are rounded upwards.
+        for j in range(r):
+            new = [0]*C
+            for i, a in weights:
+                for t in range(min(len(coeff),C-i)):
+                    new[i+t] += a*coeff[t]
+            coeff = [ceildiv(v,S) for v in new]
+            falling *= h-j
+
+        z = 0
+        for i, wgt in enumerate(coeff):
+            index = min(
+                2199,
+                D*18*(998*N-1000*(i+r))//(1000*N)-60
+            )
+            assert index >= 0 and cdf[index] > 0
+            z += ceildiv(
+                wgt*(C-i)*S*100,
+                97*cdf[index]
+            )
+
+        total += ceildiv(
+            z*h, falling*(h*C-N*r)
+        )
+
+    return F(total,S)
+
+r4 = [3,3,4,5,5,5,6,7,7,7,8,8]
+r5 = [3,3,4,4,5,4,5,6,6,6,7,7]
+
+assert simplex_cost(4,r4) < F(801,1000)
+assert simplex_cost(5,r5) < F(359,1000)
+
+assert F(244,10000)+F(801,1000)+F(17,770) < F(848,1000)
+assert F(244,10000)+F(359,1000)+F(8,770) < F(394,1000)
+
+# Lower obstruction. All rounding is downwards.
+def obstruction(c):
+    B = 10**15
+    total = 0
+    for k in range(1,51):
+        h = k+c+1-omega(k)
+        best = B
+        for i in range(20*h):
+            # x = i/20, y = (i+1)/20
+            val = B
+            bh = B
+            for r in range(1,h):
+                val = val*i//(20*(h+1-r))
+                bh = min(bh,val)
+
+            y = i+1
+            t = (4000+y)**200
+            penalty = (
+                200*B*(t-4000**200)//(h*y*t)
+            )
+            best = min(best,bh+penalty)
+        total += best
+    return F(total,B)
+
+assert obstruction(1) > F(8392,1000)
+assert obstruction(2) > F(7320,1000)
+assert obstruction(3) > F(6242,1000)
+
+print("All certificate inequalities passed.")
+The obstruction loop stops at \(x=h\) because \(b_h(x)=1\) for \(x\ge h\), so the remaining range cannot reduce the chosen lower bound.
+F. Evaluation of the other proposed approaches
+F1. Using the smallest \(r\) prime factors
+PROVED. If the \(h\) prime factors are ordered increasingly, then
+\[
+p_1\cdots p_r\le X^{r/h}.
+\]
+This follows by comparing the average logarithm of the first \(r\) primes with the average over all \(h\).
+
+The difficulty is that counting one such divisor sacrifices the combinatorial multiplicity \({h\choose r}\). Ignoring its ordering and rough-cofactor conditions leads to the upper bound
+\[
+\frac{\log((r/h)/E)^r}{r!}
+\]
+when \(E<r/h\), even before upper-sieve losses.
+
+VERIFIED. For example, at \(E=1/36,\ h=6,\ r=3\), this expression exceeds four. It cannot certify a useful probability.
+
+OPEN. Retaining the condition that the selected factors are the smallest ones could improve the estimate. That requires an additional sieve on the cofactor with a cutoff depending on the largest selected prime. I did not obtain a rigorous improvement over the product-simplex calculation from it.
+F2. Selberg or beta sieve
+PROVED. This is the successful route above.
+
+The important saving comes from adapting the Selberg support to the actual forced modulus. Simply replacing the original Bonferroni loss of approximately 0.024 with a smaller number cannot close a gap of approximately 0.49.
+F3. Second moment and Rankin bounds
+PROVED. If \(N\) counts prime factors in \(X^E<p\le X^\delta\), then a direct second-moment calculation requires support at least \(X^{2\delta}\).
+
+A violation with \(h\) prime factors guarantees at least
+\[
+h-\lfloor1/\delta\rfloor
+\]
+such factors, with minor endpoint refinements possible.
+
+The direct bound
+\[
+1_{\{N\ge h'\}}\le t^{N-h'},\qquad t>1,
+\]
+expands into positive coefficients involving arbitrarily many distinct prime factors. A finite truncation of that expansion is a lower approximation to \(t^N\), so it cannot automatically be used as an upper majorant.
+
+OPEN. Polynomial majorants with carefully chosen negative coefficients remain promising. The obstruction in Section D does not cover them.
+F4. Different parameters by shift
+PROVED. Different subset orders are already used in the \(c=4\) certificate. Different cutoffs and different \(\rho_k\) are allowed in the obstruction theorem.
+
+Consequently, optimizing these individually cannot overcome the \(c=3\) obstruction while retaining the other assumptions of that theorem.
+F5. Almost-prime tuples
+PROVED, using the previously checked admissible-pair statement of Chen's theorem. For \(t,2t+1\), the admissible-pair result gives infinitely many \(t\) with
+\[
+\Omega(t(2t+1))\le3.
+\]
+Taking \(n=2t+2\) gives
+\[
+\omega(n-1)\le2,\qquad
+\omega(n-2)\le3.
+\]
+It gives no comparable control of
+\[
+n-3=2t-1.
+\]
+The formulation is recorded in Lewulis, Variants of the Selberg sieve, and almost prime k-tuples, pp. 1–2. I read that statement in the preceding investigation. The PDF viewer failed when I tried to reopen it in this round.
+
+OPEN. To combine it with the present construction, one needs estimates for that special almost-prime population after imposing the many additional divisibility and nondivisibility conditions.
+
+The moduli for the additional conditions approach large powers of \(X\), and the target population is exponentially sparse on the \((\log\log X)^2\) scale. A theorem asserting infinitely many good \(t\) supplies neither requirement.
+
+I did not find a three-tuple theorem that directly supplies the required coordinatewise bounds together with this remaining distribution.
+G. Literature and priority
+I reopened the accessible primary sources and inspected the full raw Uyar Lean file and the raw Signifer manuscript.
+Source	Access	Finding
+Lau v3	Relevant statements reopened	Theorem 1.3 gives \(C\log k\) with an unspecified absolute \(C\). Translation immediately implies some fixed additive tolerance.
+Mian–Siddique, Signifer	Full raw source retrieved and searched	Explicit translation \(N-1\) for multiplicative relaxation. I found no explicit additive \(c\).
+Uyar's Lean development	Full raw source retrieved and searched	Block Brun sieve, factorial moments, and an existential logarithmic bound. I found no explicit additive tolerance theorem.
+Tao–Teräväinen	Remark 2.1 reopened, theorem checked in prior investigation	Quantitative lower bound for the different \(O(k)\) condition.
+Erdős Problems #413 discussion	All three displayed comments reopened	Lau and multiplicative-relaxation experiments.
+Lewulis	Previously opened, failed to reopen this round	Admissible-pair almost-prime result.
+OPEN — priority. I found no explicit numerical additive tolerance in the requested sources. The smallest explicit value established by the argument in this response is \(4\). I cannot establish bibliographic priority from this search.
+Final assessment
+Tolerance	Status	Total cost or obstruction	Weakest step
+\(c=6\)	PROVED with certificate	\(<0.7854\)	Original factored violation estimate
+\(c=5\), original method	VERIFIED failure at best point found	1.492051	First two weighted-subset costs
+\(c=5\), revised method	PROVED with certificate	\(<0.394\)	Selberg denominator estimate
+\(c=4\), revised method	PROVED with certificate	\(<0.848\)	First two shifts consume about 0.5373
+\(c=3\)	PROVED failure of specified family	Necessary cost \(>1.242\)	Separate single-subset majorants
+\(c=2\)	PROVED failure of specified family	Necessary cost \(>2.320\)	Same obstruction
+\(c=1\)	PROVED failure of specified family	Necessary cost \(>3.392\)	Same obstruction
+\(c=0\)	OPEN	—	Prime-pair obstruction and simultaneous tail control
+My recommendation for the next investigation: try a genuinely different majorant for violations, using a nonnegative polynomial in several truncated prime-factor counts, with signed factorial-moment coefficients. The new obstruction specifically identifies why optimizing a single weighted-subset moment cannot deliver \(c=3\). A polynomial using several moments could escape that limitation.
+
+Before posting the \(c=4\) result, I would prioritize an independent review of the variable-level Selberg argument and the exact-arithmetic certificate. Those are the two substantive additions on which the improvement rests.

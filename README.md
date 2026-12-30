@@ -1,0 +1,79 @@
+# Erdős problems #413 and #414: an AI-assisted exploration
+
+**Author:** Alexios Tsakalis (direction, questions, and several of the ideas that led to results).
+**Mathematics, code and cross-checks:** Claude (Anthropic) and Codex (OpenAI), each checking the other.
+**Dates:** 29–30 December 2026. First public version of this repository: 30 December 2026.
+
+> **Read this first.** Neither problem is solved here. Nothing in this repository has been refereed by a mathematician. The proofs were written by one AI system (Codex) and read by another (Claude, including an adversarial read by separate review agents on the day of publication; their reports are in `verification/`). The certificates are exact-arithmetic scripts that check only the **final numerical inequalities** of each proof, not the analytic reductions that lead to them. All counts and certificates were re-run and are reproducible from the code here. The results on #413 are asymptotic existence statements (they need $\log\log X>100$) and exhibit no explicit example. One data claim for #414 was reproduced independently by a third party (see below). Treat every "theorem" below as a **claim with a written proof and a machine-checkable certificate for its final inequalities, awaiting human review**.
+
+The two problems (see [erdosproblems.com/413](https://www.erdosproblems.com/413) and [erdosproblems.com/414](https://www.erdosproblems.com/414)):
+
+- **#413.** Call $n$ a *barrier* for $\omega$ if $\omega(n-k)\le k$ for every $1\le k<n$ ($\omega$ = number of distinct prime factors). Are there infinitely many barriers? Open.
+- **#414.** Let $h(n)=n+\tau(n)$ ($\tau$ = number of divisors). Do any two orbits of $h$ eventually meet? Open.
+
+## What is in here
+
+| Folder | Contents |
+| --- | --- |
+| [`erdos-413/`](erdos-413/) | Statements, the upper-bound proof, certificates for the relaxed and graded barrier claims, counting code, tables of counts |
+| [`erdos-414/`](erdos-414/) | Exhaustive data on Li's hypothesis H1, the "hit law" for H2, code |
+| [`codex-replies/`](codex-replies/) | Codex's replies, verbatim, as the record of the proofs (13 files) |
+| [`verification/`](verification/) | Log of the re-run of every count and certificate on the day of publication, and the reports of the independent review agents |
+
+## Summary of claims
+
+Write $L=\log\log X$. $B(X)$ counts barriers up to $X$; $B_c(X)$ counts *$c$-relaxed* barriers, i.e. $n$ with $\omega(n-k)\le k+c$ for every $1\le k<n$.
+
+### #413
+
+| # | Claim | Status | Where |
+| --- | --- | --- | --- |
+| 1 | $B(X)\le X\exp(-\tfrac14L^2+O(L\log L))$ | Written proof, read line by line; elementary (Brun sieve with shift-dependent weights) | [`erdos-413/UPPER-BOUND.md`](erdos-413/UPPER-BOUND.md) |
+| 2 | There are infinitely many 4-relaxed barriers, and $B_4(X)\ge X\exp(-(\tfrac14+o(1))L^2)$. If claims 1 and 2 are both correct, $\log(X/B_c(X))\sim\tfrac14L^2$ for every fixed $c\ge4$ | Written proof plus exact-arithmetic certificate (re-run, passes) | `codex-replies/413-05-tolerance-4.txt`, [`erdos-413/certificates/`](erdos-413/certificates/) |
+| 3 | **Theorem G′.** Infinitely many $n$ with $\omega(n-k)\le k+4$ for $1\le k\le12$ and $\omega(n-k)\le k$ for **every** $13\le k<n$; at least $X\exp(-(\tfrac14+o(1))L^2)$ of them up to $X$ | Written proof plus exact-arithmetic certificate (re-run, passes) | `codex-replies/413-06-graded-barriers-and-joint-survival.txt`, certificates |
+| 4 | **Theorem G.** The same with tolerances $4$ ($k\le7$), $3$ ($k=8,9,10$), $2$ ($k=11,12$), $1$ ($k=13,14$), $0$ ($k\ge15$): total tolerance 43 | As for 3; the certificate margin is small (cost $<0.994$ against a budget of 1) | as for 3 |
+| 5 | **Stronger profiles from the same certificate table** (found by a review agent, not by Codex): tolerance 5 for $k\le10$ and 0 for every $k\ge11$ (cost $<0.757$); and the profile $5,5,5,4,3,4,3,2,2,2,1,1$ then 0 from $k=13$, total tolerance 37 (cost $<0.937$) | Same proof as 3–4 (it allows any bounded profile); arithmetic in `cert_profiles_extra.py` | [`erdos-413/README.md`](erdos-413/README.md) |
+| 6 | Counts of barriers and relaxed barriers up to $10^9$, residue structure, first failures | Barrier counts reproduce known values (see credits); relaxed counts computed twice with independent code (Claude, Codex); all re-run for this repository | [`erdos-413/README.md`](erdos-413/README.md) |
+
+In words, claim 3 says: the original inequalities of Erdős's problem can be satisfied simultaneously at every shift except the first twelve, where an additive error of at most 4 remains. **The qualitative form of this is not new**: Lau's theorem ($\omega(N-j)\le C\log j$ for all $1<j<N$, infinitely often), translated by one, already gives infinitely many $n$ with tolerance 0 from some shift onwards and bounded tolerance before it, with unspecified constants. What claims 3–5 add are explicit constants (12 and 4; 10 and 5; total 37) and the count $X\exp(-(\tfrac14+o(1))L^2)$. The original problem (tolerance 0 at every shift) is untouched: already the first two shifts together ($n-1$ a prime power and $\omega(n-2)\le2$) are beyond what sieves are known to give.
+
+**What is not ours.** The heuristic prediction $B(X)=X\exp(-(\tfrac14+o(1))L^2)$ and the bound $B(X)\ll_A X/(\log X)^A$ for every $A$ are in **jartox11**'s write-up (23 December 2026). The barrier counts are known: jartox11's write-up credits them to Lu ($10^8$), Mian–Siddique ($10^9$) and backlands420 ($10^{10}$, $10^{11}$); our values up to $10^9$ are reproductions. Several existing results already imply or come close to the upper bound of claim 1 (see `erdos-413/UPPER-BOUND.md`). That some fixed additive tolerance $c$ works infinitely often already follows from **Lau**'s theorem. The translation trick relating relaxed barriers to "tail" barriers is in **Mian–Siddique** and in Lau. Details and references: [`erdos-413/README.md`](erdos-413/README.md).
+
+### #414
+
+| # | Claim | Status | Where |
+| --- | --- | --- | --- |
+| 7 | The hypothesis we call H1 ($\lvert U_k\rvert\le2$, opposite parity) holds for every $2785\le k\le99{,}999$; the exceptions below that are listed | Exhaustive computation; reproduced independently by the maintainers of `MARKUS-LEARNING/erdos-414-squares`, who also extended it to $k\le200{,}000$ | [`erdos-414/README.md`](erdos-414/README.md) |
+| 8 | "Hit law": the fraction of odd squares $K^2$ on which the odd river lands, times $\ln K^2$, stays near 2.83 from $K\approx3\cdot10^4$ to $3\cdot10^7$ (26,989 hits in 257,000 squares) | Measured; all seven counts reproduced exactly by Codex with a different method. Empirical, not a theorem | [`erdos-414/README.md`](erdos-414/README.md) |
+
+## Reproducing
+
+Plain C (no dependencies) and Python 3 (standard library only).
+
+```sh
+# certificates for claims 2-5 (a few minutes in total)
+python3 erdos-413/certificates/cert_tolerance4.py
+python3 erdos-413/certificates/cert_graded.py
+python3 erdos-413/certificates/cert_first_two_shifts.py
+(cd erdos-413/certificates && python3 cert_profiles_extra.py)
+
+# barrier counts up to 10^9 (a few minutes; also writes barriers.txt and near.txt in the current folder)
+gcc -O2 -o b erdos-413/code/b.c -lm && ./b 1000000000
+
+# #414: 4424 hits on the 35,000 odd squares with 30001 <= K <= 99999
+gcc -O2 -o hc erdos-414/code/hc.c -lm && ./hc 30000 35000
+```
+
+The exact commands and outputs of the publication-day re-run are in [`verification/RERUN.md`](verification/RERUN.md).
+
+## How this was made, and its limits
+
+The human author has no formal training in number theory. The workflow was: he asked questions and proposed directions in plain language; Claude turned them into computations and into precise prompts; Codex answered with proofs and its own computations; Claude re-ran Codex's certificates and read the arguments; disagreements went back to Codex. Several results came from his suggestions (relaxing the barrier by an additive tolerance; letting the tolerance decrease step by step instead of being uniform).
+
+Known corrections made along the way are part of the record and are listed in [`codex-replies/README.md`](codex-replies/README.md). In particular, an "impossibility at tolerance 3" argument was **withdrawn** by Codex in its last reply, and two optimality side-claims in that last reply ("minimum total tolerance 43", "exact from shift 13 is optimal") are **false as stated**: they hold only if every tolerance is at most 4 (found by a review agent; see claim 5).
+
+An AI checking an AI is not peer review. If you are a number theorist and find an error, please open an issue.
+
+## Licence
+
+Text: CC BY 4.0. Code: MIT. See [`LICENSE`](LICENSE).

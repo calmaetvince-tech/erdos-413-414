@@ -1,0 +1,1669 @@
+Erdős #413 — graded barriers and joint survival
+PROVED — Idea 1 works. With the \(A=36\) architecture, I obtain infinitely many integers satisfying the original, unrelaxed barrier inequalities from shift 13 onwards, while controlling all twelve preceding shifts with additive tolerance at most four.
+
+I also obtain a graded profile with total tolerance 43.
+
+OPEN — Idea 2 has not yet lowered the uniform tolerance to three. The product heuristic is encouraging, but the transfer from independent residues to integers remains the essential difficulty.
+
+There is also an important correction to my previous work.
+PROVED — withdrawal. My earlier general obstruction for \(c=3\) contained an incorrect equation in the Jensen argument. I withdraw that general obstruction. A corrected argument still proves an obstruction at the fixed \(A=36\) cutoff, including for the first two shifts alone. It does not establish impossibility for arbitrary allocations of the roughness exponents.
+
+I ran the new arithmetic independently, using integer convolutions and directed rounding. I include reproducible Python code below. The execution environment allowed the independent JavaScript implementation, but I could not execute the Python transcription itself.
+1. Summary of results
+Target	Result	Status
+Collaborator's old graded profile	Violation sum \(0.91654\)	VERIFIED
+Old block loss	\(0.02411\)	VERIFIED
+Uniform \(c=4\)	Still passes	PROVED
+Zero tolerance from \(K_0=13\)	Total cost \(<0.947\)	PROVED
+Zero tolerance from \(K_0=12\)	Cost lower bound \(>1.0449\)	PROVED within the specified architecture
+Minimum total tolerance, monotone profile	43	VERIFIED optimum on the specified grid
+Minimum total tolerance, unrestricted profile	43	VERIFIED optimum on the specified grid
+\(c_1=c_2=3\), remaining \(c_k=4\)	First two charges already exceed 1	PROVED at fixed cutoff
+\(c_1=c_2=c_3=3\), remaining \(c_k=4\)	Same obstruction	PROVED at fixed cutoff
+Uniform \(c=3\) via product survival	Product diagnostic approximately \(0.0952\) for the first 22 shifts	HEURISTIC
+Uniform \(c=3\) via a rigorous joint sieve	No certificate obtained	OPEN
+The strongest graded theorem I can currently certify is the following.
+Theorem G
+PROVED, using the previously established population construction and the revised numerical certificate below.
+
+There are infinitely many positive integers \(n\) such that
+\[
+\boxed{
+\omega(n-k)\le
+\begin{cases}
+k+4,&1\le k\le7,\\
+k+3,&8\le k\le10,\\
+k+2,&11\le k\le12,\\
+k+1,&13\le k\le14,\\
+k,&15\le k<n.
+\end{cases}}
+\]
+Moreover, the number of such integers up to \(X\) is at least
+\[
+\boxed{
+X\exp\left(-\left(\frac14+o(1)\right)
+(\log\log X)^2\right).
+}
+\]
+The total tolerance is
+\[
+7\cdot4+3\cdot3+2\cdot2+2\cdot1=43.
+\]
+There is a second theorem, incomparable with this one.
+Theorem G′
+PROVED, with the same quantitative lower bound.
+
+There are infinitely many \(n\) satisfying
+\[
+\boxed{
+\omega(n-k)\le
+\begin{cases}
+k+4,&1\le k\le12,\\
+k,&13\le k<n.
+\end{cases}}
+\]
+G′ reaches zero tolerance two shifts earlier. G has the smaller total tolerance.
+
+I make no priority claim for these statements.
+2. Idea 1a — checking your collaborator's profile
+2.1 Independent reconstruction
+VERIFIED.
+
+I used
+\[
+A=83.1,\quad
+\rho=0.564,\quad
+q=1.56,\quad
+g=1.149,\quad
+\kappa=1.822.
+\]
+Write
+\[
+m_b=\lfloor5g^b\rfloor,\qquad
+b(k)=\min\{b:m_b\ge k\}.
+\]
+The factored reciprocal mass is
+\[
+\mu_k
+=
+\log(\rho A q^{b(k)})-1+
+\frac1{\rho A q^{b(k)}}.
+\]
+For each shift I minimized
+\[
+Q_k=
+\min_{0\le r<\rho h_k}
+\frac{\mu_k^r}
+{(h_k)_r(1-r/(\rho h_k))},
+\]
+where \((h)_r=h(h-1)\cdots(h-r+1)\).
+
+The supplied profile was
+Shifts	Tolerance
+1–6	6
+7–11	5
+12–19	4
+20–22	3
+23–24	2
+25–28	1
+29 onwards	0
+My results are
+Quantity	Collaborator	Independent calculation
+Violation sum	0.920	0.91654108
+Block loss	0.029	0.02411288
+Total	0.949	0.94065396
+VERIFIED. The differences are \(-0.00345892\) and \(-0.00488712\), respectively, under my limiting-sum conventions. The reported profile passes in either calculation.
+
+OPEN. I cannot identify the precise source of those differences without the collaborator's implementation. Conservative logarithm bounds, rounding, different truncations and tail allowances could explain them.
+3. Idea 1a — why the proof survives a graded profile
+3.1 General profile extension
+PROVED.
+
+Let \(c_k\) be any fixed sequence of nonnegative integers satisfying
+\[
+0\le c_k\le C
+\]
+for an absolute constant \(C\). Monotonicity is unnecessary for the argument.
+
+Retain
+\[
+L=\log\log X,\qquad
+H=\lceil10L\rceil,\qquad
+w=L^{3/2},
+\]
+\[
+W=\prod_{p\le w}p,\qquad
+z=X^{1/L^5}.
+\]
+Restrict to \(n\in(X/2,X]\) with \(W\mid n\).
+
+For \(k\le H\), put
+\[
+d_k=k+c_k+1-\omega(k),
+\]
+\[
+h_k=\min(d_k,100+\lceil\sqrt k\rceil),
+\]
+\[
+a_k=\min(\lfloor L\rfloor,d_k-h_k).
+\]
+These are nonnegative integers.
+
+Because \(H<w\) for sufficiently large \(X\),
+\[
+\omega_{\le w}(n-k)=\omega(k)
+\]
+for every \(k\le H\).
+
+Consequently, after prescribing exactly \(a_k\) prime factors in \((w,z]\), a violation requires at least \(h_k\) further distinct prime factors above the roughness threshold assigned to shift \(k\).
+
+Indeed,
+\[
+\omega(k)+a_k+h_k-1
+\le \omega(k)+d_k-1=k+c_k.
+\]
+This implication is pointwise.
+3.2 Entropy calculation
+PROVED.
+
+Uniformly for \(1\le k\le H\),
+\[
+a_k=\min(k,L)+O_C(\sqrt L+\log L).
+\]
+This follows from
+\[
+\omega(k)\le \frac{\log k}{\log2}
+\]
+and \(h_k\le100+\lceil\sqrt k\rceil\).
+
+The prescribed-factor population has the same leading logarithmic cost as before.
+
+To see the main term explicitly, let
+\[
+I(u)=1-u+u\log u,
+\qquad I(0)=1.
+\]
+The logarithm of the prescribed-factor density is
+\[
+-L\sum_{k\le H}I(a_k/L)+o(L^2).
+\]
+The perturbation of \(a_k/L\) is uniformly \(o(1)\). Since \(I\) is uniformly continuous on \([0,1]\), replacing \(a_k/L\) by \(\min(k/L,1)\) costs \(o(L^2)\).
+
+Thus
+\[
+\begin{aligned}
+L\sum_{k\le H} I(a_k/L)
+&=L^2\int_0^1(1-u+u\log u)\,du+o(L^2)\\
+&=\frac14L^2+o(L^2).
+\end{aligned}
+\]
+The usual collision and truncation estimates in the prescribed-prime construction are uniform in these profiles. In particular,
+\[
+\sum_{k\le H}a_k=O(L^2),
+\]
+so the prescribed-prime modulus remains
+\[
+z^{O(L^2)}=X^{o(1)}.
+\]
+The population's leading exponential density therefore remains unchanged.
+3.3 Shifts between 13 and \(H\)
+PROVED.
+
+The weighted-subset inequality only uses \(h_k\), the roughness cutoff and the modulus budget. Its proof does not use a common additive tolerance.
+
+One can therefore substitute the new \(h_k\) separately in every charge.
+
+The zero-tolerance case is the most expensive for each individual shift. It is consequently enough to use zero tolerance in every tail estimate beyond the last shift assigned a positive tolerance.
+3.4 The range \(H<k\le L^2\)
+PROVED.
+
+There is a minor detail worth making explicit.
+
+For \(H<k<w\), no prime \(p>w\) assigned to a shift \(j\le H\) can divide \(n-k\), because that would imply
+\[
+p\mid k-j,\qquad 0<k-j<w<p.
+\]
+For \(w\le k\le L^2\), each \(k-j\) can have at most one prime factor \(>w\), since
+\[
+w^2=L^3>L^2.
+\]
+Thus at most \(H\) assigned primes may be inherited when \(k\ge w\).
+
+In the two ranges, the number of additional factors necessary for a violation is at least
+\[
+\begin{cases}
+k+1-\omega(k),&H<k<w,\\
+k+1-\omega(k)-H,&w\le k\le L^2.
+\end{cases}
+\]
+Both are at least \(0.9k\) for sufficiently large \(X\).
+
+The earlier argument using \(r=\lfloor0.3k\rfloor\) and reciprocal mass at most \(1.1L\) therefore still gives an \(o(1)\) total relative cost.
+
+A bounded nonnegative tolerance can only help.
+3.5 The range \(k>L^2\)
+PROVED.
+
+For any such shift, a violation implies
+\[
+2^{\omega(n-k)}\ge 2^{k+1}.
+\]
+Also
+\[
+\sum_{m\le X}2^{\omega(m)}
+=\sum_{d\le X}\mu^2(d)\left\lfloor\frac Xd\right\rfloor
+\ll X\log X.
+\]
+The total number of integers lost to these shifts is therefore
+\[
+\ll X\log X\sum_{k>L^2}2^{-k}
+\ll X\exp(-(\log2)L^2+O(L)).
+\]
+Since \(\log2>1/4\), this is negligible compared with the population under construction.
+
+Conclusion — PROVED. The profile extension preserves the exponent \(1/4\). It does not require a separate entropy theorem.
+4. Idea 1b — improved \(A=36\) certificate
+I retained the existing block schedule. I improved the numerical treatment of the Selberg denominator and optimized the subset orders and cutoffs shift by shift.
+4.1 Block parameters
+PROVED, using the previous block certificate.
+\[
+A=36,\qquad q=\frac{39}{25},\qquad
+g=\frac{1149}{1000},
+\]
+\[
+m_b=\lfloor5g^b\rfloor,\qquad
+R_b=2\left\lceil\frac{911m_b}{1000}\right\rceil.
+\]
+As previously, cap \(m_b\) at \(H\) in the actual construction.
+
+The two necessary block inequalities are
+\[
+\sum_{b\ge0}\frac{R_b}{36q^b}
+<\frac{35.513}{36}<0.987
+\]
+and
+\[
+\sum_{b\ge0}q^{m_b}
+\frac{(0.445m_b)^{R_b}}{R_b!}<0.0244.
+\]
+Hence the population after the block lower sieve has size at least
+\[
+(0.9756-o(1))M,
+\]
+where
+\[
+M=X\exp\left(-\frac14L^2+o(L^2)\right)
+\]
+denotes the full untruncated main term, including all local sieve densities.
+4.2 Variable-level Selberg upper bound
+PROVED.
+
+For a forced squarefree divisor \(d\) at one shift, write
+\[
+t=\frac{\log d}{\log X}.
+\]
+The Selberg weights have support
+\[
+R=X^{(0.998-t)/2}.
+\]
+Their square uses modulus at most
+\[
+dR^2=X^{0.998}.
+\]
+The prescribed-prime and \(W\)-parts cost \(X^{o(1)}\), leaving the required fixed slack.
+
+As in the previous certificate, the normalized Selberg upper bound for the forced divisor is
+\[
+\frac{M}{d}
+\frac{1+o(1)}
+{F(18(0.998-t))},
+\]
+where \(F\) is the distribution function of the positive random variable with Poisson jump intensity
+\[
+\nu(du)=m_b\frac{du}{u},
+\qquad q^{-b-1}<u\le q^{-b}.
+\]
+This representation comes from the exact Euler-product identity for the Selberg denominator. It is not an independence assumption about actual prime factors of the shifted integers.
+4.3 Improved rounding certificate for \(F\)
+VERIFIED by independent integer arithmetic.
+
+The previous calculation used 200 bins. I used 1,000.
+
+Separate jumps at
+\[
+\delta=\frac1{1000}.
+\]
+For the contribution \(S_{\rm small}\) of jumps at most \(\delta\), I obtain
+\[
+\mathbb E S_{\rm small}<0.05859,
+\]
+\[
+\operatorname{Var}(S_{\rm small})<0.00002380.
+\]
+The underlying upper bounds, for moments \(j=1,2\), are
+\[
+\frac1j\left[
+40(\delta^j-q^{-16j})
++
+5\left(\frac g{q^j}\right)^{16}
+\frac{1-q^{-j}}{1-g/q^j}
+\right].
+\]
+Cantelli's inequality gives
+\[
+\Pr(S_{\rm small}\le0.13)>0.995.
+\]
+Round all remaining jumps upward to the nearest multiple of \(1/1000\). Denote their cumulative probabilities by \(f_i\).
+
+Then
+\[
+\boxed{
+F(s)\ge0.995\, f_{\lfloor1000s\rfloor-130}.
+}
+\]
+At the important point \(s=8.064\),
+Quantity	Value
+Rounded large-jump CDF \(f_{7934}\)	0.8245755684
+Certified lower bound for full \(F(8.064)\)	0.82045269
+Previous lower bound	0.77
+Your Monte Carlo	approximately 0.841
+PROVED with the arithmetic certificate. The improved lower bound follows from directed rounding and Cantelli.
+
+HEURISTIC. Your Monte Carlo is consistent with the new interval. I did not use it to establish the certificate.
+4.4 The per-shift optimization
+PROVED.
+
+Let \(E=1/(36q^{b(k)})\). For any integer \(r\) and real \(\rho\) with \(1\le r<\rho h\), the normalized charge is bounded by
+\[
+\mathcal Q(h,E;r,\rho)=
+\frac1{(h)_r(\rho-r/h)}
+\int_{\substack{u_i\ge E\\\sum u_i<\rho}}
+\frac{\rho-\sum u_i}
+{F(18(0.998-\sum u_i))}
+\prod_{i=1}^r\frac{du_i}{u_i}.
+\]
+The pointwise inequality behind this is as follows.
+
+If \(n-k\) has at least \(h\) distinct prime factors above \(X^E\), choose any \(h\) of them and let their normalized logarithms be \(u_1,\ldots,u_h\).
+
+They satisfy
+\[
+\sum_{i=1}^h u_i\le1.
+\]
+Summing over \(r\)-element subsets \(J\),
+\[
+\begin{aligned}
+\sum_{|J|=r}\left(\rho-\sum_{i\in J}u_i\right)_+
+&\ge
+\binom hr\rho-\binom{h-1}{r-1}\sum_{i=1}^h u_i\\
+&\ge\binom hr(\rho-r/h).
+\end{aligned}
+\]
+This proves the majorant. Applying the forced-divisor Selberg upper bound and removing the ordering by \(r!\) gives the displayed integral.
+
+For the new optimization I used
+\[
+N=3600,\qquad
+1\le r\le13,\qquad
+\rho=\frac C{3600},
+\]
+where \(C\) is a positive multiple of six below 3024.
+
+All reciprocal masses were rounded upwards. All probabilities in the denominator were rounded downwards.
+5. The certified profiles
+5.1 Zero tolerance from shift 13
+VERIFIED. The following are the exact-arithmetic upper costs, displayed rounded to eight decimal places.
+\(k\)	\(c_k\)	\(h_k\)	\(r\)	\(3600\rho\)	Cost
+1	4	6	3	2580	0.25389614
+2	4	6	3	2580	0.25389614
+3	4	7	4	2610	0.09191025
+4	4	8	5	2652	0.02721612
+5	4	9	6	2694	0.00678585
+6	4	9	5	2616	0.05566188
+7	4	11	6	2574	0.01521077
+8	4	12	7	2646	0.01223598
+9	4	13	7	2592	0.01005835
+10	4	13	7	2592	0.01005835
+11	4	15	9	2670	0.00271952
+12	4	15	8	2604	0.00650922
+13	0	13	7	2664	0.04164035
+14	0	13	6	2604	0.07165487
+15	0	14	7	2622	0.03210142
+16	0	16	9	2676	0.01071536
+17	0	17	10	2694	0.00419922
+18	0	17	9	2640	0.00858491
+19	0	19	11	2670	0.00125903
+20	0	19	11	2670	0.00125903
+21	0	20	12	2706	0.00108742
+22	0	21	12	2652	0.00038884
+The first 22 charges sum to
+\[
+0.919049066166.
+\]
+The remaining allowances are
+Component	Certified allowance
+Block lower-sieve loss	0.0244
+Shifts 1–22	0.919049066166
+Shifts 23–127 before Selberg correction	0.000985435171
+Shifts 128–\(H\) before Selberg correction	0.001
+Shifts above \(H\)	\(o(1)\)
+Using even the older denominator allowance \(0.77\) for the tail gives
+\[
+\begin{aligned}
+\mathcal C
+&\le0.0244+0.919049066166
++\frac{0.000985435171+0.001}{0.77}+o(1)\\
+&<0.947.
+\end{aligned}
+\]
+PROVED. A positive proportion of the constructed population survives. This proves Theorem G′.
+5.2 Minimum-sum monotone profile
+VERIFIED.
+
+The dynamic program found
+Shift       1234567890123456789012
+Tolerance   4444444333221100000000
+That is precisely Theorem G.
+
+Its first 22 charges sum to
+\[
+0.966580875910.
+\]
+Hence
+\[
+\begin{aligned}
+\mathcal C_G
+&\le0.0244+0.966580875910
++\frac{0.001985435171}{0.77}+o(1)\\
+&<0.994.
+\end{aligned}
+\]
+The margin is approximately \(0.00644\).
+
+PROVED. This is sufficient for the quantitative lower bound in Theorem G.
+Optimization results
+VERIFIED.
+Total tolerance	Best monotone profile, trailing zeros suppressed	First 22 charges	Pass?
+42	44444433332211	0.996140401637	No
+43	44444443332211	0.966580875910	Yes
+Removing monotonicity gives
+Total tolerance	Best unrestricted profile found	First 22 charges	Pass?
+42	44443443332211	0.987011151229	No
+43	44443443332311	0.962578760407	Yes
+In particular, the unrestricted profile of total tolerance 43 has slightly more margin.
+
+PROVED within the finite certificate family. Every profile with total tolerance at most 42 fails this grid certificate, even allowing nonmonotone profiles and ignoring all charges beyond shift 22.
+
+OPEN. I have not proved that 43 is the minimum over continuous parameters, alternative block schedules, finer probability bounds or different majorants. The distinction matters because the gap at 42 is relatively small.
+6. Is \(K_0=13\) an artifact of discretization?
+Here the result is stronger.
+
+PROVED within the fixed block schedule and the specified Selberg/simplex costing rule. Allowing arbitrary continuous \(\rho\) and every admissible subset order still does not make \(K_0=12\) pass.
+
+I checked this by reversing the rounding direction.
+
+For a lower bound on the cost, one must deliberately favor the proposed proof.
+
+I allowed:
+- Full distribution level \(1\) instead of \(0.998\).
+- Removal of the small-jump contribution to the Selberg random variable.
+- Downward rounding of the remaining Poisson jumps.
+- Upper bounds on their cumulative probabilities.
+- Lower bounds on the reciprocal masses.
+- Evaluation of the numerator at the upper exponent endpoint of each cell.
+- Evaluation of the Selberg denominator at the lower exponent endpoint.
+- Continuous minimization in \(\rho\).
+The last point is possible because on each interval between successive breakpoints of the rounded numerator the quotient has the form
+\[
+\frac{a\rho-b}{\rho-r/h}.
+\]
+Its derivative has constant sign on that interval. Its minimum is therefore attained at an endpoint, with the appropriate boundary limit if necessary.
+
+VERIFIED. The resulting lower costs for the first seventeen shifts are
+Shift	Favorable lower cost
+1	0.246539559
+2	0.246539559
+3	0.087336837
+4	0.025022914
+5	0.005953410
+6	0.053079265
+7	0.014519158
+8	0.011478371
+9	0.009588357
+10	0.009588357
+11	0.002505407
+12	0.181029494
+13	0.039457903
+14	0.068603202
+15	0.030399661
+16	0.009639474
+17	0.003705315
+Their exact rounded-down sum is
+\[
+\boxed{1.044986241992.}
+\]
+This exceeds one before any block loss or later-shift charge.
+
+PROVED. Within this architecture, \(K_0=13\) is optimal. The statement concerns this particular cost functional and fixed roughness schedule. It does not assert that the mathematical property with \(K_0=12\) is false.
+7. Exact-arithmetic certificate
+The following Python code implements the integer recurrences used in the independent computation. It uses no floating-point arithmetic and no third-party packages.
+
+VERIFIED. The numerical outputs quoted above were obtained by my independent JavaScript implementation of these recurrences.
+
+OPEN regarding execution of this transcription. I could not run Python directly in the current environment. I therefore distinguish the executed integer calculations from the Python implementation printed here.
+from fractions import Fraction as F
+from math import factorial, isqrt
+
+N = 3600
+D = 1000
+S = 10**55
+T = 10**18
+U = 10**12
+
+q = F(39, 25)
+g = F(1149, 1000)
+
+def ceildiv(a, b):
+    return (a + b - 1) // b
+
+def M(b):
+    return 5 * 1149**b // 1000**b
+
+def block(k):
+    b = 0
+    while M(b) < k:
+        b += 1
+    return b
+
+def omega(k):
+    n = 0
+    p = 2
+    while p <= k:
+        if k % p == 0:
+            n += 1
+            while k % p == 0:
+                k //= p
+        p += 1
+    return n
+
+def h(k, c):
+    return min(k + c + 1 - omega(k),
+               100 + isqrt(k - 1) + 1)
+
+# Existing block budget
+
+def R(b):
+    return 2 * ceildiv(911 * M(b), 1000)
+
+budget = sum(F(R(b), 1) / q**b for b in range(50))
+budget += F(911, 100) * (g/q)**50 / (1 - g/q)
+budget += 2 * q**(-50) / (1 - 1/q)
+
+assert budget < F(35513, 1000)
+
+loss = sum(
+    q**M(b) *
+    (F(445, 1000) * M(b))**R(b) /
+    factorial(R(b))
+    for b in range(20)
+)
+
+loss += 4 * F(3, 4)**80
+assert loss < F(244, 10000)
+
+# Small-jump contribution
+
+def moment(j):
+    return (
+        40 * (F(1, D)**j - q**(-16*j))
+        + 5 * (g/q**j)**16
+          * (1-q**(-j)) / (1-g/q**j)
+    ) / j
+
+mean = moment(1)
+var = moment(2)
+
+assert mean < F(5859, 100000)
+assert var < F(238, 10**7)
+assert var / (var + (F(13,100)-mean)**2) < F(1,200)
+
+# Directed Poisson rounding
+# upper=False produces a lower CDF.
+# upper=True produces an upper CDF.
+
+def poisson(upper=False):
+    lam = [0] * (D + 1)
+    p0 = S
+
+    for b in range(16):
+        m = M(b)
+        for j in range(2, D + 1):
+            x = max(
+                (j-1) * 39**(b+1),
+                25**(b+1) * D
+            )
+            y = min(
+                j * 39**(b+1),
+                25**b * 39 * D
+            )
+
+            if x >= y:
+                continue
+
+            idx = j-1 if upper else j
+
+            p0 = p0 * x**m // y**m + int(upper)
+
+            for t in range(1, 12, 2):
+                v = (
+                    2*m*S*(y-x)**t
+                    // (t*(y+x)**t)
+                )
+                lam[idx] += v + int(upper)
+
+            if upper:
+                lam[idx] += (
+                    1 + 3*m*S*(y-x)**13
+                    // (13*(y+x)**13)
+                )
+
+    P = [p0]
+    CDF = [p0]
+    J = [j*lam[j] for j in range(D+1)]
+
+    for i in range(1, 18001):
+        v = sum(
+            J[j]*P[i-j]
+            for j in range(1, min(i,D)+1)
+        )
+        P.append(v // (S*i) + int(upper))
+        CDF.append(CDF[-1] + P[-1])
+
+    return CDF
+
+CDF = poisson(False)
+CDFup = poisson(True)
+
+assert CDF[7934] * 10000 > 8245*S
+assert CDFup[8064] * 10000 < 8570*S
+
+# Exact truncated convolution by packing coefficients
+# in base 2^192. The length and mass bounds below
+# keep every convolution coefficient below that base.
+
+BITS = 192
+BASE = 1 << BITS
+MASK = BASE - 1
+
+def pack(v):
+    return int.from_bytes(
+        b''.join(x.to_bytes(24, 'little') for x in v),
+        'little'
+    )
+
+def unpack(v, n):
+    v &= (1 << (BITS*n)) - 1
+    a = v.to_bytes(24*n, 'little')
+    return [
+        int.from_bytes(a[24*i:24*i+24], 'little')
+        for i in range(n)
+    ]
+
+def coefficients(b, length, lower):
+    d = 36 * 39**b
+    l = N * 25**b
+    a = []
+
+    for i in range(length):
+        x = max(i*d, l)
+        y = (i+1)*d
+
+        if x >= y:
+            a.append(0)
+        elif lower:
+            a.append(2*T*(y-x)//(x+y))
+        else:
+            a.append(ceildiv(T*(y*y-x*x), 2*x*y))
+
+    return a
+
+def table(lower=False):
+    length = N if lower else 3024
+    maxb = 9 if lower else 11
+    maxr = 16 if lower else 13
+    out = {}
+
+    for b in range(maxb+1):
+        a = coefficients(b, length, lower)
+        A = pack(a)
+
+        p = [T]
+        B = T
+
+        for r in range(1, maxr+1):
+            # No carry between packed coefficients.
+            assert sum(p)*sum(a) < BASE
+
+            raw = unpack(B*A, length)
+
+            if lower:
+                p = [x//T for x in raw]
+            else:
+                p = [ceildiv(x,T) for x in raw]
+
+            B = pack(p)
+
+            total = first = 0
+
+            if lower:
+                indices = range(r, N+1)
+            else:
+                indices = range(length)
+
+            for i in indices:
+                if lower:
+                    f = p[i-r]*S // CDFup[18000-5*(i-r)]
+                else:
+                    j = 17834-5*(i+r)
+                    assert j >= 0
+                    f = ceildiv(p[i]*200*S, 199*CDF[j])
+
+                total += f
+                first += i*f
+
+                if not lower and i % 6:
+                    continue
+
+                num = U*(i*total-first)
+
+                for H in (
+                    range(5,18) if lower
+                    else range(2,29)
+                ):
+                    if i*H <= N*r:
+                        continue
+
+                    den = T*(i*H-N*r)
+
+                    for z in range(1,r):
+                        den *= H-z
+
+                    if lower:
+                        val = num//den
+                    else:
+                        val = ceildiv(num,den)
+
+                    key = (b,H)
+                    if key not in out or val < out[key]:
+                        out[key] = val
+
+    return out
+
+Q = table(False)
+LB = table(True)
+
+def charge(k,c):
+    return Q[block(k),h(k,c)]
+
+def profile_cost(s):
+    return sum(
+        charge(k,int(s[k-1]) if k <= len(s) else 0)
+        for k in range(1,23)
+    )
+
+assert profile_cost('444444444444') == 919049066166
+assert profile_cost('44444443332211') == 966580875910
+assert profile_cost('44443443332311') == 962578760407
+
+# Favorable lower bound for K0=12.
+
+lower12 = sum(
+    LB[block(k),h(k,4 if k < 12 else 0)]
+    for k in range(1,18)
+)
+
+assert lower12 == 1044986241992
+assert lower12 > U
+
+# Tail, zero tolerance.
+
+tail = 0
+
+for k in range(23,128):
+    H = h(k,0)
+    mu = F(2037+445*block(k),1000)
+
+    best = F(1)
+    a = F(1)
+
+    for r in range(1,H):
+        if 20*r >= 11*H:
+            break
+
+        a *= mu / (H-r+1)
+        best = min(best, a / (1-F(20*r,11*H)))
+
+    tail += ceildiv(U*best.numerator,best.denominator)
+
+assert tail == 985435171
+
+fixed = F(244,10000) + (
+    F(tail,U) + F(1,1000)
+) / F(77,100)
+
+assert fixed + F(profile_cost('444444444444'),U) < F(947,1000)
+assert fixed + F(profile_cost('44444443332211'),U) < F(994,1000)
+
+# Dynamic programming over integer tolerances.
+
+def optimize(monotone):
+    dp = {(0,4):(0,'')}
+
+    for k in range(1,23):
+        nxt = {}
+
+        for (used,last),(value,s) in dp.items():
+            for c in range((last if monotone else 4)+1):
+                key = (used+c,c)
+                candidate = (value+charge(k,c),s+str(c))
+
+                if key not in nxt or candidate < nxt[key]:
+                    nxt[key] = candidate
+
+        dp = nxt
+
+    best = {}
+
+    for (used,last),v in dp.items():
+        if used not in best or v < best[used]:
+            best[used] = v
+
+    return best
+
+mono = optimize(True)
+free = optimize(False)
+
+assert min(mono[i][0] for i in range(43)) == 996140401637
+assert min(free[i][0] for i in range(43)) == 987011151229
+
+assert mono[43][0] == 966580875910
+assert free[43][0] == 962578760407
+
+assert F(244,10000) + F(free[42][0],U) > 1
+
+print("K0=13:", profile_cost('444444444444'))
+print("K0=12 lower bound:", lower12)
+print("Monotone optimum:", mono[43])
+print("Unrestricted optimum:", free[43])
+print("All certificate assertions passed.")
+Why the directed rounding is valid
+PROVED.
+
+For \(0<x<y\), put
+\[
+v=\frac{y-x}{y+x}.
+\]
+Then
+\[
+\log(y/x)
+=2\sum_{j\ge0}\frac{v^{2j+1}}{2j+1}.
+\]
+The lower probability calculation truncates the positive series after \(v^{11}\) and rounds down. The upper calculation adds an upper remainder \(3v^{13}/13\), valid because all the relevant bins have \(v\le1/3\).
+
+For reciprocal masses,
+\[
+\frac{2(y-x)}{x+y}
+\le \log(y/x)
+\le \frac{y^2-x^2}{2xy}.
+\]
+The first inequality follows from the same series. The second follows from \(\sinh u\ge u\).
+
+The compound-Poisson recurrence
+\[
+iP_i=\sum_{j=1}^i j\lambda_jP_{i-j}
+\]
+has nonnegative coefficients. Consequently, directed rounding remains valid by induction.
+
+For \(k\ge128\), the previous elementary tail inequality also applies with zero tolerance. In detail,
+\[
+\mu_k\le 2.482+3.21\log(k/5)\le h_k/4.
+\]
+The latter follows by checking \(k=128\), using \(\omega(k)\le\log_2 k\), and comparing derivatives for both branches of \(h_k\).
+
+Taking \(r=\lfloor h_k/3\rfloor\),
+\[
+Q_k\le3(3/8)^{\lfloor h_k/3\rfloor}.
+\]
+Here \(h_k\ge100+\sqrt{k}\) for \(k\ge128\), since \(k+1-\log_2 k\ge100+\lceil\sqrt k\rceil\) in that range. Grouping by \(\lfloor\sqrt k\rfloor\) proves the stated \(0.001\) tail allowance with substantial slack.
+8. Idea 1c — is this genuinely stronger than translation?
+PROVED.
+
+Let
+\[
+\mathcal B_c(n):
+\quad \omega(n-j)\le j+c
+\quad(1\le j<n).
+\]
+Define the tail-barrier property
+\[
+\mathcal T_K(N):
+\quad \omega(N-k)\le k
+\quad(K\le k<N).
+\]
+There is an exact equivalence
+\[
+\boxed{
+\mathcal B_c(n)
+\iff
+\mathcal T_{c+1}(n+c).
+}
+\]
+Indeed, substitute
+\[
+N=n+c,\qquad k=j+c.
+\]
+Thus uniform tolerance four is exactly equivalent, after translation, to the original inequalities from shift five onwards.
+
+Your collaborator is right to distinguish the graded problem.
+
+The graded theorem imposes simultaneous inequalities on the original integer \(n\), with no translation. It has additional content beyond the uniform \(c=4\) statement.
+
+There is also a particularly stark illustration in the present construction.
+
+Since
+\[
+W\mid n,
+\]
+the translated integer \(N=n+4\) satisfies
+\[
+\omega(N-4)=\omega(n)\ge\pi(w)\longrightarrow\infty.
+\]
+Consequently the translation used to obtain \(\mathcal T_5(N)\) fails the missing fourth inequality dramatically for this population.
+
+PROVED. Translation cannot recover the graded conclusion for that translated population.
+
+OPEN. This does not establish a logical separation between the two infinitude statements by every possible mathematical argument.
+9. Idea 1d — correcting the obstruction
+This is the most important proof-audit finding.
+9.1 The previous equation was wrong
+The earlier obstruction restricted the integration variables to
+\[
+E\le u_i\le Ee^x.
+\]
+Under normalized logarithmic measure, their mean is
+\[
+\mathbb E u_i
+=
+\frac1x\int_E^{Ee^x}u\frac{du}{u}
+=
+\frac{E(e^x-1)}x.
+\]
+To get mean \(1/h\), the correct condition is
+\[
+\boxed{E=\frac{x}{h(e^x-1)}.}
+\]
+I previously used
+\[
+E=\frac{1-e^{-x}}{hx}.
+\]
+That is incorrect.
+
+PROVED — withdrawal. The earlier fifty-shift dual lower bound, including its numerical conclusions about arbitrary roughness allocations, cannot be retained.
+
+The positive \(c=4\) certificate does not use this identity and is unaffected.
+9.2 The corrected Jensen obstruction
+PROVED.
+
+Suppose \(E<1/h\), and choose \(x>0\) satisfying
+\[
+\frac{E(e^x-1)}x\le\frac1h.
+\]
+Since \(F\le1\), dropping the denominator gives a lower bound on the Selberg charge.
+
+Restricting to the cube above and using convexity of \(s\mapsto(\rho-s)_+\),
+\[
+\begin{aligned}
+\mathcal Q(h,E;r,\rho)
+&\ge
+\frac{x^r}{(h)_r(\rho-r/h)}
+\mathbb E\left(\rho-\sum_{i=1}^r u_i\right)_+\\
+&\ge \frac{x^r}{(h)_r}.
+\end{aligned}
+\]
+Therefore every single-subset charge satisfies
+\[
+\boxed{
+Q(h,E)\ge
+\min_{1\le r<h}\frac{x^r}{(h)_r}.
+}
+\]
+One may include the trivial majorant 1 in the minimum.
+9.3 Tolerance three at shifts one and two
+For both shifts,
+\[
+h=5,\qquad E=\frac1{36}.
+\]
+Choose the rational number
+\[
+x=\frac{317}{100}.
+\]
+We require
+\[
+e^{3.17}<1+\frac{36}{5}(3.17)=23.824.
+\]
+VERIFIED. Numerically \(e^{3.17}\approx23.80748436\).
+
+An exact rational certificate for this inequality is
+from fractions import Fraction as F
+from math import factorial
+
+x = F(317,100)
+
+upper = sum(x**j / factorial(j) for j in range(31))
+upper += x**31 / factorial(31) / (1-x/32)
+
+assert upper < 1 + F(36,5)*x
+
+bounds = [
+    x**r / (factorial(5)//factorial(5-r))
+    for r in range(1,5)
+]
+
+assert min(bounds) == F(100489,200000)
+assert 2*min(bounds) > 1
+The four lower bounds are approximately
+Order \(r\)	Lower bound
+1	0.634000
+2	0.502445
+3	0.530917
+4	0.8415
+In particular,
+\[
+\boxed{Q_1+Q_2\ge1.00489.}
+\]
+PROVED. At the current \(A=36\) roughness cutoff, both proposed profiles
+\[
+(3,3,4,4,\ldots)
+\]
+and
+\[
+(3,3,3,4,4,\ldots)
+\]
+are impossible to certify by separately applying a single weighted-subset inequality to each shift and summing the costs.
+
+This already holds with a perfect Selberg denominator and zero block loss.
+
+The actual improved upper-charge calculations are substantially above this obstruction.
+Shift	\(c_k=3\) charge
+1	0.551670401372
+2	0.551670401372
+3	0.253896143571
+4	0.091910254275
+9.4 Can roughness be concentrated on the first shifts?
+PROVED. The block budget still constrains the sum of the roughness exponents.
+
+For a block of normalized exponent interval \((v,u]\) forbidding \(m\) shifts, its logarithmic mass is
+\[
+\lambda=m\log(u/v).
+\]
+The earlier necessary condition
+\[
+R>2\lambda
+\]
+when the normalized block loss is below one remains valid.
+
+Together with
+\[
+u\log(u/v)\ge u-v,
+\]
+it implies
+\[
+\sum_k E_k\le\frac12+o(1)
+\]
+for the corresponding block architecture.
+
+OPEN. This constraint by itself is insufficient to re-establish my withdrawn general obstruction.
+
+In particular, raising the first two roughness exponents above \(1/36\) would reduce the corrected Jensen lower bound. It would spend additional lower-sieve budget, but a general impossibility result now needs a sharper optimization incorporating the actual block costs.
+
+The fixed-schedule obstruction should not be extrapolated to that setting.
+10. Idea 2 — multiplying survival
+This is a worthwhile direction, although there is a significant distinction between two different probability spaces.
+10.1 What exactly would be sufficient?
+PROVED.
+
+Let \(\mathcal P_X\) be the actual constructed population and let \(F_k\) be the failure event at shift \(k\). Write \(G_k=F_k^c\).
+
+Suppose one can prove
+\[
+\Pr_{\mathcal P_X}\left(\bigcap_{k\le H}G_k\right)
+\ge c_0\prod_{k\le H}(1-Q_k)
+\]
+with a fixed \(c_0>0\).
+
+If
+\[
+\sup_k Q_k<1,
+\qquad
+\sum_k Q_k<\infty
+\]
+uniformly in the relevant limit, then the product is bounded below by a positive constant.
+
+Indeed, with \(Q_k\le a<1\),
+\[
+\log(1-Q_k)\ge-\frac{Q_k}{1-a}.
+\]
+The required population survives with positive relative density.
+
+One normalization issue must be handled carefully. Our existing \(Q_k\) are upper charges relative to \(M\), whereas the actual population is only guaranteed to have size \((0.9756-o(1))M\). Thus a safe marginal-probability bound is
+\[
+\Pr_{\mathcal P_X}(F_k)
+\le\frac{Q_k+o(1)}{0.9756-o(1)}.
+\]
+The same distinction is needed in any proposed product theorem.
+10.2 What does the \(A=36\) product look like?
+VERIFIED.
+
+Using the newly computed charges for uniform \(c=3\) over the first 22 shifts,
+\[
+\sum_{k=1}^{22}Q_k
+=1.792654057144,
+\]
+and
+\[
+\prod_{k=1}^{22}(1-Q_k)
+\approx0.095173747.
+\]
+The remaining tail is small.
+
+HEURISTIC. This is much more promising than the old product near \(0.0004\). Even a product lower bound with a fairly poor absolute constant could suffice.
+
+OPEN. The product is currently a diagnostic, not a certified survival probability.
+11. Idea 2a — Bonferroni with intersections
+11.1 Correct direction
+PROVED.
+
+The valid upper bound is
+\[
+\Pr\left(\bigcup_k F_k\right)
+\le
+\sum_k\Pr(F_k)
+-\sum_{j<k}\Pr(F_j\cap F_k)
++\sum_{i<j<k}\Pr(F_i\cap F_j\cap F_k).
+\]
+This requires lower bounds for the pair intersections and upper bounds for the triples.
+
+For exactly two events,
+\[
+\Pr(G_1\cap G_2)
+=
+1-\Pr(F_1)-\Pr(F_2)+\Pr(F_1\cap F_2).
+\]
+The sign is correct.
+
+The primary obstacle is obtaining a useful positive lower bound for the intersection.
+11.2 The minimum modulus expense
+PROVED.
+
+For \(c=3\), failures at shifts one and two require five distinct primes above \(X^{1/36}\) at each shift.
+
+A direct positive divisor witness for both events therefore has
+\[
+d_1d_2>X^{10/36}.
+\]
+The minimum normalized exponent cost is
+\[
+\boxed{\frac{10}{36}=0.277777\ldots.}
+\]
+The previous fixed lower block sieve uses approximately \(0.9865\) of the available exponent.
+
+Combining it directly with both forced divisors would require more than
+\[
+0.9865+0.2777>1.
+\]
+Even a single five-factor failure witness costs at least \(5/36\), exceeding the spare lower-sieve budget.
+
+PROVED. The existing fixed block lower-bound expansion cannot simply be reused inside those forced-divisor sums.
+
+A redesigned lower sieve would need cost below
+\[
+1-\frac{10}{36}=\frac{13}{18}
+\]
+even for the cheapest witnesses. For typical larger witnesses the available level is smaller still.
+11.3 A further difficulty — overcounting
+PROVED.
+
+Counting all pairs of five-prime divisors gives the quantity
+\[
+\binom{Z_1}{5}\binom{Z_2}{5},
+\]
+where \(Z_k\) counts the large prime factors.
+
+It satisfies
+\[
+1_{F_1\cap F_2}
+\le\binom{Z_1}{5}\binom{Z_2}{5}.
+\]
+This is the wrong direction for a direct lower bound.
+
+One can divide by a worst-case multiplicity bound. Since \(Z_k\le35\) for primes strictly exceeding \(X^{1/36}\),
+\[
+1_{F_1\cap F_2}
+\ge
+\frac{\binom{Z_1}{5}\binom{Z_2}{5}}
+{\binom{35}{5}^2}.
+\]
+This is valid but far too wasteful.
+
+A useful construction needs unique witnesses, restricted factor patterns or an additional signed sieve.
+11.4 Can correcting just the first pair suffice?
+PROVED within the present charge calculation.
+
+Even if \(F_1\) and \(F_2\) were treated perfectly jointly, the existing charge for shifts 3–22 is
+\[
+1.792654057144-2(0.551670401372)
+=0.689313254400.
+\]
+The remaining available allowance for the union \(F_1\cup F_2\) would be approximately
+\[
+0.9756-0.689313254400
+=0.286286745600,
+\]
+before the tail.
+
+Thus a useful two-shift joint estimate must be substantially stronger than merely saving the \(0.1277\) excess of the first two separate charges over the population budget.
+
+OPEN. I have not obtained this joint estimate.
+12. Idea 2b — sequential sieving
+12.1 Why a marginal bound cannot simply be iterated
+PROVED.
+
+Define
+\[
+S_j=\bigcap_{i=1}^jG_i.
+\]
+The needed estimate is
+\[
+\Pr(F_j\mid S_{j-1})\le Q'_j<1.
+\]
+From the marginal bound alone we obtain only
+\[
+\Pr(F_j\mid S_{j-1})
+\le
+\frac{\Pr(F_j)}{\Pr(S_{j-1})}.
+\]
+Substitution into the chain rule gives the original additive bound.
+
+Consequently, sequential conditioning produces no improvement without an additional distribution theorem for the survivors.
+12.2 What lower sieve is available for a bounded factor count?
+PROVED.
+
+For an integer-valued count \(Z\), the exact expansion is
+\[
+1_{\{Z\ge h\}}
+=
+\sum_{r=h}^{Z}
+(-1)^{r-h}\binom{r-1}{h-1}\binom Zr.
+\]
+Equivalently, one can construct upper and lower bounds by consecutive alternating truncations.
+
+This is the appropriate elementary starting point for a sieve imposing “at most \(h-1\) selected prime factors.”
+
+The modulus cost, however, depends on the selected primes.
+
+If only primes in
+\[
+X^E<p\le X^\eta
+\]
+are counted, an order-\(r\) factorial moment has exponent expense up to \(r\eta\).
+
+For \(h=5\), even the initial order-five moment costs \(5\eta\). A signed correction through order six costs \(6\eta\).
+
+The full existing lower block expansion leaves insufficient room for either when \(\eta\ge1/36\).
+
+One can instead count a truncated band and exploit the size restriction
+\[
+Z_{>\eta}\le\left\lfloor\frac1\eta\right\rfloor.
+\]
+But that changes the threshold for the truncated count and generally incurs another substantial loss.
+12.3 The missing result
+OPEN.
+
+A sufficient statement for the first several shifts would be a uniform estimate of the following kind:
+\[
+\#\{n\in\mathcal P_X:
+S_{j-1},\ d\mid n-j\}
+\le
+(1+\varepsilon)
+\frac{\#\{n\in\mathcal P_X:S_{j-1}\}}{d}
+\,C_j(d),
+\]
+for the range of divisors used by the variable-level weighted charges, with the resulting total conditional charge below one.
+
+The existing Selberg upper bound controls the left side relative to the original main term \(M\). It does not supply the surviving-population factor.
+
+That missing factor is exactly the desired gain.
+13. Idea 2c — a joint weighted-subset majorant
+There is a useful rigorous obstruction to one natural version of the proposal.
+13.1 Positive mixed factorial moments cannot help by themselves
+PROVED.
+
+Suppose a proposed majorant for the union of two failures is a polynomial
+\[
+P(x,y)=\sum_{a,b\ge0}c_{ab}
+\binom xa\binom yb,
+\]
+with every coefficient nonnegative, zero constant term, and
+\[
+P(x,y)\ge1_{\{x\ge h_1\text{ or }y\ge h_2\}}
+\]
+for all nonnegative integer arguments.
+
+Then the pure components
+\[
+P_1(x)=P(x,0),\qquad P_2(y)=P(0,y)
+\]
+must separately satisfy
+\[
+P_1(x)\ge1_{\{x\ge h_1\}},
+\qquad
+P_2(y)\ge1_{\{y\ge h_2\}}.
+\]
+Because the mixed coefficients are nonnegative,
+\[
+P(x,y)\ge P_1(x)+P_2(y).
+\]
+Thus its expectation cannot improve on the sum of the corresponding pure majorants.
+
+The same argument applies to a nonnegative weighted sum of mixed divisor-subset monomials when it must be valid on the full product configuration space, including configurations in which the other shift has no counted factors.
+Consequence
+PROVED. A pooled positive-subset sum alone cannot escape the overcharging problem in this class.
+
+To improve the cost, the joint majorant must use at least one of the following:
+- Signed coefficients.
+- A nontrivial constant term and a different optimization.
+- Additional constraints on the feasible factor configurations.
+- A different majorant whose evaluation is not a sum of nonnegative divisor monomials.
+13.2 Pooling all large factors
+PROVED.
+
+The simple implication
+\[
+F_1\cup F_2\Longrightarrow Z_1+Z_2\ge5
+\]
+is true.
+
+But the pooled normalized logarithms satisfy only
+\[
+\sum u_i\le2,
+\]
+and the reciprocal prime intensity is doubled.
+
+The corresponding pooled inequality has a denominator involving
+\[
+\rho-\frac{2r}{5}
+\]
+instead of \(\rho-r/5\).
+
+With \(\rho<1\), it permits at most \(r=2\). Both the doubled intensity and the weakened denominator work against the proposed improvement.
+
+OPEN. A more sophisticated joint construction exploiting the separate size constraints might improve on this, but it would have to move outside the positive-monomial class just proved ineffective.
+14. Idea 2d — signed factorial-moment polynomials
+HEURISTIC — my preferred next route.
+
+This is the most promising of the proposed methods because it can directly reduce the per-shift overcharging and the cross-shift overcharging simultaneously.
+
+Let
+\[
+Z_{j,\ell}
+=
+\#\{p\mid n-j:X^{a_\ell}<p\le X^{b_\ell}\}.
+\]
+Partition the allowable exponent range into rational bands.
+
+Seek a polynomial
+\[
+P(\mathbf Z)
+=
+\sum_{\mathbf r}c_{\mathbf r}
+\prod_{j,\ell}\binom{Z_{j,\ell}}{r_{j,\ell}}
+\]
+satisfying
+\[
+P(\mathbf z)\ge
+1_{\{\text{at least one relevant shift fails}\}}
+\]
+on every arithmetically feasible configuration, together with
+\[
+P(\mathbf z)\ge0.
+\]
+The feasible configurations satisfy the individual size constraints
+\[
+\sum_\ell a_\ell z_{j,\ell}\le1.
+\]
+These yield a finite integer configuration space whenever the smallest endpoint is positive.
+14.1 Exact modulus-budget constraint
+PROVED.
+
+A factorial monomial with multi-index \(\mathbf r\) can force a divisor product as large as
+\[
+X^{t(\mathbf r)},
+\qquad
+t(\mathbf r)=\sum_{j,\ell}b_\ell r_{j,\ell}.
+\]
+Positive coefficients can use the variable-level Selberg upper bound with support
+\[
+X^{(0.998-t(\mathbf r))/2}.
+\]
+Negative coefficients require lower bounds for the corresponding factorial moments, or some separate lower bound that can replace them without losing the saving.
+
+If \(U_{\mathbf r}\) and \(L_{\mathbf r}\) are valid upper and lower moment estimates, then
+\[
+\mathbb E P
+\le
+\sum_{c_{\mathbf r}>0}c_{\mathbf r}U_{\mathbf r}
++
+\sum_{c_{\mathbf r}<0}c_{\mathbf r}L_{\mathbf r}.
+\]
+This gives a finite linear optimization problem after the moment bounds are supplied.
+14.2 Why cancellation is essential
+PROVED.
+
+If the only available lower moment bound is zero, replacing each negative coefficient's contribution by zero discards every corresponding saving.
+
+A signed polynomial may be pointwise excellent yet useless for a sieve proof if all its negative terms lack lower estimates.
+
+This is the central technical requirement for Idea 2.
+14.3 A promising refinement
+HEURISTIC.
+
+Before attempting a two-shift polynomial, I would target a one-shift signed improvement at \(h=5\).
+
+The current cost is
+\[
+Q(5,1/36)\le0.5516704.
+\]
+The remaining costs make a target near \(0.14\) per first shift desirable if the rest of the certificate is unchanged.
+
+A reduction from \(0.55\) to \(0.35\) would already be significant, but would still leave the uniform \(c=3\) problem open unless there were additional savings farther down the profile.
+
+The advantage of starting with one shift is that the negative factorial moments require smaller forced-divisor products than the corresponding mixed moments.
+
+OPEN. I do not have a signed polynomial and valid lower estimates that meet the required objective.
+15. Idea 2e — quantified near-independence
+15.1 Independent-residue model
+Here your collaborator's intuition can be made rigorous.
+
+PROVED in the independent-residue model.
+
+Fix two distinct shifts \(j,k\le4\) and a prime \(p>X^{1/36}>H\).
+
+The pair of indicators
+\[
+(I_{p,j},I_{p,k})
+=
+(1_{p\mid n-j},1_{p\mid n-k})
+\]
+under uniform residue sampling has law
+Outcome	Probability
+\((0,0)\)	\(1-2/p\)
+\((1,0)\)	\(1/p\)
+\((0,1)\)	\(1/p\)
+\((1,1)\)	\(0\)
+Compare this with two independent Bernoulli variables of parameter \(1/p\).
+
+The total variation distance is exactly
+\[
+\frac2{p^2}.
+\]
+For a product over different primes, total variation is bounded by the sum of the individual distances.
+
+Therefore, for arbitrary events \(A_j,A_k\) determined by the large-prime indicators at their respective shifts,
+\[
+\boxed{
+\left|
+\Pr(A_j\cap A_k)-\Pr(A_j)\Pr(A_k)
+\right|
+\le
+2\sum_{p>X^{1/36}}\frac1{p^2}
+\le
+\frac{2}{X^{1/36}-1}.
+}
+\]
+The final inequality can equivalently be replaced with a slightly weaker bound using the integer floor of \(X^{1/36}\).
+
+The same conclusion holds when we condition on restrictions at disjoint smaller primes, because the independent-residue model factors over primes.
+
+In particular, this proves near-independence for the failure events \(F_j,F_k\), \(j,k\le4\), in that model.
+15.2 Why the transfer to integers fails
+PROVED.
+
+The prime indicators of actual integers up to \(X\) have a deterministic restriction absent from the model:
+\[
+\prod_{p\mid n-j}p\le X.
+\]
+Even at a single shift, this creates a macroscopic discrepancy.
+
+For example, consider the count of distinct primes above \(X^{1/2}\).
+
+For an actual integer at most \(X\), this count is at most one.
+
+In the independent-residue model, its limiting distribution is Poisson with mean
+\[
+\sum_{\sqrt X<p\le X}\frac1p
+=\log2+o(1).
+\]
+Consequently, the independent model gives probability
+\[
+1-e^{-\log2}(1+\log2)
+=
+\frac{1-\log2}{2}
+\approx0.153426
+\]
+to an event that is impossible for actual integers.
+
+That discrepancy does not go to zero.
+
+PROVED. The estimate based solely on \(\sum1/p^2\) cannot transfer the complete large-prime indicator distribution to integers.
+
+This does not disprove near-independence between different shifts after correcting their marginal factor distributions. It identifies exactly why CRT alone is insufficient.
+15.3 A valid transfer statement for low-degree observables
+PROVED.
+
+For distinct primes \(p_1,\ldots,p_r\), each assigned one residue condition, CRT gives
+\[
+\#\{n\in(X/2,X]:
+n\equiv a_i\pmod{p_i}\}
+=
+\frac{X}{2p_1\cdots p_r}+O(1).
+\]
+For a weighted sum of such divisibility monomials with coefficient magnitudes bounded by \(X^{o(1)}\), total modulus at most \(X^{1-\varepsilon}\), and at most \(X^{1-\varepsilon+o(1)}\) terms, the total discrepancy is
+\[
+O(X^{1-\varepsilon+o(1)}).
+\]
+This remains negligible relative to
+\[
+X\exp(-O(L^2))=X^{1-o(1)}.
+\]
+Thus low-degree, modulus-controlled joint moments can be transferred.
+
+OPEN. The full failure indicators require either sufficiently accurate polynomial approximations supported in that allowed range, or a stronger distribution theorem.
+15.4 Pairwise independence would still be insufficient
+PROVED.
+
+Even exact pairwise independence does not guarantee positive simultaneous survival.
+
+Let \(U,V\) be independent fair bits and define
+\[
+G_1=\{U=1\},\qquad
+G_2=\{V=1\},\qquad
+G_3=\{U\oplus V=1\}.
+\]
+Each event has probability \(1/2\), and every pair is independent. However,
+\[
+\Pr(G_1\cap G_2\cap G_3)=0.
+\]
+A successful product argument therefore requires either higher-order joint control, conditional control, or a specific structural inequality for these sieve events.
+16. What changed in the obstruction?
+Your collaborator's two ideas are indeed attacking distinct parts of the proof.
+Assumption	Graded tolerance	Product survival	Signed polynomial
+Fixed roughness schedule	Retained	Retained	Can be retained
+Single weighted subset per shift	Retained	May be retained	Removed
+Separate upper charges	Retained	Retained initially	Can be removed
+Sum by union bound	Retained	Removed	Can be removed
+Need lower joint moments	No	Generally yes	Yes for negative terms
+Certified progress	Yes	No	No
+PROVED. The graded method succeeds because it changes the required thresholds while leaving the underlying sieve rigorous.
+
+HEURISTIC. The product method has substantially greater potential for reducing the uniform tolerance, but it requires genuinely new control of the sieved population.
+
+OPEN. The corrected general obstruction no longer establishes that adjusting the roughness allocation is futile. That direction deserves to be reopened alongside the signed-polynomial approach.
+17. Recommended next experiment
+I would now give priority to the following finite optimization problem.
+
+HEURISTIC — proposed experiment.
+
+Keep the \(A=36\) block population but investigate a family of cheaper lower-bound sieves specifically for negative moments with forced exponent \(t\).
+
+Compute the achievable lower population factor
+\[
+\mathcal L(t)
+\]
+for
+\[
+t=0,\ 0.025,\ 0.05,\ldots,0.40.
+\]
+The necessary modulus constraint is
+\[
+\sum_b\frac{R_b(t)}{36q^b}+t<1.
+\]
+For each \(t\), independently optimize the even block orders \(R_b(t)\), including the option of using different block partitions.
+
+The central question is whether one can establish any useful bound of the form
+\[
+\#\{n\in\mathcal P_X:d\mid n-k\}
+\ge
+(\mathcal L(t)-o(1))\frac Md,
+\qquad d\le X^t.
+\]
+If \(\mathcal L(t)\) remains positive through a meaningful range, signed factorial polynomials become an actual numerical optimization problem with rigorous input bounds.
+
+If it collapses almost immediately, then this identifies the next genuine bottleneck in the present architecture.
+
+I attempted an exploratory optimization of these lower-sieve orders, but the calculation timed out. I have no verified numerical result for \(\mathcal L(t)\) beyond the original population bound.
+18. Final assessment
+Idea	What it would prove	Status	Weakest step
+Collaborator's old graded profile	Zero tolerance from 29	VERIFIED, proof extension complete	Conservative old charges
+New graded cutoff	Zero tolerance from 13, tolerance four before	PROVED with certificate	First two shifts
+Minimum-sum monotone profile	Total tolerance 43	PROVED with certificate	Only about 0.0064 cost margin
+Minimum-sum optimization	No profile of sum 42 on the tested grid	VERIFIED	Finer grids could improve it
+Continuous cutoff obstruction	\(K_0=12\) fails for the fixed costing architecture	PROVED with certificate	Scope restricted to that architecture
+Corrected Jensen argument	First two tolerance-three shifts already cost \(>1\)	PROVED	Requires fixed \(E=1/36\)
+Previous general fifty-shift obstruction	Uniform three impossible under arbitrary allocation	WITHDRAWN	Incorrect logarithmic-mean equation
+Second-order Bonferroni	Lower union cost	OPEN	Lower bounds for joint failures
+Sequential sieve	Multiplicative conditional survival	OPEN	Distribution inside surviving sets
+Positive mixed-subset majorant	Joint treatment of shifts one and two	PROVED ineffective in the stated class	Pure configuration constraints
+Signed factorial polynomial	Potential uniform \(c=3\)	OPEN	Negative coefficients need lower moments
+Independent-residue near-independence	Pairwise error \(O(X^{-1/36})\) in the model	PROVED	Transfer to actual integers
+Product diagnostic at uniform three	Survival product approximately 0.0952	HEURISTIC	No arithmetic product inequality
+Bottom line. The graded-tolerance idea produces a substantive improvement with the same leading counting exponent. Uniform tolerance three remains open in this investigation. The strongest immediate opportunity is now twofold — recover the roughness-allocation question after correcting my obstruction, and develop lower bounds for forced-divisor populations so that signed majorants can be used without discarding their savings.

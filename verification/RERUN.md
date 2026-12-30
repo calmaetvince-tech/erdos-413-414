@@ -1,0 +1,78 @@
+# Re-run log, 30 December 2026
+
+Everything below was executed again from the files in this repository on the day of publication (cloud Linux machine, gcc -O2, Python 3 standard library).
+
+## #413 counts
+
+```
+$ ./b 1000000000
+upto 100000: barriers 1187 (this decade 905)
+upto 1000000: barriers 5942 (this decade 4755)
+upto 10000000: barriers 32873 (this decade 26931)
+upto 100000000: barriers 200209 (this decade 167336)
+upto 1000000000: barriers 1288601 (this decade 1088392)
+maxgap 11274 after 795867960
+barriers mod 30: 0:628337 3:2 4:2 5:2 6:4 8:18 9:2 10:1 12:17 14:14 17:1 18:220424 20:18 22:1 24:439755 26:1 28:2
+
+$ ./r 1000000000        # 1-relaxed
+upto 1000000: barriers 212187 (this decade 181567)
+upto 10000000: barriers 1525230 (this decade 1313043)
+upto 100000000: barriers 11328001 (this decade 9802771)
+upto 1000000000: barriers 86349983 (this decade 75021982)
+maxgap 174 after 884065650
+
+$ ./r2 1000000000       # 2-relaxed
+upto 1000000000: barriers 464091126 (this decade 410984042)
+maxgap 26 after 992039475
+
+$ ./r3 1000000000       # 3-relaxed
+upto 1000000000: barriers 831782542 (this decade 744338432)
+maxgap 10 after 736313418
+
+$ ./b3 1000000000       # barriers outside the classes 0, 18, 24 mod 30
+exceptions mod30 85, largest 725594114, composite n-1 18
+```
+
+All values agree with `erdos-413/README.md`.
+
+## #413 certificates
+
+```
+$ python3 cert_tolerance4.py        ->  All certificate inequalities passed.
+$ python3 cert_graded.py            ->  K0=13: 919049066166
+                                        K0=12 lower bound: 1044986241992
+                                        Monotone optimum: (966580875910, '4444444333221100000000')
+                                        Unrestricted optimum: (962578760407, '4444344333231100000000')
+                                        All certificate assertions passed.
+$ python3 cert_first_two_shifts.py  ->  All assertions passed.
+$ python3 cert_profiles_extra.py    ->  Extra profile assertions passed.
+```
+
+The first three files are Codex's code exactly as printed in its replies (the only addition is a final `print` in the third). "Optimum" in the output of `cert_graded.py` means optimum among profiles with every tolerance at most 4.
+
+## #414
+
+```
+$ ./h1s 3 100000   (run in three pieces)
+```
+All 99,997 rows (k = 3 … 99,999) are identical to `erdos-414/data/erdos414_rivers_k3_to_99999.csv`.
+
+```
+$ ./hc 30000 35000
+k0=30000 squares=35000 merged=35000 hits=4424 rate=0.1264 hit*ln=2.785
+k0=100000 squares=40000 merged=40000 hits=4891 rate=0.1223 hit*ln=2.894
+k0=300000 squares=40000 merged=40000 hits=4423 rate=0.1106 hit*ln=2.816
+k0=1000000 squares=40000 merged=40000 hits=4030 rate=0.1008 hit*ln=2.792
+k0=3000000 squares=40000 merged=40000 hits=3867 rate=0.0967 hit*ln=2.886
+```
+These five windows agree with the table in `erdos-414/README.md`. The two largest windows (K from 10,000,001 and from 30,000,001) were **not** re-run today because the job hit a time limit; their values in the table are from the original run of 30 December and from Codex's independent reproduction.
+
+## Independent reviews
+
+Three separate AI review agents (fresh instances of Claude with no access to the working conversation) examined the repository before publication. Their reports are in this folder, unedited:
+
+- `review-proofs.md`: adversarial read of the upper bound, of Theorems G and G′ and of the certificate code.
+- `review-claims.md`: wording, credit, consistency, privacy.
+- `review-numbers.md`: independent recomputation of the numerical claims (if present).
+
+The reports describe the repository **before** the corrections they asked for were made. The main changes made in response: credit to Lau for the qualitative form of the graded theorems; credit for the known barrier counts; fuller prior-art note for the upper bound; the false "minimum 43 / optimal from shift 13" side-claims flagged and the stronger profiles added as Claim 5; description of the third-party reproduction of the #414 data made neutral.

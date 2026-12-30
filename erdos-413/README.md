@@ -1,0 +1,118 @@
+# Erdős #413: barriers for ω
+
+Notation: $\omega(m)$ is the number of distinct prime factors of $m$; $L=\log\log X$.
+
+- $n$ is a **barrier** if $\omega(n-k)\le k$ for every $1\le k<n$. $B(X)$ = number of barriers $n\le X$.
+- $n$ is a **$c$-relaxed barrier** if $\omega(n-k)\le k+c$ for every $1\le k<n$. $B_c(X)$ counts them. ($c=0$ is a barrier.)
+- A **graded profile** is a sequence of tolerances $c_1,c_2,\dots$; $n$ satisfies it if $\omega(n-k)\le k+c_k$ for every $1\le k<n$.
+
+All counts below start at $n=3$ (the integers 1 and 2 are excluded by convention).
+
+**Status of everything on this page: AI-written, AI-checked, not refereed.** Claims 2–5 are asymptotic (they need $L>100$) and give no explicit example. The certificate scripts check the final numerical inequalities only.
+
+## 1. Upper bound
+
+**Claim 1.** $B(X)\le X\exp\left(-\tfrac14L^2+O(L\log L)\right)$, and the same with $O_c$ for $B_c(X)$, any fixed $c$.
+
+Proof: [`UPPER-BOUND.md`](UPPER-BOUND.md). One page; pure Brun sieve (Bonferroni truncation) on the primes in $(K,z]$ with $K=\lfloor L\rfloor$, $z=X^{1/(4R)}$, $R=2\lceil10L^2\rceil$, and a different weight $t_k=k/L$ for each shift $k\le K$. The exponent $\tfrac14$ is $\tfrac12-\tfrac14$: the sieve saves $\tfrac12L^2$ and the weights cost $\int_0^1x\log(1/x)\,dx=\tfrac14$.
+
+## 2. Relaxed barriers: tolerance 4
+
+**Claim 2.** There are infinitely many 4-relaxed barriers, and
+
+$$B_4(X)\ge X\exp\left(-\left(\tfrac14+o(1)\right)L^2\right).$$
+
+Together with Claim 1: $\log\bigl(X/B_c(X)\bigr)\sim\tfrac14L^2$ for every fixed $c\ge4$.
+
+Proof text: [`../codex-replies/413-05-tolerance-4.txt`](../codex-replies/413-05-tolerance-4.txt) (an earlier version with $c=6$ is in `413-04-relaxed-barriers-c6-and-414-verification.txt`). Certificate: [`certificates/cert_tolerance4.py`](certificates/cert_tolerance4.py).
+
+Outline of the construction, in Codex's notation:
+
+1. Restrict to $n\in(X/2,X]$ with $W\mid n$, $W=\prod_{p\le L^{3/2}}p$. Then for $k\le H=\lceil10L\rceil$ the small prime factors of $n-k$ are exactly those of $k$.
+2. Prescribe exactly $a_k\approx\min(k,L)$ prime factors of $n-k$ in $(L^{3/2},X^{1/L^5}]$ for each $k\le H$. The density of this population is $\exp(-(\tfrac14+o(1))L^2)$; this is where the exponent comes from.
+3. Lower-bound sieve in blocks: for block $b$, forbid primes in $(X^{1/(Aq^{b+1})},X^{1/(Aq^b)}]$ from dividing the first $m_b$ shifts, with Bonferroni level $R_b$. Parameters $A=36$, $q=39/25$, $m_b=\lfloor5\cdot1.149^b\rfloor$, $R_b=2\lceil0.911\,m_b\rceil$.
+4. A violation at shift $k$ then needs at least $h_k$ further prime factors above the roughness threshold of that shift. Its frequency is bounded from above with a weighted $r$-subset inequality and a Selberg upper-bound sieve whose level depends on the size of the forced divisor.
+5. The certificate checks, in exact integer arithmetic with directed rounding, that the block loss plus the sum of all violation bounds is below 1 (it is below 0.848 for $c=4$).
+
+**Prior work.** The barrier counts in section 5 are known (Lu, Mian–Siddique, backlands420, as credited in jartox11's write-up). That *some* fixed $c$ works infinitely often follows at once from Lau's theorem ($\omega(N-j)\le C\log j$ infinitely often, with an unspecified absolute $C$) by translation; the translation is noted by Lau and by Mian–Siddique. A block Brun sieve on a primorial progression with factorial moments is used in Uyar's Lean development. We did not find an explicit numerical tolerance or the quantitative lower bound in the sources we could open, and we do not claim more than that.
+
+**Exact equivalence (elementary).** $n$ is $c$-relaxed if and only if $N=n+c$ satisfies $\omega(N-k)\le k$ for every $c+1\le k<N$. So Claim 2 says: the barrier inequalities hold from shift 5 onwards for infinitely many $N$, with no control at all on shifts 1 to 4 (in the construction, $\omega(N-4)=\omega(n)\to\infty$).
+
+## 3. Graded barriers
+
+**Claim 3 (Theorem G′).** There are infinitely many $n$ with
+
+$$\omega(n-k)\le\begin{cases}k+4,&1\le k\le12,\\k,&13\le k<n,\end{cases}$$
+
+and at least $X\exp(-(\tfrac14+o(1))L^2)$ of them up to $X$.
+
+**Claim 4 (Theorem G).** The same with
+
+$$\omega(n-k)\le\begin{cases}k+4,&1\le k\le7,\\k+3,&8\le k\le10,\\k+2,&11\le k\le12,\\k+1,&13\le k\le14,\\k,&15\le k<n.\end{cases}$$
+
+Proof text: [`../codex-replies/413-06-graded-barriers-and-joint-survival.txt`](../codex-replies/413-06-graded-barriers-and-joint-survival.txt), sections 3 to 7. Certificates: [`certificates/cert_graded.py`](certificates/cert_graded.py).
+
+Unlike Claim 2, these control **every** shift of the same integer $n$; they do not follow from Claim 2 by translation. **Qualitatively they are not new:** Lau's Theorem 1.3 translated by one gives $\omega(n-k)\le C\log(k+2)$ for all $k$, hence tolerance 0 from some shift on and bounded tolerance before, with unspecified constants. The explicit constants and the count are what is claimed here.
+
+**Claim 5 (stronger profiles, same proof).** The proof in section 3 of Codex's text allows any bounded tolerance profile, but its search only tried tolerances up to 4. Using the same certified cost table with tolerances up to 6 (found by a review agent on 30 December 2026, re-checked by Claude; arithmetic in [`certificates/cert_profiles_extra.py`](certificates/cert_profiles_extra.py)):
+
+- tolerance 5 for $1\le k\le10$ and $\omega(n-k)\le k$ for every $k\ge11$: total cost $<0.757$;
+- tolerance 6 for $1\le k\le9$ and 0 for every $k\ge10$: total cost $<0.881$;
+- the profile $5,5,5,4,3,4,3,2,2,2,1,1$ and 0 for every $k\ge13$ (total tolerance 37): total cost $<0.937$.
+
+Each comes with the same lower bound $X\exp(-(\tfrac14+o(1))L^2)$. This claim has had less scrutiny than claims 3–4: nobody but the two AI systems has looked at it.
+
+Certified costs (budget is 1):
+
+| Profile | Block loss | Shifts 1–22 | Tail allowance | Total |
+| --- | --- | --- | --- | --- |
+| G′: 4 for $k\le12$, then 0 | 0.0244 | 0.919049… | $(0.000985…+0.001)/0.77$ | $<0.947$ |
+| G: 4444444 333 22 11, then 0 | 0.0244 | 0.966581… | same | $<0.994$ |
+
+Limits, as certified in the same file, **all under the restriction that every tolerance is at most 4**: zero tolerance from shift 12 does not pass (a lower bound for the cost, with every rounding taken in the method's favour, is 1.044986), and no profile of total tolerance 42 passes on the parameter grid used. Codex's text states these without the restriction ("$K_0=13$ is optimal", "minimum total tolerance 43"); as Claim 5 shows, that is wrong. With tolerances up to 6 on this grid the smallest passing total is 37 (the best profile of total 36 costs 1.0015). The tail $k\ge128$ (allowance 0.001) is bounded by a hand argument in the text, not by a script, and `cert_graded.py` takes the constant 0.77 from `cert_tolerance4.py`. All of these are statements about this proof architecture, not about the true problem.
+
+## 4. What is open
+
+- **Tolerance 3 (uniform).** Open. An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.
+- **Multiplying survival probabilities** instead of adding failure probabilities (the union bound). Heuristically the gain is large (for uniform tolerance 3 the first 22 failure bounds sum to 1.79 but the product of survivals is about 0.095). Not proved: near-independence of two shifts is proved only in the independent-residue model, and the transfer to actual integers is open.
+- **Tolerance 0**, i.e. Erdős's question. Untouched. Already the first two shifts together require $n-1$ to be a prime power and $\omega(n-2)\le2$ simultaneously, which is beyond what sieve methods are known to give (the parity problem).
+
+## 5. Numerical data
+
+Computed with `code/b.c` (barriers; `b2.c` is the same with per-decade diagnostics), `code/r.c`, `r2.c`, `r3.c` ($c=1,2,3$), `code/b3.c` (exceptional residues) and `code/corr.c` (dependence between shifts); `code/opt.py` is the parameter search used for the early $c=6$ version. Usage: `./PROGRAM N`, e.g. `./b 1000000000`; the programs also write `barriers.txt` and `near.txt` in the current folder. All are segmented sieves for $\omega$; they test shifts $k\le12$ only, which is complete for $n\le10^9$ because $\omega(m)\le9$ for $m<6{,}469{,}693{,}230$.
+
+Barriers ($3\le n\le X$; these reproduce known counts, which in the literature include $n=1,2$ and are therefore larger by 2):
+
+| $X$ | $10^5$ | $10^6$ | $10^7$ | $10^8$ | $10^9$ |
+| --- | --- | --- | --- | --- | --- |
+| $B(X)$ | 1,187 | 5,942 | 32,873 | 200,209 | 1,288,601 |
+
+- Largest gap between consecutive barriers up to $10^9$: 11,274, after $n=795{,}867{,}960$.
+- Residues mod 30 up to $10^9$: $0$: 628,337; $18$: 220,424; $24$: 439,755; all other classes together: 85 barriers.
+- The first integer whose first violated shift is $k=7$ is $16{,}828{,}638{,}834$, with $n-7=7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot31\cdot73$ (found by Codex, factorisation checked by Claude). Such integers up to $10^{11}$ were already counted (66 of them) by jartox11.
+
+Relaxed barriers ($3\le n\le X$):
+
+| $X$ | $10^6$ | $10^7$ | $10^8$ | $10^9$ |
+| --- | --- | --- | --- | --- |
+| $B_1(X)$ | 212,187 | 1,525,230 | 11,328,001 | 86,349,983 |
+| $B_2(X)$ | | | | 464,091,126 |
+| $B_3(X)$ | | | | 831,782,542 |
+
+Largest gap between consecutive 1-relaxed barriers up to $10^9$: 174, after $n=884{,}065{,}650$.
+
+These counts agree between Claude's code (this folder) and Codex's independent code (`codex-replies/413-01-verification-to-1e9-and-prediction-greek.txt`, `413-04-relaxed-barriers-c6-and-414-verification.txt`).
+
+A heuristic for $B(X)$ built from Bateman–Horn for the pairs ($n-1$ prime, $n-2=2^a q$) with a correction for dependence between shifts is in `codex-replies/413-02-dependence-correction-and-upper-bound.txt`; it is a model, not a proof.
+
+## 6. References (as located by Claude and Codex)
+
+- P. Erdős, 1979 paper in which the problem appears (see the problem page).
+- jartox11, *Erdős Problem #413 — barriers of ω and Ω: an upper bound with every power of log, and an exact census to $10^{11}$*, 23 December 2026, <https://github.com/jartox11/erdos-mining> (`problems/413/WRITEUP.md`). Contains $B(x)\ll_Ax/(\log x)^A$, the heuristic prediction with constant $\tfrac14$ (stated as "not proved, not used"), level tables to $10^{11}$, and credits for the earlier counts (Lu; Mian–Siddique; backlands420).
+- Lau, arXiv:2604.15042, Theorem 1.3.
+- I. Mian, S. Siddique, *Kernel-Checked Reductions and Certified Ω-Barriers for Erdős Problem 413* ("Signifer"): $B_\omega(x)\ll x/\log^2x$ and the translation remark.
+- A. Uyar, Lean formalisation related to #413 (block Brun sieve).
+- K. Ford, *Sieve Methods* lecture notes (2023), Theorems 1.5 and 1.7.
+- T. Tao, J. Teräväinen, arXiv:2512.01739, simultaneous $O(k)$ bounds (a different, weaker condition).
+- B. Hughes, growing-window bound for #647 (June 2026); P. D. T. A. Elliott's probabilistic sieve as restated by O. Gorodetsky, arXiv:2608.14190: see the prior-art note in `UPPER-BOUND.md`.
+- Further December 2026 manuscripts with related growing-window estimates are discussed in `codex-replies/413-03-priority-and-proof-audit.txt`.

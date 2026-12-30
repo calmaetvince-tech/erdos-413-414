@@ -1,0 +1,1301 @@
+Erdős #414 — Conditional hazards, the 3-adic obstruction and a revised H1 criterion
+The numerical hazard experiment reproduces essentially exactly. More importantly, it exposes an arithmetic obstruction to the simplest conditional-independence conjecture.
+
+I also obtained a rigorous averaged upper bound for exits at fixed ages and tested a replacement for our failed Property E deadline.
+Executive summary
+Finding	Status
+Both 40-million-integer hazard experiments reproduce your results	VERIFIED NUMERICALLY
+The conditional exit-density constants are \(\pi^2/12\) and \(\pi^2/3\)	PROVED
+Your reported conditional hazards refer to the arrival residue, and conditioning on the departure residue reverses their ordering	VERIFIED NUMERICALLY
+A simple two-state chain predicts the run-length tail less accurately than the geometric model	VERIFIED NUMERICALLY
+A training-free arithmetic model predicts even merge distances about 24–28% too large	VERIFIED NUMERICALLY
+A specific previous-state condition suppresses exits to density zero relative to the usual \(1/\log X\) scale	PROVED
+A combined entry-and-merger deadline of \(k/4\) passes all 4,000 tested annuli	VERIFIED NUMERICALLY
+An averaged fixed-age upper bound of order \((\log\log X)^t/\log X\)	PROVED
+The exact orbit-selected conditional hazard asymptotic	OPEN
+The calculations below were actually executed using segmented divisor sieves, backward dynamic programming, orbit counting, stochastic simulation and bootstrap resampling. I also checked relevant primary literature on shifted primes and sieve bounds.
+1. Independent reproduction of the hazard experiment
+1.1 Definitions
+Let
+\[
+\mathcal G=\{u\text{ odd}:4\mid\tau(u)\}.
+\]
+For \(u\in\mathcal G\), define
+\[
+g(u)=u+\frac{\tau(u)}2.
+\]
+Write \(u_i=g^i(u_0)\) until the first exit, and define
+\[
+L=\min\{j\geq1:u_j\notin\mathcal G\}.
+\]
+The age-\(a\) hazard is
+\[
+h_a=\Pr(L=a+1\mid L>a).
+\]
+This counts an exit when the next odd part is no longer eligible.
+
+I used the two intervals
+\[
+(1250000000,1290000000]
+\]
+and
+\[
+(10^{12},10^{12}+40000000].
+\]
+Both contain exactly 20 million odd integers.
+1.2 Results
+VERIFIED NUMERICALLY
+Quantity	\(X=1.25\cdot10^9\)	\(X=10^{12}\)
+Odd integers examined	20,000,000	20,000,000
+Eligible starting positions	17,543,688	18,161,016
+Mean run length	8.4848	11.4508
+99th percentile	37	51
+Maximum	118	151
+Completed runs	17,543,688	18,161,016
+I allocated additional divisor-table space beyond both windows and verified that all the starting runs completed.
+Hazard by age
+VERIFIED NUMERICALLY
+Age	Yours, \(1.25\cdot10^9\)	Recomputed	Yours, \(10^{12}\)	Recomputed
+0	.1149	.11486	.0854	.08537
+1–2	.1180	.11790	.0876	.08757
+5–7	.1181	.11806	.0874	.08742
+12–17	.1188	.11881	.0876	.08758
+25–34	.1190	.11901	.0876	.08762
+50–79	.1284	.12844	.0863	.08631
+80–119	—	.12295	—	.09551
+120–180	—	—	—	.10276
+The agreement at your reported ages is excellent.
+
+HEURISTIC — After the first step, the aggregate hazard is approximately constant over much of the observed range.
+
+I would qualify the stronger statement that there is no survivorship bias.
+
+There are two reasons.
+1. The conditional hazard at age zero differs systematically from later ages.
+2. Millions of starting positions merge into much smaller numbers of distinct surviving trajectories.
+For example, the first window has 29,695 surviving starting positions at age 50, but only 699 at age 79. These are counts of original starts, with multiplicities inherited from coalescence.
+
+An ordinary binomial confidence interval treating every surviving start as independent would overstate the precision.
+1.3 A crucial distinction — departure versus arrival residue
+I separately measured the two quantities
+\[
+\Pr(u_{i+1}\notin\mathcal G\mid3\mid u_i)
+\]
+and
+\[
+\Pr(u_{i+1}\notin\mathcal G\mid3\mid u_{i+1}).
+\]
+They behave very differently.
+
+VERIFIED NUMERICALLY — Pooled over all steps of all eligible starts
+Condition	\(1.25\cdot10^9\)	\(10^{12}\)
+Arrival divisible by 3	0.04308	0.03044
+Arrival not divisible by 3	0.16391	0.12242
+Departure divisible by 3	0.12730	0.09446
+Departure not divisible by 3	0.11137	0.08256
+Your reported numbers reproduce the arrival-conditioned probabilities.
+
+The ordering reverses when conditioning on the current walker position.
+
+This distinction determines where the killing probabilities belong in the Markov chain.
+Current eligible position u
+             │
+             │  jump τ(u)/2
+             ▼
+      Arrival position u'
+             │
+             ├── 3 | u'    → lower exit probability
+             │
+             └── 3 ∤ u'    → higher exit probability
+2. Exact static conditional densities
+Here is the arithmetic explanation for the factor of approximately four.
+Theorem 1 — Conditional exit densities modulo three
+PROVED. Among uniformly sampled odd integers \(u\leq X\),
+\[
+\boxed{
+\Pr(\tau(u)\equiv2\pmod4\mid3\mid u)
+\sim\frac{\pi^2}{12\log X}
+}
+\]
+and
+\[
+\boxed{
+\Pr(\tau(u)\equiv2\pmod4\mid3\nmid u)
+\sim\frac{\pi^2}{3\log X}.
+}
+\]
+In particular,
+\[
+\boxed{c_0=\frac{\pi^2}{12}=0.8224670334\ldots}
+\]
+and
+\[
+\boxed{c_1=\frac{\pi^2}{3}=3.2898681337\ldots}
+\]
+with
+\[
+\frac{c_1}{c_0}=4.
+\]
+Proof
+From the exact divisor-exponent characterization,
+\[
+\tau(u)\equiv2\pmod4
+\]
+if and only if
+\[
+u=p^{4b+1}v^2,
+\]
+where \(p\) is odd prime, \(v\) is odd and \(p\nmid v\).
+
+As in our previous static theorem, the terms with \(b\geq1\) contribute
+\[
+O\left(\sqrt X\sum_p\sum_{b\geq1}p^{-(4b+1)/2}\right)
+=O(\sqrt X).
+\]
+The excluded cases \(p\mid v\) likewise contribute \(O(\sqrt X)\).
+
+We may consequently count integers of the form
+\[
+u=pv^2.
+\]
+The contribution with \(p=3\) is \(O(\sqrt X)\), so in the leading term we may assume \(p\ne3\).
+Case 1. \(3\mid u\)
+Since \(p\ne3\),
+\[
+3\mid u\iff3\mid v.
+\]
+Hence the count is
+\[
+A_0(X)
+=
+\sum_{\substack{v\leq\sqrt X\\v\text{ odd}\\3\mid v}}
+\pi(X/v^2)
++O(\sqrt X).
+\]
+For \(v>X^{1/4}\), the trivial prime-counting bound gives a contribution \(O(X^{3/4})\).
+
+For smaller \(v\), the prime number theorem and dominated convergence give
+\[
+A_0(X)
+\sim\frac X{\log X}
+\sum_{\substack{v\text{ odd}\\3\mid v}}\frac1{v^2}.
+\]
+Now
+\[
+\sum_{\substack{v\text{ odd}\\3\mid v}}\frac1{v^2}
+=
+\frac19\sum_{w\text{ odd}}\frac1{w^2}
+=
+\frac{\pi^2}{72}.
+\]
+There are asymptotically \(X/6\) odd multiples of three.
+
+Dividing,
+\[
+\frac{A_0(X)}{X/6}
+\sim\frac{\pi^2}{12\log X}.
+\]
+Case 2. \(3\nmid u\)
+Here \(3\nmid v\), and
+\[
+\begin{aligned}
+\sum_{\substack{v\text{ odd}\\3\nmid v}}\frac1{v^2}
+&=
+\left(1-\frac19\right)\frac{\pi^2}{8}\\
+&=\frac{\pi^2}{9}.
+\end{aligned}
+\]
+There are asymptotically \(X/3\) odd integers not divisible by three.
+
+Therefore
+\[
+\frac{A_1(X)}{X/3}
+\sim\frac{\pi^2}{3\log X}.
+\]
+This proves both claims. \(\square\)
+
+The square exits have density \(O(X^{-1/2})\), so including them does not change either leading constant.
+2.1 Checking the mixture
+PROVED.
+\[
+\begin{aligned}
+\frac13c_0+\frac23c_1
+&=\frac13\frac{\pi^2}{12}
++\frac23\frac{\pi^2}{3}\\
+&=\frac{\pi^2}{36}+\frac{8\pi^2}{36}\\
+&=\boxed{\frac{\pi^2}{4}}.
+\end{aligned}
+\]
+This recovers our previous unconditional theorem exactly.
+2.2 Comparison with measurements
+VERIFIED NUMERICALLY — I computed the static frequencies directly within both windows as well as the orbit-weighted arrival frequencies.
+Scale	Condition	Asymptotic prediction	Actual static	Orbit arrivals
+\(1.25\cdot10^9\)	\(3\mid u\)	.03924	.04607	.04308
+	\(3\nmid u\)	.15694	.16117	.16391
+\(10^{12}\)	\(3\mid u\)	.02977	.03341	.03044
+	\(3\nmid u\)	.11906	.12122	.12242
+The asymptotic predictions use the midpoint of each window.
+
+HEURISTIC — The factor-four separation is strongly supported. The finite-scale static frequencies and the orbit-selected frequencies still differ.
+
+In particular, at \(10^{12}\), the divisible-by-three orbit hazard is about 8.9% below its measured static counterpart.
+
+That difference deserves investigation even though the unconditional hazard looks remarkably flat.
+2.3 Generalization to any odd prime
+The same argument gives a useful extension.
+
+PROVED — Corollary. For any fixed odd prime \(q\), among odd integers,
+\[
+\boxed{
+\Pr(\tau(u)\equiv2\pmod4\mid q\mid u)
+\sim
+\frac{\pi^2}{4q\log X}
+}
+\]
+and
+\[
+\boxed{
+\Pr(\tau(u)\equiv2\pmod4\mid q\nmid u)
+\sim
+\frac{\pi^2(q+1)}{4q\log X}.
+}
+\]
+The ratio of the two constants is \(q+1\).
+Proof
+In the dominant representation \(u=pv^2\), the exceptional prime \(p=q\) contributes \(O_q(\sqrt X)\).
+
+The proportion of the reciprocal-square sum coming from \(q\mid v\) is \(1/q^2\).
+
+Conditioning on \(q\mid u\) divides by the ordinary density \(1/q\), giving the factor \(1/q\).
+
+For the complementary class, the multiplier is
+\[
+\frac{1-q^{-2}}{1-q^{-1}}=1+\frac1q.
+\]
+Multiplying by the unconditional constant \(\pi^2/4\) proves the result. \(\square\)
+
+This provides exact hazard constants for a future multi-prime model.
+3. The two-state chain
+Define
+\[
+S_i=
+\begin{cases}
+0,&3\mid u_i,\\
+1,&3\nmid u_i.
+\end{cases}
+\]
+We first model the transition between residues and then apply the arrival-dependent exit probability.
+3.1 Deriving the stickiness
+PROVED. Since \(4\mid\tau(u)\) in our subsystem,
+\[
+g(u)\equiv u\pmod3
+\iff3\mid\tau(u).
+\]
+For a uniformly sampled integer, the limiting probability that a prime \(p\) contributes a factor three to the divisor count is
+\[
+\begin{aligned}
+\Pr(v_p(u)\equiv2\pmod3)
+&=\sum_{j\geq0}
+\left(1-\frac1p\right)p^{-(3j+2)}\\
+&=\frac1{p^2+p+1}.
+\end{aligned}
+\]
+Define
+\[
+R=\prod_{p\geq5}
+\left(1-\frac1{p^2+p+1}\right).
+\]
+The product is over primes.
+
+PROVED — For static odd integers conditioned on \(3\nmid u\),
+\[
+\Pr(3\nmid\tau(u)\mid3\nmid u)\longrightarrow R.
+\]
+For static odd multiples of three,
+\[
+\Pr(v_3(u)\equiv2\pmod3\mid3\mid u)
+=\frac3{13}.
+\]
+Consequently,
+\[
+\Pr(3\nmid\tau(u)\mid3\mid u)
+\longrightarrow\frac{10}{13}R.
+\]
+These products follow from the Chinese remainder theorem on finite prime sets, followed by the convergent tail bound \(\sum_{p>y}p^{-2}\).
+
+Conditioning additionally on \(4\mid\tau(u)\) changes none of the limiting constants because the excluded set has density tending to zero.
+
+VERIFIED NUMERICALLY — Euler product evaluation
+\[
+R\approx0.9236032.
+\]
+Thus the limiting static residue-retention probabilities are approximately
+\[
+s_0=1-\frac{10}{13}R=0.289536
+\]
+and
+\[
+s_1=1-R=0.076397.
+\]
+Notice the difference between retaining the exact residue and retaining the two-state label. The residues 1 and 2 can switch while remaining in state 1.
+3.2 Transition matrix
+HEURISTIC — Assume that an eligible nonzero jump modulo three is equally likely to have either sign for a walker currently in a nonzero residue class.
+
+The resulting matrix is
+\[
+P=
+\begin{pmatrix}
+1-\frac{10}{13}R & \frac{10}{13}R\\[2mm]
+R/2 & 1-R/2
+\end{pmatrix}.
+\]
+Numerically,
+\[
+\boxed{
+P\approx
+\begin{pmatrix}
+0.28954&0.71046\\
+0.46180&0.53820
+\end{pmatrix}.
+}
+\]
+The approximation for the evolving process is heuristic even though the Euler-product stickiness constants themselves are rigorous static limits.
+Comparison with the observed transitions
+VERIFIED NUMERICALLY
+Transition statistic	Model	\(1.25\cdot10^9\), age 0	\(10^{12}\), age 0	\(10^{12}\), all ages
+\(P_{00}\)	.2895	.2605	.2687	.2567
+\(P_{10}\)	.4618	.4649	.4635	.4649
+The transition from a nonmultiple into a multiple of three is accurately captured.
+
+The persistence of multiples of three is overestimated.
+A revealing stationary-distribution calculation
+PROVED — For this model.
+
+The stationary probability of state zero is
+\[
+\begin{aligned}
+\pi_0
+&=\frac{R/2}{R/2+10R/13}\\
+&=\boxed{\frac{13}{33}}\\
+&\approx0.39394.
+\end{aligned}
+\]
+The other eigenvalue is
+\[
+1-\frac{10R}{13}-\frac R2\approx-0.1723.
+\]
+Hence this idealized chain mixes rapidly.
+
+VERIFIED NUMERICALLY — The proportion of arrivals divisible by three was:
+Age	\(1.25\cdot10^9\)	\(10^{12}\)
+0	.39079	.39437
+1–2	.37582	.37718
+5–7	.38066	.38090
+12–17	.38137	.38087
+25–34	.38022	.38032
+50–79	.37807	.37816
+HEURISTIC — Rapid residue mixing helps explain why the aggregate hazard stabilizes quickly.
+
+It also reveals genuine selection. Roughly 38% of arrivals are divisible by three, compared with the static population proportion of \(33\frac13\%\).
+3.3 Adding the exit probabilities
+Set
+\[
+a_X=\frac{\pi^2}{12\log X},
+\qquad
+b_X=\frac{\pi^2}{3\log X}.
+\]
+The killed transition matrix is
+\[
+\boxed{
+Q=P
+\begin{pmatrix}
+1-a_X&0\\
+0&1-b_X
+\end{pmatrix}.
+}
+\]
+The multiplication is on the right because killing is determined at the arrival position.
+
+The initial distribution among eligible starts is approximated by
+\[
+\alpha=
+\frac{\bigl((1-a_X)/3,\;2(1-b_X)/3\bigr)}
+{1-\pi^2/(4\log X)}.
+\]
+PROVED — Within the Markov model.
+\[
+\boxed{\Pr(L>t)=\alpha Q^t\mathbf1}
+\]
+and
+\[
+\boxed{\mathbb EL=\alpha(I-Q)^{-1}\mathbf1.}
+\]
+The age-dependent hazard is
+\[
+h_t=
+1-\frac{\alpha Q^{t+1}\mathbf1}
+{\alpha Q^t\mathbf1}.
+\]
+These follow by multiplying the surviving probability vector by \(Q\) at each step and summing the survival probabilities.
+4. Does the two-state model improve the tail?
+I compared it with the original geometric approximation
+\[
+p_X=\frac{\pi^2}{4\log X}
+\]
+using the four earlier valuation-three cohorts.
+4.1 Mean and 99th percentile
+VERIFIED NUMERICALLY — Model calculations compared with actual runs
+Root scale	Actual mean	Geometric	Two-state	Actual P99	Geometric P99	Two-state P99
+\(10^4\)	6.33	6.64	7.03	28	29	30
+\(10^5\)	8.58	8.51	9.02	37	37	40
+\(10^6\)	10.58	10.37	11.01	46	46	49
+\(3\cdot10^6\)	11.39	11.26	11.95	50	50	53
+The two-state model is worse at every tested scale.
+4.2 Maximum run lengths
+For \(N\) independent runs, a model with survival function \(S(t)\) predicts
+\[
+\Pr(L_{\max}\leq t)=(1-S(t))^N.
+\]
+I computed the median maximum under this assumption.
+
+HEURISTIC — Independent-run maximum predictions, numerically evaluated
+Scale	Actual maximum	Geometric median maximum	Two-state median maximum
+\(10^4\)	53	72	76
+\(10^5\)	83	102	108
+\(10^6\)	95	126	134
+\(3\cdot10^6\)	112	137	146
+The same phenomenon appears in your two much larger windows.
+\(X\)	Actual maximum	Geometric	Two-state
+\(1.25\cdot10^9\)	118	137	145
+\(10^{12}\)	151	183	195
+HEURISTIC — The discrepancy in maxima is consistent with the extensive sharing of trajectory segments between nearby starts. Treating every initial position as an independent extreme-value trial exaggerates the effective sample size.
+
+This does not invalidate the marginal run-length comparison.
+4.3 Why does the more detailed model perform worse?
+PROVED — Within the two-state model.
+
+The stationary mixture of its leading exit constants gives
+\[
+\begin{aligned}
+\bar c
+&=\frac{13}{33}\frac{\pi^2}{12}
++\frac{20}{33}\frac{\pi^2}{3}\\
+&=\frac{31\pi^2}{132}.
+\end{aligned}
+\]
+Relative to the unconditional constant,
+\[
+\frac{\bar c}{\pi^2/4}
+=\frac{31}{33}
+\approx0.9394.
+\]
+Thus the chain predicts a roughly 6% smaller hazard to leading order, which translates into longer runs.
+
+HEURISTIC — The actual arithmetic compensates for this residue-selection effect through correlations omitted by the two-state model.
+
+This is why the unconditional geometric law can outperform a model with individually reasonable-looking state transitions.
+
+It motivates looking for the missing arithmetic dependence directly.
+5. A new arithmetic obstruction to conditional independence
+This is arguably the most interesting theoretical result from this round.
+
+Consider an eligible odd part \(u\) satisfying
+\[
+v_3(u)=2,\qquad9\nmid\tau(u).
+\]
+Because \(v_3(u)=2\), the divisor count contains the factor \(2+1=3\).
+
+Therefore
+\[
+v_3(\tau(u))=1.
+\]
+Theorem 2 — Suppressed exits after a valuation-two source
+PROVED. Suppose
+\[
+4\mid\tau(u),\qquad
+v_3(u)=2,\qquad9\nmid\tau(u).
+\]
+Then
+\[
+v_3(g(u))=1.
+\]
+Moreover, if the next position exits the valuation-three subsystem, it must have the form
+\[
+\boxed{g(u)=3v^2,\qquad3\nmid v.}
+\]
+Proof
+Write
+\[
+u=9w,\qquad
+\frac{\tau(u)}2=3z,
+\]
+with \(3\nmid z\).
+
+Then
+\[
+g(u)=9w+3z=3(3w+z).
+\]
+Since \(3\nmid z\),
+\[
+v_3(g(u))=1.
+\]
+A square cannot have an odd exponent of three, so the square-exit case is impossible.
+
+If \(g(u)\) is an exit of the remaining type, the unique prime occurring with an odd exponent must be three.
+
+That exponent is exactly one.
+
+Consequently
+\[
+g(u)=3v^2,\qquad3\nmid v.
+\]
+This proves the claim. \(\square\)
+5.1 Quantitative consequence
+PROVED — Corollary. The number of starts \(u\in[X,2X]\) satisfying these source conditions and exiting at the next step is
+\[
+\boxed{O_\varepsilon(X^{1/2+\varepsilon})}
+\]
+for every \(\varepsilon>0\).
+Proof
+The possible exit positions \(3v^2\) in the relevant range number \(O(\sqrt X)\).
+
+Every predecessor \(u\) of such a position \(y\) satisfies
+\[
+y-u=\frac{\tau(u)}2\ll_\varepsilon X^\varepsilon,
+\]
+by the standard subpolynomial divisor bound.
+
+Therefore each possible destination has at most \(O_\varepsilon(X^\varepsilon)\) candidate predecessors.
+
+Multiplication proves the bound. \(\square\)
+
+The source class itself has positive density among odd integers. For example, take \(u=9w\) where \(w\) is squarefree, coprime to six and has at least two prime factors. Then
+\[
+\tau(u)=3\cdot2^{\omega(w)}
+\]
+has the required properties.
+
+Thus the conditional exit hazard on this source class is
+\[
+O_\varepsilon(X^{-1/2+\varepsilon})
+=o(1/\log X).
+\]
+5.2 Numerical verification
+I explicitly searched for this obstruction in the two large windows.
+
+VERIFIED NUMERICALLY
+Scale	Eligible source positions satisfying the conditions	Next-step exits	Exit frequency
+\(1.25\cdot10^9\)	1,130,466	31	0.0000274
+\(10^{12}\)	1,193,002	0	0
+The corresponding generic hazards for arrivals divisible by three were approximately 0.0431 and 0.0304.
+
+This is a very large suppression.
+
+PROVED — Consequence. A pseudo-randomness hypothesis assigning the usual \(c_0/\log X\) exit probability to arrivals divisible by three uniformly over their previous arithmetic histories is false.
+
+OPEN — The weaker conjecture, averaged over histories and conditioned only on the arrival residue, remains viable.
+6. Training-free full-even model
+There is a subtle problem with the request to derive every parameter from the two exit-density constants.
+
+PROVED — Identifiability limitation. Knowing
+\[
+\Pr(v_2(\tau(u))=1)
+\]
+does not determine the distribution of
+\[
+v_2(\tau(u))\geq2,
+\]
+the odd component of the divisor count, or the overshoot distribution.
+
+These additional quantities affect both highway admission and coalescence.
+
+We therefore need an explicit probabilistic approximation for the rest of the divisor distribution.
+
+I constructed one using arithmetic asymptotics and no training data.
+6.1 Arithmetic structure
+For the current even integer write
+\[
+n=2^a3^b r,\qquad (r,6)=1.
+\]
+Then
+\[
+\boxed{\tau(n)=(a+1)(b+1)\tau(r).}
+\]
+Both \(a\) and \(b\) are updated from the actual simulated successor. In particular, divisibility by three persists automatically when the jump is divisible by three.
+
+The remaining prime powers are modeled through their static Euler distributions.
+
+For each prime \(p\geq5\),
+\[
+\Pr(v_p(r)\geq2)=p^{-2},
+\]
+and conditional on this event,
+\[
+\Pr(v_p(r)=e\mid v_p(r)\geq2)
+=(1-1/p)p^{-(e-2)},\qquad e\geq2.
+\]
+The simulation sampled these squarefull components for primes through 10,000.
+6.2 Modeling the remaining squarefree component
+Let \(w\) be squarefree and coprime to \(6B\), where \(B\) is the sampled squarefull component.
+
+PROVED — Standard Euler-product calculation.
+
+The density of such integers is
+\[
+\delta_B=
+\frac3{\pi^2}
+\prod_{p\mid B}\frac p{p+1}.
+\]
+The leading conditional mean of \(\tau(w)=2^{\omega(w)}\) is \(m_B\log Y\), where
+\[
+m_B=
+\frac13
+\prod_{p\geq5}
+\left(1-\frac2{p(p+1)}\right)
+\prod_{p\mid B}\frac{p+1}{p+2}.
+\]
+The unrestricted squarefree residual constants are approximately
+\[
+\delta_1=0.303964,\qquad
+m_1=0.283008.
+\]
+The first formula follows from squarefree Euler factors. For the second, the Dirichlet series of the squarefree divisor weight has local factor \(1+2p^{-s}\) away from excluded primes. Factoring out \(\zeta(s)^2\) and dividing its leading coefficient by the density gives the displayed expression.
+
+The probability that the squarefree residual is prime has leading term
+\[
+\frac1{\delta_B\log Y}.
+\]
+A parameter-free distributional closure
+HEURISTIC — I approximated
+\[
+\omega(w)=1+\operatorname{Bernoulli}(d_B)
++\operatorname{Poisson}(\lambda_B)
+\]
+with independent random variables and
+\[
+d_B=\sqrt{1-\frac{m_B}{2\delta_B}},
+\]
+\[
+\lambda_B=
+\log\frac{m_B\log Y}{2(1+d_B)}.
+\]
+These parameters come from matching the leading mean divisor count and prime probability.
+
+PROVED — Within this distributional model.
+\[
+\mathbb E[2^{\omega(w)}]
+=2(1+d_B)e^{\lambda_B}
+=m_B\log Y
+\]
+and
+\[
+\begin{aligned}
+\Pr(\omega(w)=1)
+&=(1-d_B)e^{-\lambda_B}\\
+&=\frac{2(1-d_B^2)}{m_B\log Y}\\
+&=\frac1{\delta_B\log Y}.
+\end{aligned}
+\]
+The Bernoulli–Poisson form is an explicitly chosen closure. I do not claim that divisor asymptotics uniquely imply it.
+6.3 Predictions
+I used the large-scale logarithmic clock
+\[
+\log Y=\log(k^2)
+\]
+for the main model, without fitting to the observed jump library. The simulated coordinates determine the exact powers of two and three.
+
+VERIFIED NUMERICALLY — Held-out predictions
+Root scale	Actual odd	Predicted odd	Actual even	Predicted even
+\(10^5\)	207.5	200.5	3,492.5	4,453.3
+\(10^6\)	320.2	295.4	5,385.5	6,790.4
+\(3\cdot10^6\)	382.2	377.9	6,703.8	8,339.7
+Relative errors
+Scale	Odd error	Even error	Even 95% bootstrap interval
+\(10^5\)	−3.4%	+27.5%	[+19.4%, +36.4%]
+\(10^6\)	−7.7%	+26.1%	[+13.8%, +39.8%]
+\(3\cdot10^6\)	−1.1%	+24.4%	[+11.3%, +40.2%]
+The results for odd walkers are encouraging.
+
+The even error is systematic.
+Where does it fail?
+VERIFIED NUMERICALLY — Excess even survivors
+Scale	Actual at 2,560	Model	Actual at 5,120	Model
+\(10^5\)	.554	.737	.201	.303
+\(10^6\)	.803	.985	.395	.508
+\(3\cdot10^6\)	.970	1.167	.527	.663
+The model produces too many long-lived even walkers.
+6.4 Sensitivity to the logarithmic scale
+I also tested evaluating the logarithmic term at the remaining cofactor \(Y=r/B\), which is a natural finite-scale alternative.
+
+VERIFIED NUMERICALLY
+Scale	Actual even	Common logarithmic clock	Residual-cofactor clock
+\(10^5\)	3,493	4,453	2,742
+\(10^6\)	5,386	6,790	4,338
+\(3\cdot10^6\)	6,704	8,340	5,430
+For this sensitivity calculation, negative values of the approximate Poisson parameter were clipped to zero. This affected approximately 0.73%, 0.085% and 0.029% of draws, respectively.
+
+Neither version was trained against the observed merger distances.
+
+HEURISTIC — Assessment. A fully analytic approximation can explain much of the scale dependence. Its accuracy remains limited by the joint distribution of the unresolved prime factors and their arithmetic correlations along the path.
+
+I would withdraw any suggestion that the two proven \(1/\log X\) hazards alone suffice to predict \(D_{\rm even}\).
+7. Replacing Property E and Property M with a combined budget
+This is the most immediately useful result for H1.
+
+The earlier approach allocated separate deadlines to entry and merging. Our counterexamples demonstrate that an unusually long entry phase can be compensated by extremely rapid subsequent merging.
+7.1 Definition
+Let
+\[
+B=k^2,\qquad Q=(k+1)^2.
+\]
+Take the actual entry offsets \(E_k\), advancing an entry at \(B\) through the square before separating the walkers by parity.
+
+Let \(\mathcal E_k\) and \(\mathcal O_k\) denote the normalized even and odd starts.
+
+Define
+\[
+T_k=
+\max_{e\in\mathcal E_k}
+\left(
+\text{first highway position reached from }e-B
+\right),
+\]
+where the intended quantity is the highway position minus \(B\).
+
+Equivalently, if \(H(e)\) is the first highway position on the orbit of \(e\),
+\[
+T_k=\max_{e\in\mathcal E_k}(H(e)-B).
+\]
+Define \(C_k^{\rm even}\) to be the offset of the first common highway point of all normalized even walks at or beyond \(B+T_k\).
+
+Define \(C_k^{\rm odd}\) to be the offset of the first common point of the normalized odd walks.
+
+Finally put
+\[
+R_k=C_k^{\rm even}-T_k.
+\]
+This measures the residual merger cost after the latest first highway entrance.
+
+The combined budget is
+\[
+\boxed{
+\mathcal B_k=
+\max\{C_k^{\rm odd},\,T_k+R_k\}.
+}
+\]
+The definitions may take the value infinity in the absence of the required common points.
+7.2 Conditional H1 theorem
+PROVED — Theorem 3. Suppose for some \(0<\alpha<2\),
+\[
+\mathcal B_k\leq\alpha k.
+\]
+Then
+\[
+|U_k|\leq2,
+\]
+and if two distinct exits occur, they have opposite parity.
+Proof
+Since
+\[
+\alpha k<2k+1,
+\]
+both common points lie strictly below \(Q\).
+
+There are no squares strictly between \(B\) and \(Q\).
+
+Consequently every step starting in that open interval preserves parity.
+
+All normalized odd walkers have merged into a common orbit before \(Q\). Hence their first crossings of \(Q\) coincide and are odd.
+
+All normalized even walkers likewise have a common highway point before \(Q\). Their first crossings of \(Q\) coincide and are even.
+
+A later departure from the highway at some \(2s^2\) cannot separate walkers that have already merged.
+
+There is therefore at most one exit of each parity. \(\square\)
+
+The common-point criterion is stronger than H1 itself, since it demands an internal meeting before the boundary.
+
+Unlike the previous separate deadlines, this criterion automatically permits compensation between the two phases.
+7.3 The two previous counterexamples
+VERIFIED NUMERICALLY
+Quantity	\(k=100345\)	\(k=101617\)
+Latest first highway offset \(T_k\)	24,545	17,945
+Residual merger cost \(R_k\)	80	244
+Common even highway offset	24,625	18,189
+Common odd offset	170	110
+Combined budget divided by \(k\)	0.24540	0.17900
+Exit offsets	\(\{6,21\}\)	\(\{7,166\}\)
+The first case is especially revealing.
+k = 100345
+
+Square
+  │
+  ├─ entry at +3
+  │
+  │       446 jumps before highway
+  │       344 at valuation three
+  │
+  ├─ highway reached at +24545
+  │
+  │       only 80 more units
+  │
+  ├─ all even walkers merged at +24625
+  │
+  │       about 176,000 units remaining
+  │
+Next square
+The bottleneck is real, but the walkers still merge with considerable room remaining.
+7.4 Exhaustive check of all 4,000 roots
+I enumerated all genuine square-crossing entries, including the normalization of a square entry, and followed both parity families until their common points.
+
+VERIFIED NUMERICALLY
+Statistic	Result
+Roots tested	4,000
+Missing odd or even family	0
+Maximum \(T_k\)	24,545
+Maximum residual merger cost \(R_k\)	2,240
+Maximum common odd offset	1,299
+Maximum common even highway offset	24,625
+Maximum \(\mathcal B_k/k\)	0.24540336
+Failures of \(\mathcal B_k\leq k/6\)	2
+Failures of \(\mathcal B_k\leq k/4\)	0
+The maximum residual merger cost occurred at \(k=102567\), where
+\[
+T_k=2109,\qquad
+C_k^{\rm even}=4349.
+\]
+The maximum common odd offset occurred at \(k=102960\).
+Recommended replacement
+HEURISTIC — For computational monitoring, I would record
+\[
+\boxed{\mathcal B_k\leq k/4.}
+\]
+For the theoretical program, I would seek any statement of the form
+\[
+\boxed{\mathcal B_k=o(k)}
+\]
+or even
+\[
+\boxed{\limsup_{k\to\infty}\frac{\mathcal B_k}{k}<2.}
+\]
+The \(1/4\) threshold is a useful diagnostic. It was selected after observing the exceptional cases, so its successful census should not be treated as an independent prediction.
+8. A precise conjecture for the valuation-three system
+The numerical evidence and Theorem 2 suggest a formulation weaker than conditional independence from the complete history.
+
+For starting values in
+\[
+\mathcal A_X=\mathcal G\cap[X,2X],
+\]
+define the arrival multiplicity
+\[
+w_t(y)=
+\#\{u_0\in\mathcal A_X:
+L(u_0)\geq t,\ u_t=y\}.
+\]
+This definition counts the multiplicity created by earlier coalescence.
+
+Write
+\[
+F(y)=\mathbf1_{\{4\nmid\tau(y)\}}.
+\]
+Let
+\[
+S_0=\{y:3\mid y\},\qquad
+S_1=\{y:3\nmid y\}.
+\]
+Conjecture G — Averaged conditional exit frequency
+OPEN. For \(r\in\{0,1\}\),
+\[
+\boxed{
+\frac{\sum_{y\in S_r}w_t(y)F(y)}
+{\sum_{y\in S_r}w_t(y)}
+=
+\frac{c_r+o(1)}{\log X},
+}
+\]
+where
+\[
+c_0=\frac{\pi^2}{12},
+\qquad
+c_1=\frac{\pi^2}{3}.
+\]
+The first version worth investigating is for every fixed \(t\geq1\).
+
+A stronger version would require uniformity for
+\[
+1\leq t\leq C\log X.
+\]
+For larger powers of \(\log X\), one should impose a lower bound on the number of surviving configurations to avoid attempting to approximate an empirical frequency supported on only a handful of paths.
+
+PROVED — The history-uniform strengthening of this conjecture is false by Theorem 2.
+
+OPEN — Even the fixed-age asymptotic above has not been established here.
+9. What can be proved using existing sieve technology?
+I checked two relevant sources directly:
+- Kevin Ford's Poisson approximation of prime divisors of shifted primes, which develops a Kubilius-type approximation for the small prime factors of shifted primes.
+- Ping Xi and Junren Zheng's On the Brun–Titchmarsh theorem, concerning uniform upper bounds for primes in arithmetic progressions.
+Ford's results are especially relevant for shifted quantities such as
+\[
+pv^2-h,
+\]
+but the established approximation for small primes does not directly give the complete divisor count at adaptively determined shifts.
+
+There is, however, an elementary averaged result we can obtain.
+9.1 Fixed-age upper bound
+PROVED — Theorem 4. For every fixed positive integer \(t\),
+\[
+\boxed{
+\#\{u\in[X,2X]\cap\mathcal G:L(u)=t\}
+\ll_t
+\frac{X(\log\log X)^t}{\log X}.
+}
+\]
+Consequently, for each fixed \(T\),
+\[
+\boxed{
+\Pr_{u\in\mathcal A_X}(L(u)\leq T)
+\ll_T\frac{(\log\log X)^T}{\log X}.
+}
+\]
+This loses powers of \(\log\log X\) compared with the conjectural main term, but it does control actual, dynamically selected trajectories.
+Proof
+Put
+\[
+\ell=\log X.
+\]
+We may initially discard trajectories encountering exceptionally large divisor counts or exceptionally large squarefull parts.
+Step 1. Restrict the divisor jumps
+The standard second-moment divisor bound is
+\[
+\sum_{n\leq3X}\tau(n)^2\ll X\ell^3.
+\]
+For completeness, this follows from
+\[
+\tau(n)^2\leq d_4(n),
+\]
+because for every prime-power exponent \(a\),
+\[
+(a+1)^2\leq\binom{a+3}{3},
+\]
+and the elementary summation of \(d_4\) gives \(O(X\ell^3)\).
+
+Thus
+\[
+\#\{n\leq3X:\tau(n)>\ell^6\}
+\ll X\ell^{-9}.
+\]
+Until the first such visit, a trajectory of length at most \(t\) has traveled at most \(t\ell^6\).
+
+Each exceptional site can therefore be reached from at most \(O_t(\ell^6)\) candidate starting positions.
+
+The number of discarded starts is
+\[
+O_t(X\ell^{-3}).
+\]
+Step 2. Restrict squarefull parts
+Write each intermediate position uniquely as
+\[
+n_i=d_i m_i,
+\]
+where \(d_i\) is its squarefull part and \(m_i\) is squarefree with \((d_i,m_i)=1\).
+
+The number of squarefull integers up to \(Y\) is \(O(\sqrt Y)\). This follows from representing a squarefull integer as \(a^2b^3\) with \(b\) squarefree.
+
+Consequently,
+\[
+\sum_{\substack{d>Z\\d\text{ squarefull}}}\frac1d
+\ll Z^{-1/2}.
+\]
+Taking \(Z=\ell^{18}\), the number of sites with squarefull part exceeding \(Z\) is
+\[
+\ll X\ell^{-9}.
+\]
+The same first-visit argument discards another
+\[
+O_t(X\ell^{-3})
+\]
+starts.
+
+We may now assume
+\[
+d_i\leq\ell^{18}.
+\]
+Step 3. Enumerate the possible jumps
+For the remaining trajectories,
+\[
+\tau(n_i)=\tau(d_i)2^{j_i},
+\]
+where
+\[
+j_i=\omega(m_i)\leq6\log_2\ell.
+\]
+Once the tuple
+\[
+(d_0,\ldots,d_{t-1};j_0,\ldots,j_{t-1})
+\]
+is specified, all successive offsets are determined, because
+\[
+n_{i+1}-n_i=\frac{\tau(d_i)2^{j_i}}2.
+\]
+Write
+\[
+n_i=u+s_i,\qquad s_0=0.
+\]
+Each prescribed squarefull component imposes
+\[
+u\equiv-s_i\pmod{d_i}.
+\]
+By the Chinese remainder theorem, these congruences are either inconsistent or determine a single residue class modulo
+\[
+D=\operatorname{lcm}(d_0,\ldots,d_{t-1}).
+\]
+Step 4. Count the possible exit endpoints
+The exit at \(u+s_t\) is either a square or a number of the form
+\[
+p^{4b+1}v^2.
+\]
+Squares and terms with \(b\geq1\) together contribute only \(O(\sqrt X)\) possible endpoints, as in Theorem 1.
+
+Since the total displacement is \(O_t(\ell^6)\), their contribution to starting positions is negligible.
+
+For the remaining endpoints we have
+\[
+u+s_t=pv^2.
+\]
+We can restrict to \(v\leq\ell^{10}\), because the larger-\(v\) contribution to possible endpoints is at most
+\[
+O\left(X\sum_{v>\ell^{10}}v^{-2}\right)
+=O(X\ell^{-10}).
+\]
+Allowing possible starting positions adds a factor \(O_t(\ell^6)\), which remains negligible.
+
+The congruence on \(u\) now implies
+\[
+pv^2\equiv c\pmod D
+\]
+for a prescribed \(c\).
+
+Put
+\[
+D'=\frac{D}{(D,v^2)}.
+\]
+If soluble, this determines \(p\) in a residue class modulo \(D'\).
+
+For fixed \(t\),
+\[
+D'\leq\ell^{18t},
+\qquad v\leq\ell^{10}.
+\]
+The Brun–Titchmarsh inequality therefore gives the upper bound
+\[
+\ll_t
+\frac{X}{v^2\varphi(D')\log X}
+\]
+for primes in an invertible class.
+
+A noninvertible class can contain at most one prime. Its accumulated contribution is negligible because the number of enumerated tuples is only polylogarithmic for fixed \(t\).
+Step 5. Sum the congruence costs
+We have
+\[
+\frac1{\varphi(D')}
+\leq
+\frac{(D,v^2)}{\varphi(D)}.
+\]
+I claim that
+\[
+\sum_{\substack{d_0,\ldots,d_{t-1}\\
+d_i\text{ squarefull}}}
+\frac1{\varphi(D)}
+\sum_{v\geq1}\frac{(D,v^2)}{v^2}
+<\infty
+\]
+for fixed \(t\).
+
+To see this, factor the sum into an Euler product.
+
+At a prime \(p\), let
+\[
+e=\max_i v_p(d_i).
+\]
+Each exponent is either zero or at least two.
+
+The local contribution for \(e=0\) is \(1+O(p^{-2})\).
+
+For \(e\geq2\), there are at most \((e+1)^t\) possible exponent tuples.
+
+Furthermore,
+\[
+\sum_{b\geq0}p^{\min(e,2b)-2b}
+\ll e+1,
+\]
+and
+\[
+\frac1{\varphi(p^e)}\ll p^{-e}.
+\]
+The total local contribution from \(e\geq2\) is therefore
+\[
+\ll_t\sum_{e\geq2}(e+1)^{t+1}p^{-e}
+=O_t(p^{-2}).
+\]
+The Euler product converges.
+
+Finally, the number of choices of the \(j_i\) is
+\[
+O_t((\log\ell)^t).
+\]
+Combining all estimates gives
+\[
+\#\{u:L(u)=t\}
+\ll_t
+\frac{X(\log\ell)^t}{\ell},
+\]
+which is the desired bound. \(\square\)
+9.2 A weaker result for growing ages
+There is also a way to avoid the rapidly growing constants implicit in the preceding Euler product.
+
+PROVED — Theorem 5. If
+\[
+T=o(\sqrt{\log\log X}),
+\]
+then
+\[
+\boxed{
+\Pr_{u\in\mathcal A_X}(L(u)\leq T)
+\leq(\log X)^{-1+o(1)}.
+}
+\]
+Proof
+Again put \(\ell=\log X\).
+
+The same exceptional-set argument permits us to restrict every jump before age \(T\) to positions with
+\[
+\tau(n)\leq\ell^6,
+\qquad
+d(n)\leq\ell^{18},
+\]
+where \(d(n)\) denotes the squarefull component.
+
+The discarded fraction is
+\[
+O(T\ell^{-3}).
+\]
+For the remaining positions,
+\[
+\tau(n)=2^j\prod_{i=1}^{r}(a_i+1),
+\]
+where each \(a_i\geq2\) is the exponent of a prime in the squarefull part.
+
+The squarefull bound implies
+\[
+\sum_i a_i\leq18\log_2\ell.
+\]
+The number of unordered exponent lists with this property is at most
+\[
+\exp(O(\sqrt{\log\ell})),
+\]
+by the classical integer-partition bound.
+
+Also \(j=O(\log\ell)\).
+
+Thus the total number of distinct possible jump values is bounded by
+\[
+\exp(O(\sqrt{\log\ell})).
+\]
+The number of distinct possible accumulated offsets over at most \(T\) steps is consequently bounded by
+\[
+\exp(O(T\sqrt{\log\ell}))
+=\ell^{o(1)}.
+\]
+For each possible offset \(s\), the number of starting positions satisfying
+\[
+u+s\notin\mathcal G
+\]
+is \(O(X/\ell)\), by the static exit-density theorem.
+
+Taking a union bound over the possible offsets gives
+\[
+X\ell^{-1+o(1)}
+\]
+starting positions.
+
+The exceptional fraction is smaller. Dividing by \(\#\mathcal A_X\asymp X\) proves the assertion. \(\square\)
+9.3 What these theorems establish
+PROVED — A uniformly chosen eligible starting position has a run length tending to infinity in probability.
+
+The same arguments apply after restricting the initial population to either residue class \(3\mid u\) or \(3\nmid u\), since both contain a positive proportion of eligible starts.
+
+OPEN — Neither estimate establishes that the expected run length is asymptotic to
+\[
+\frac4{\pi^2}\log X.
+\]
+The upper bounds concern the probability of unusually short runs. Property E ultimately requires control of unusually long runs.
+
+The distinction is fundamental:
+Question	Required estimate
+Can an orbit exit very early?	Upper bound on exit opportunities
+Must an orbit exit eventually within a specified budget?	Lower bound on exit opportunities
+Is the hazard asymptotically geometric?	Matching upper and lower bounds with the correct constants
+Classical upper-bound sieves are naturally suited to the first question.
+
+For ages of order \((\log X)^A\) with arbitrary fixed \(A>0\), the number of adaptive histories remains a serious obstruction. The argument above does not reach that range.
+10. What is inherited and what is new here?
+Result	Assessment
+Square-annular frontier and parity framework	Existing work by Li
+Finite kernel-checked frontier methods	Existing certificates paper
+Computational square and gap-race framework	Existing MARKUS-LEARNING repository
+Prime-number theorem, Euler products, Brun–Titchmarsh	Established number theory
+Flat age-hazard experiment	Your finding, independently reproduced
+Exact conditional constants modulo any odd prime	Derived here from classical arithmetic
+Departure versus arrival hazard reversal	Measured here
+Suppressed exits from \(v_3(u)=2,\ 9\nmid\tau(u)\)	Proved and tested here
+Combined entry-and-merger budget census	Computed here
+Fixed-age and slowly growing-age bounds	Derived here
+Full conditional orbit hazard asymptotic	Open in this investigation
+I checked primary literature relevant to the sieve step. I have not established worldwide originality for the individual lemmas or performed a new exhaustive audit of the repository.
+11. My recommendation for the next research step
+The most promising direction now is a transition-conditioned exit model.
+
+The current state label \(3\mid u\) is too coarse. We have proved that some histories arriving at a multiple of three have almost no possibility of exiting, while the aggregated hazard remains relatively stable.
+
+I would next measure
+\[
+\boxed{
+\Pr\left(
+4\nmid\tau(g(u))
+\;\middle|\;
+v_3(u),\,
+v_3(\tau(u)),\,
+v_3(g(u))
+\right).
+}
+\]
+The natural minimal states are
+\[
+v_3(u)\in\{0,1,2,\geq3\}
+\]
+together with
+\[
+v_3(\tau(u))\in\{0,1,\geq2\}.
+\]
+The reason is now rigorous. Whether
+\[
+v_3(g(u))=\min\{v_3(u),v_3(\tau(u))\}
+\]
+or a cancellation occurs depends precisely on those two valuations.
+
+We should also measure the same quantities for 5 and 7, where Theorem 1's generalization predicts conditional hazard ratios of six and eight.
+Bottom line
+PROVED. The static conditional exit probabilities satisfy
+\[
+\boxed{
+c_0=\frac{\pi^2}{12},\qquad
+c_1=\frac{\pi^2}{3}.
+}
+\]
+VERIFIED NUMERICALLY. The age hazards reproduce your measurements, the simple geometric approximation outperforms the two-state chain, and the combined \(k/4\) certificate clears every one of the 4,000 genuine annular-entry tests.
+
+PROVED. The history-uniform conditional-independence hypothesis fails because of an explicit 3-adic obstruction.
+
+OPEN. The weaker averaged conditional-frequency conjecture remains plausible, but its proof requires understanding how the different arithmetic histories compensate for one another.
+
+That compensation is now, in my view, the central question. The observed flat hazard is particularly interesting precisely because it emerges despite the strong, provable local dependencies.

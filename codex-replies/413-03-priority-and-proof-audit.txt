@@ -1,0 +1,879 @@
+Erdős #413 — priority and proof audit
+There is a direct priority conflict for the conjecture and the constant \(1/4\). I found both explicitly written in a December 2026 manuscript that was missing from our previous literature search.
+
+I also found two existing sieve arguments from which the claimed upper bound can be derived with comparatively little additional work.
+
+The proof itself survives my adversarial review.
+Executive verdict
+Claim	Classification	Verdict
+\(B(X)\ll_A X/(\log X)^A\) for every fixed \(A\)	(i)	Already explicitly proved by jartox11
+The conjectured logarithmic asymptotic	(i)	Already explicitly stated by jartox11
+The predicted constant \(1/4\)	(i)	Already explicitly stated in the same manuscript
+The rigorous upper bound with coefficient \(1/4\) and error \(O(L\log L)\)	(ii)	No identical theorem found, but a short corollary of existing quantitative sieve estimates
+The matching lower bound	OPEN	No proof located
+Here and below,
+\[
+L=\log\log X.
+\]
+I would withdraw any suggestion that we originated the \(1/4\) conjecture. Our potentially worthwhile contribution is a short rigorous derivation of its upper-bound direction, with explicit control of the growing number of shifts.
+A. The decisive prior result
+1. jartox11 — December 23, 2026
+VERIFIED — original manuscript opened, including the historical commit.
+
+This is the most important discovery of the search.
+
+The manuscript is Erdős Problem #413 — barriers of ω and Ω: an upper bound with every power of log, and an exact census to \(10^{11}\).
+
+I independently opened the historical GitHub version at commit
+
+c64686af15380f5083e0af717e452de39e13bb6a
+
+which was identified in the December 24 review of the December 23 submission.
+What is already proved there
+VERIFIED — Section 1, Theorem 1 and Corollary 2.
+
+For every fixed integer \(K\ge1\), the manuscript states
+\[
+N_K(x)
+=
+\#\{K<n\le x:\omega(n-k)\le k,\ 1\le k\le K\}
+\]
+satisfies
+\[
+\boxed{
+N_K(x)\le
+C_K x\frac{(\log\log x)^{K(K-1)/2}}{(\log x)^K}.
+}
+\]
+Consequently,
+\[
+\boxed{
+B_\omega(x)\ll_A\frac{x}{(\log x)^A}
+}
+\]
+for every fixed \(A>0\).
+
+Its argument uses a decomposition into smooth and rough parts, followed by an upper-bound sieve of fixed dimension \(K\).
+
+That completely removes any priority claim we might have made for the super-logarithmic saving alone.
+What is already conjectured there
+VERIFIED — Section 3, following the proof of Corollary 2, Remark (3).
+
+The manuscript explicitly gives the prediction
+\[
+\boxed{
+B_\omega(x)
+=
+x\exp\left(-\left(\frac14+o(1)\right)
+(\log\log x)^2\right).
+}
+\]
+It derives this prediction heuristically by treating the prime-factor conditions through independent Poisson distributions.
+
+This is precisely our conjecture, including its constant.
+
+The manuscript explicitly recognizes the limitation of its proof:
+“Theorem 1 is uniform only for fixed K, so it does not reach this.”
+
+That sentence identifies exactly the gap our previous proof addresses.
+Does its theorem imply ours directly?
+PROVED. No.
+
+Writing its estimate logarithmically gives
+\[
+\log\frac{N_K(X)}X
+\le
+\log C_K-KL+\frac{K(K-1)}2\log L.
+\]
+There are two obstacles to taking \(K\asymp L\):
+1. The dependence of \(C_K\) on \(K\) is uncontrolled.
+2. Even ignoring that constant, its displayed factor \(L^{K(K-1)/2}\) becomes too expensive.
+Formally optimizing the displayed main terms alone suggests \(K\asymp L/\log L\), which would yield a saving of order \(L^2/\log L\) in the exponent, still short of the desired result.
+
+Therefore the fixed-\(K\) theorem does not dispose of the sharper upper-bound question.
+Additional numerical priority correction
+VERIFIED. Section 5 also reports 66 integers first violated at level seven and 13 first violated at level eight through \(10^{11}\).
+
+Our independent recovery of the 66 cases remains valid. It was already publicly recorded.
+
+The submission declares that Claude performed the mathematical and computational work under the contributor's direction, with a second AI review. I found no indication of independent human refereeing.
+2. Mian and Siddique — Signifer
+VERIFIED — original LaTeX manuscript opened.
+
+I located and read the relevant sections of Ibrahim Mian and Shayaan Siddique's Kernel-Checked Reductions and Certified Ω-Barriers for Erdős Problem 413.
+Section 4 — The Barrier Count
+Theorem 4.2 establishes
+\[
+\boxed{B_\omega(x)\ll\frac{x}{\log^2 x}.}
+\]
+It obtains this through the arithmetic structure of the first two barrier conditions and an upper-bound sieve for two linear forms.
+
+Remark 4.3 discusses the difficulty of obtaining a stronger exponent.
+Section 6 — Counts against the bound and a heuristic
+VERIFIED. The manuscript already uses an independence heuristic with a Poisson model for the remaining prime-factor conditions and discusses the observed effective logarithmic exponents.
+
+I did not find the explicit \(1/4\) asymptotic in that manuscript.
+
+Priority consequence: the general idea of multiplying Poisson survival probabilities for the barrier problem itself also predates our work.
+B. The closest existing arguments that imply the upper bound
+There are three particularly relevant routes.
+3. Ford's pure Brun sieve — the cleanest published route
+VERIFIED — original lecture notes, relevant statements and proofs opened.
+
+Kevin Ford, Sieve Methods Lecture Notes, Spring 2023, especially:
+- §1.5, pages 4–5.
+- §1.11, pages 12–14.
+- Theorem 1.5.
+- Lemma 1.6.
+- Theorem 1.7.
+Theorem 1.7 is especially useful because its error is explicit in the sieve product. It avoids introducing an uncontrolled constant depending on the dimension.
+
+In Ford's notation,
+\[
+S(\mathcal A,z)
+=
+XV(z)+O(XV(z)^{3/2})
++
+O\left(
+\sum_{\substack{d\le z^{4\log(1/V(z))+1}\\d\in P(z)}}|r_d|
+\right),
+\]
+where
+\[
+V(z)=\prod_{p\le z}(1-g(p)).
+\]
+Deduction of our theorem
+PROVED. Here is a separate proof through Ford's stated theorem.
+
+Take
+\[
+K=\lfloor L\rfloor,\qquad
+t_k=\frac{k}{L},\qquad
+z=X^{1/(100L^2)},
+\]
+and put
+\[
+A=\sum_{k\le K}(1-t_k)=\frac L2+O(1).
+\]
+Choose \(n\) uniformly from the integers up to \(X\).
+
+For every prime \(K<p\le z\), independently introduce a uniform random variable \(U_p\in[0,1]\).
+
+Define a forbidden event
+\[
+\mathcal A_p=
+\bigcup_{k=1}^K
+\{p\mid n-k,\ U_p\le1-t_k\}.
+\]
+Since \(p>K\), the alternatives in this union are disjoint.
+
+Conditional on \(n\), the probability of avoiding every forbidden event is exactly
+\[
+\prod_{k=1}^K t_k^{W_k(n)},
+\qquad
+W_k(n)=\sum_{K<p\le z}\mathbf1_{p\mid n-k}.
+\]
+For squarefree \(d\) supported on the sieving primes, CRT gives
+\[
+X\Pr\left(\bigcap_{p\mid d}\mathcal A_p\right)
+=
+X\frac{A^{\omega(d)}}d+O(A^{\omega(d)}),
+\]
+with the harmless adjustment of replacing \(X\) by \(\lfloor X\rfloor\) in the sample mass.
+
+Thus Ford's sieve has
+\[
+g(p)=\frac Ap,\qquad |r_d|\le A^{\omega(d)}.
+\]
+For all other primes take \(g(p)=0\).
+
+Now
+\[
+\begin{aligned}
+\log V(z)
+&=\sum_{K<p\le z}\log(1-A/p)\\
+&=-A\sum_{K<p\le z}\frac1p
++O\left(A^2\sum_{p>K}\frac1{p^2}\right)\\
+&=-\frac12L^2+O(L\log L).
+\end{aligned}
+\]
+Here \(A/p\) is uniformly bounded away from 1, and even the elementary estimate \(\sum_{p>K}p^{-2}=O(1/K)\) suffices.
+
+The cutoff in Ford's error is
+\[
+D=z^{4\log(1/V(z))+1}
+=X^{1/50+o(1)}.
+\]
+Because every sieving prime exceeds \(A\),
+\[
+A^{\omega(d)}\le d.
+\]
+Consequently,
+\[
+\sum_{d\le D}|r_d|
+\le\sum_{d\le D}d
+\ll D^2=X^{1/25+o(1)}.
+\]
+Ford's theorem therefore implies
+\[
+\sum_{n\le X}\prod_{k=1}^Kt_k^{W_k(n)}
+\le
+X\exp\left(-\frac12L^2+O(L\log L)\right).
+\]
+For barriers with \(n>K\), multiply by the Rankin factor
+\[
+\prod_{k=1}^Kt_k^{-k}
+=
+\exp\left(\frac14L^2+O(L\log L)\right).
+\]
+This proves
+\[
+\boxed{
+B(X)\le
+X\exp\left(-\frac14L^2+O(L\log L)\right).
+}
+\]
+The contribution of \(n\le K\) is negligible. \(\square\)
+Priority assessment
+PROVED. Ford's theorem is strong enough to give the claimed bound directly after the weighted-event construction.
+
+HEURISTIC — priority judgment. A specialist would probably regard the underlying argument as a routine application of the pure Brun sieve. The useful problem-specific observation is the choice of a different weight for every shift.
+4. The hidden quantitative estimate in the solved-conjectures repository
+This was the most interesting discovery among your specifically requested sources.
+Issue #1503 and submission #1526
+VERIFIED. I opened:
+- Issue #1503, including all five visible comments.
+- Research PR #1526, including its review conversation.
+- The original prime-factor proof.
+- The published prime-factor manuscript.
+- The divisor manuscript.
+- The review and priority record.
+The final publication was recorded through PR #2134 on December 13–14, 2026.
+
+VERIFIED. The prime-factor manuscript establishes a claimed joint Gumbel limit for the height statistic, a limiting distribution for the location of the maximum, and joint fluctuations with the crossing count.
+
+Its typical-height conclusion is
+\[
+H_\omega(n)
+=
+L+(1+o(1))\sqrt{L\log L}
+\]
+in natural density.
+
+I found no explicit quantitative bound for fixed \(h\) of the form
+\[
+\#\{n\le X:H_\omega(n)\le h\}.
+\]
+In particular, I did not find the \(1/4\) barrier-count bound in the manuscript.
+Why the Gumbel theorem alone is insufficient
+PROVED. Convergence in distribution only controls fixed normalized thresholds. The barrier event corresponds to a normalized threshold tending to minus infinity.
+
+An estimate of the form
+\[
+\Pr(H_\omega(n)\le h)=o(1)
+\]
+is consistent with probabilities vastly larger than \(\exp(-L^2/4)\).
+
+The stated Gumbel limit therefore does not imply the theorem.
+The more important linked proof
+VERIFIED. The manuscript explicitly builds on the repository's earlier Pomerance–Sárközy fluctuation proof, §2.
+
+I opened both the rendered proof and its original Markdown to verify the exponents and truncation parameters.
+
+That proof uses
+\[
+H=\lfloor10L\rfloor,\quad
+y=L^6,\quad z=X^{1/L^6},\quad
+R=\lfloor L^3\rfloor.
+\]
+It compares the entire incidence vector of prime divisibilities with an independent-residue model.
+
+Before making its subsequent Poisson approximation, the proof gives an explicit total-variation error bounded in order by
+\[
+\frac{(2M+1)^{R+1}}{X}
++
+(2^{R+2}+2)
+\frac{(H\lambda)^{R+1}}{(R+1)!},
+\]
+where \(M\le Hz\) and \(\lambda=L+O(\log L)\).
+Why this already implies our result
+PROVED.
+
+The first error is
+\[
+X^{-1+o(1)}.
+\]
+The second error, by Stirling's bound, is
+\[
+\exp(-L^3\log L+O(L^3)).
+\]
+Both are negligible compared with \(\exp(-L^2/4)\).
+
+Consequently, one can transfer the bounded function
+\[
+F=\prod_{k\le K}t_k^{W_k}
+\]
+from the arithmetic incidence model to the independent-residue model with more than sufficient accuracy.
+
+Its expectation in the latter model is exactly
+\[
+\prod_{y<p\le z}
+\left(1-\frac{\sum_{k\le K}(1-t_k)}p\right).
+\]
+Using \(t_k=k/L\) gives the same calculation as before and hence the same upper bound.
+
+Important distinction: the repository subsequently incurs an error of order \(O(H^2/y)\) in passing to independent Bernoulli coordinates. That later error is far too large for our application. We must stop at the independent-residue comparison.
+
+Priority consequence. The crucial growing-window incidence estimate was already written down. Our deduction uses a different test function and optimization.
+5. Elliott and Gorodetsky — a further applicable theorem
+VERIFIED. I opened Ofir Gorodetsky's A Kubilius model for sieve-theoretic sequences, arXiv:2608.14190, especially Theorem 1.1 and §2.
+
+There is a bibliographic correction worth recording. The solved-conjectures fluctuation manuscript attributes this title to Ford. The actual author of this preprint is Ofir Gorodetsky.
+
+Theorem 1.1 restates an explicit probabilistic sieve estimate attributed to P. D. T. A. Elliott, Probabilistic Number Theory I, pp. 129–132.
+
+PROVED. This estimate is also sufficient for our application.
+
+Use the same randomized forbidden events as in the Ford deduction and encode them in the random integer
+\[
+D=\prod_{\substack{K<p\le y\\\mathcal A_p\text{ occurs}}}p.
+\]
+Its divisibility model satisfies
+\[
+g(p)=A/p,\qquad
+|\Pr(d\mid D)-g(d)|
+\le A^{\omega(d)}/\lfloor X\rfloor
+\]
+for the relevant squarefree \(d\).
+
+Take
+\[
+y=X^{1/L^6},\qquad Z=X^{1/20}
+\]
+as the prime cutoff and the approximation parameter respectively.
+
+Elliott's quantity
+\[
+S=\sum_{K<p\le y}
+\frac{g(p)}{1-g(p)}\log p
+\]
+is \(O(L\log y)\), so the theorem's size condition holds.
+
+Its first error is at most \(\exp(-\Omega(L^6\log L))\). Its arithmetic remainder is also negligible, since \(d\le Z^4=X^{1/5}\) and
+\[
+(4A)^{\omega(d)}\le d^2
+\]
+for sufficiently large \(X\) on this prime support.
+
+Thus the total-variation error is negligible for the desired estimate. The avoidance probability \(\Pr(D=1)\) again gives our weighted moment.
+
+I did not open Elliott's original book. The attribution and theorem statement were checked through Gorodetsky's explicit restatement.
+6. Scott Hughes — the analogous growing-window argument for #647
+VERIFIED — related result, substantial methodological precedent.
+
+The June 8, 2026 comment by ScottHughes announces
+\[
+|C(X)|\le
+X\exp\left(-(\log\log X)^{2-o(1)}\right)
+\]
+for the divisor-barrier candidate set
+\[
+C(X)=
+\{n\le X:\tau(n-k)\le k+2,\ 1\le k<n\}.
+\]
+I opened the consolidation manuscript, sections on density bounds and finiteness.
+
+It explicitly describes the argument as using the consequence
+\[
+\Omega(n-k)\le k+1,
+\]
+followed by summation over a growing window, a Rankin moment and an upper-bound sieve.
+
+It also discusses the scale \(X\exp(-cL^2)\).
+
+Access limitation: the consolidation paper attributes the detailed proof to a separate manuscript, An unconditional density bound for Erdős problem 647. I could not locate a readable copy of that manuscript. I cannot certify the details of its proof.
+
+PROVED. The stated conclusion does not imply the claimed #413 theorem. A restriction involving \(\Omega(n-k)\) cannot simply be substituted for an upper bound involving \(\omega(n-k)\).
+
+However, its announced strategy is very close to ours.
+The constant obtainable from one common weight
+PROVED — independent deduction, not an attribution to Hughes.
+
+If we replace our individual weights by a common \(t\), and take \(K\sim aL\), the same elementary sieve calculation gives a saving coefficient
+\[
+c(a,t)=a(1-t)+\frac{a^2}{2}\log t.
+\]
+For \(a=1,t=1/2\),
+\[
+c=\frac{1-\log2}{2}
+\approx0.153426.
+\]
+Optimizing over both parameters gives approximately
+\[
+c\approx0.20363.
+\]
+The individual weights recover \(1/4\).
+
+This helps isolate the mathematical difference between a summed constraint and the complete collection of individual constraints.
+7. A December 27 survey of #647
+VERIFIED — relevant sections opened.
+
+Juan Sebastián Ruiz Hortal, Erdős Problem 647 on the Divisor Function: A Survey and Partial Results, version 2.0, December 27, 2026.
+
+I inspected §§8–10 and §§12.1–12.3, particularly printed pages 30–39.
+
+The most relevant passage is §12.2, page 38. It develops a general comparison between independent prime residues and arithmetic incidences on a growing collection of shifts, for an arbitrary bounded test function.
+
+It gives an error of the form
+\[
+2(1+3^t)
+\left(\frac{eh\lambda}{t}\right)^t
++
+\frac{(2uz)^{O(t)}}N.
+\]
+The following section uses negative association between different rows.
+
+PROVED. The displayed comparison estimate is powerful enough to reproduce the weighted-moment strategy with appropriate parameters.
+
+For example, even using its fixed prime-cutoff exponent \(b=1/2\), the reciprocal-prime mass is approximately \(L/2\). Taking the effective number of shifts to be \(L/2\) gives a saving of
+\[
+\frac14\left(\frac L2\right)^2
+=\frac1{16}L^2.
+\]
+The general comparison argument permits the larger cutoff needed to recover \(1/4\), subject to checking its truncation conditions as in our elementary proof.
+
+Priority consequence: the use of arbitrary bounded incidence functions for a growing-window divisor-barrier problem is already present in another December 2026 manuscript.
+
+The survey attributes related arguments to Yu and Choi. I inspected the survey's actual mathematical exposition, but did not independently obtain those two underlying manuscripts.
+C. Historical literature
+8. Erdős, 1979
+VERIFIED — original scan, entire §1, pp. 71–73.
+
+Paul Erdős, Some unconventional problems in number theory, Acta Math. Acad. Sci. Hungar. 33 (1979), 71–80.
+
+Your reading is correct.
+- Page 71 defines barriers and formulates the question for distinct prime factors.
+- Theorem 1 establishes positive density for a different arithmetic function.
+- Page 72 defines the height function and discusses typical behavior.
+- Equations (3) and (4) concern simultaneous bounds at distant shifts.
+I found no barrier-count upper bound for \(\omega\) of the requested kind.
+
+The separate 1979 Mathematics Magazine article linked by OEIS could not be opened through JSTOR. I am making no claim about its contents.
+9. Erdős–Pomerance–Sárközy I–IV
+I obtained the four original scans from Carl Pomerance's publication list and visually inspected all 45 pages. The scans were accessible through an alternative PDF reader after the direct viewer failed.
+Part I, 1985
+VERIFIED — original paper, pp. 319–332.
+
+Theorem 1 and §2 introduce an auxiliary crossing count to study collisions of
+\[
+m+\omega(m)=n+\omega(n).
+\]
+Theorem 2 establishes a quantitative lower bound for collisions.
+
+That collision count is different from the barrier count. I found no simultaneous lower-tail estimate of the required form.
+Part II, 1987
+VERIFIED — original paper, pp. 251–259.
+
+Section 3, pp. 255–256, proves Theorem 1 concerning nearby values of \(\omega(n)\) and \(\omega(n+1)\).
+
+Theorem \(1'\), p. 252, extends a bounded-range statement to blocks of fixed length, with constants depending on the length.
+
+I found no growing-window small-\(\omega\) upper bound.
+Part III, 1987 — the genuinely relevant historical source
+VERIFIED — original paper, §3, pp. 5–6.
+
+This is the correct source for the crossing-count problem.
+
+The authors define
+\[
+g(n)=\#\{m\le n:m+\omega(m)>n\}.
+\]
+Theorem 3.2 establishes its normal order \(\log\log n\).
+
+On page 6, after the proof, the authors explicitly identify the barrier condition with
+\[
+g(n)=1
+\]
+for \(n>1\), and discuss the minimum order and possible fluctuations.
+
+They also state a much weaker result about attaining small values of \(g(n)\).
+
+PROVED. The normal-order theorem implies \(B(X)=o(X)\), since a barrier has \(g(n)=1\).
+
+It supplies no exponential saving of the desired type.
+Part IV, 1997
+VERIFIED — original paper, pp. 227–241.
+
+The paper studies multiplicities of representations, intervals with distinct values, and intervals with constant \(\omega\) or \(\Omega\).
+
+Its Lemma 1 is a Turán–Kubilius-type estimate in arithmetic progressions.
+
+In the proof of Theorem 5, particularly equations (3.22)–(3.26), it uses the observation that primes exceeding a window length cannot divide two separate terms in that window.
+
+That is a direct historical precedent for one elementary ingredient of our proof.
+
+I found no theorem counting barriers or controlling all the inequalities \(\omega(n-k)\le k\) in a growing window.
+10. Richard Guy, B8
+VERIFIED — complete B8 opened, printed pages 97–99, relevant paragraph on page 98.
+
+Richard K. Guy, Unsolved Problems in Number Theory, third edition, Chapter B, Divisibility.
+
+I obtained the publisher's chapter PDF and read from the beginning of B8 through the beginning of B9.
+
+The barrier discussion:
+- Defines the condition.
+- Lists the first few \(\omega\)-barriers.
+- Asks about infinitude for \(\omega\) and \(\Omega\).
+- Records the observation about 99840 for \(\Omega\).
+- Discusses the divisor variant and McCranie's computation through \(10^{10}\).
+There is no quantitative asymptotic estimate for \(B_\omega(X)\).
+11. Tao–Teräväinen
+VERIFIED — relevant sections in both versions, including v2, April 25, 2026.
+
+Your interpretation is correct.
+
+Remark 1.2 discusses the barrier question and the exceptional difficulty of the first two shifts.
+
+Remark 2.1 gives the lower-bound scale
+\[
+x\exp(-c(\log\log x)^2)
+\]
+for the integers satisfying Theorem 1.1, a different simultaneous prime-factor problem, and suggests that a sieve could give an upper estimate of comparable form.
+
+The comment is a significant conceptual precedent for the quadratic \(\log\log x\) exponent.
+
+It gives neither the barrier estimate nor its coefficient \(1/4\).
+12. Lau
+VERIFIED — relevant sections of v3, October 13, 2026.
+
+There is a version-numbering correction.
+
+Theorem 1.3 remains the backward-shift result
+\[
+\Omega(n-k)\le C\log k,\qquad 1<k<n
+\]
+for infinitely many \(n\).
+
+The weakened barrier statement is Corollary 1.5 in v3, whereas it was Corollary 1.4 in v1.
+
+Section 7 uses a random-model discussion concerning large prime-factor counts in intervals.
+
+I found no quantitative upper estimate for the actual barrier count.
+D. Live databases, discussions and broader literature
+Erdős Problems #413
+VERIFIED — entire live page, expanded information and entire archived discussion.
+
+The live page records Lau's result, historical context and links. Its displayed last edit was April 17, 2026.
+
+The three archived comments are:
+Date	Contributor	Finding
+January 7, 2026, 01:35	Cong	Census through \(10^8\), empirical fit with exponent approximately 3.76
+January 7, 2026, 02:56	Cong	Counts for weakened barrier conditions
+April 17, 2026, 03:57	Alfaiz	Lau's result
+There is no quadratic logarithmic asymptotic or growing-window estimate in those comments.
+OEIS
+VERIFIED — A005236, comments, references, links and b-file.
+
+The entry defines the sequence and refers to Guy, Erdős and Tao–Teräväinen. The table ends at
+\[
+a(10000)=2\,054\,598.
+\]
+There is no asymptotic claim in the entry.
+teorth repository and AI wiki
+VERIFIED — database records and AI-contributions wiki.
+
+The three database entries contain status information and metadata.
+
+The AI wiki explicitly states that its latest information is from June 30, 2026.
+
+I found:
+- No #413 entry.
+- A #647 entry identifying an incorrect proof.
+- A #679 entry recording Aristotle's improvement to the prime-number-theorem dependence of DottedCalculator's argument.
+The freeze date means this wiki cannot establish absence of the December results.
+backlands420
+VERIFIED — complete README.
+
+Your reading is correct. It describes the finite census and discusses the observed numerical trend without claiming an asymptotic law.
+
+There is also a later submission extending the claimed computation to \(10^{12}\). Its reviewer reports checking selected windows and explicitly leaves the full count dependent on the original run.
+
+I have not independently verified that later total.
+Hildebrand and Tenenbaum
+VERIFIED — partly.
+
+I opened the introductory pages and theorem statements of Hildebrand, The divisor function at consecutive integers, 1987.
+
+The results inspected concern equal divisor counts at two consecutive arguments and related ratios. They do not give the needed growing-window count.
+
+For Hall and Tenenbaum's On the local behaviour of some arithmetical functions, 1984, I obtained the bibliographic entry and the original PDF link. The PDF did not render in the alternative viewer, and an additional copy required a security check.
+
+OPEN — I cannot independently certify the contents of that paper.
+
+The wider search also covered growing-shift sieve bounds, simultaneous prime-factor counts, Kubilius models and recent AI-generated mathematical notes. It was productive, but it does not constitute an exhaustive citation search across every mathematical database.
+E. Adversarial proof audit
+I rechecked the original proof separately from the shorter Ford deduction.
+Check 1. The exponential majorant
+PROVED.
+
+If \(0<t_k\le1\) and \(W_k(n)\le k\), then
+\[
+t_k^{W_k(n)-k}\ge1.
+\]
+Therefore
+\[
+\mathbf1_{\{W_k(n)\le k\ \forall k\}}
+\le\prod_{k\le K}t_k^{W_k(n)-k}.
+\]
+There is no reversal of the inequality.
+
+Verdict: correct.
+Check 2. A prime divides at most one shift
+PROVED.
+
+If \(p>K\) divides \(n-i\) and \(n-j\), then
+\[
+p\mid i-j.
+\]
+For \(1\le i<j\le K\),
+\[
+0<j-i<K<p,
+\]
+which is impossible.
+
+Thus
+\[
+u_p(n)=\sum_{k\le K}(1-t_k)\mathbf1_{p\mid n-k}
+\]
+belongs to \([0,1]\), and
+\[
+\prod_{k\le K} t_k^{W_k(n)}
+=
+\prod_p(1-u_p(n)).
+\]
+Verdict: correct.
+Check 3. Bonferroni for fractional weights
+PROVED.
+
+For each fixed \(n\), introduce independent Bernoulli variables \(Y_p\) with probabilities \(u_p(n)\).
+
+Let \(Y=\sum_pY_p\).
+
+For even \(R\),
+\[
+\mathbf1_{\{Y=0\}}
+\le\sum_{j=0}^R(-1)^j\binom Yj.
+\]
+Indeed, for \(Y\ge1\), the right side equals
+\[
+(-1)^R\binom{Y-1}{R}\ge0,
+\]
+and for \(Y=0\) it equals 1.
+
+Taking expectations proves
+\[
+\prod_p(1-u_p)
+\le
+\sum_{j=0}^R(-1)^j
+\sum_{p_1<\cdots<p_j}u_{p_1}\cdots u_{p_j}.
+\]
+Verdict: correct, including nonintegral weights.
+Check 4. CRT rounding error
+PROVED.
+
+For distinct primes \(p_1,\ldots,p_j\), every tuple of chosen shifts determines one residue class modulo \(p_1\cdots p_j\).
+
+The error in counting that class through \(X\) is at most 1.
+
+Summing the nonnegative coefficients gives
+\[
+\left(\sum_{k\le K}(1-t_k)\right)^j=A^j.
+\]
+Thus the total absolute rounding error through order \(R\) is bounded by
+\[
+\sum_{j=0}^R A^j\binom{\pi(z)}j
+\le\sum_{j=0}^R(Az)^j.
+\]
+With
+\[
+R=2\lceil10L^2\rceil,\qquad z=X^{1/(4R)},
+\]
+we obtain
+\[
+\begin{aligned}
+\log\left((R+1)(Az)^R\right)
+&=\frac14\log X+R\log A+\log(R+1)\\
+&=\frac14\log X+O(L^2\log L).
+\end{aligned}
+\]
+Since \(L^2\log L=o(\log X)\),
+\[
+\sum_{j=0}^R(Az)^j\le X^{1/3}
+\]
+for sufficiently large \(X\).
+
+Verdict: correct.
+Check 5. The reciprocal-prime mass
+PROVED.
+
+Mertens' estimate gives
+\[
+\mu=\sum_{K<p\le z}\frac1p
+=\log\log z-\log\log K+O(1).
+\]
+But
+\[
+\log\log z
+=L-\log(4R).
+\]
+Because \(R=20L^2+O(1)\),
+\[
+\boxed{
+\mu=L-2\log L-\log\log L+O(1).
+}
+\]
+In particular,
+\[
+\mu=L+O(\log L).
+\]
+The omitted prime ranges cost \(O(L\log L)\) in the final exponent, within the claimed error.
+
+Verdict: correct.
+Check 6. The factorial remainder
+PROVED.
+
+For \(A\mu\le2L^2\) and \(R\ge20L^2\),
+\[
+\begin{aligned}
+\sum_{j>R}\frac{(A\mu)^j}{j!}
+&\le
+\frac{10}{9}\frac{(2L^2)^{R+1}}{(R+1)!}\\
+&\le
+\frac{10}{9}\left(\frac e{10}\right)^{R+1}\\
+&\le e^{-10L^2}
+\end{aligned}
+\]
+for sufficiently large \(L\).
+
+Even after multiplication by the Rankin prefactor, this remains negligible.
+
+Verdict: correct.
+Check 7. The coefficient \(1/4\)
+PROVED.
+
+With \(t_k=k/L\),
+\[
+A=K-\frac{K(K+1)}{2L}=\frac L2+O(1).
+\]
+Furthermore,
+\[
+\sum_{k\le K}k\log(L/k)
+=
+L^2\int_0^1t\log(1/t)\,dt+O(L\log L)
+=
+\frac14L^2+O(L\log L).
+\]
+Hence
+\[
+-A\mu+\sum_{k\le K}k\log(L/k)
+=
+-\frac14L^2+O(L\log L).
+\]
+Verdict: correct.
+Overall audit
+PROVED. I found no mathematical gap in the claimed upper bound.
+
+I would make three editorial improvements before publication:
+- Define the divisibility indicators for \(n\le K\) explicitly when enlarging the summation range.
+- State the Bernoulli proof of fractional Bonferroni.
+- Keep the explicit expression for \(\mu\), making the origin of the secondary error transparent.
+None of these changes alters the theorem.
+F. Final classification of priority
+The rigorous upper bound
+Classification (ii) — a short corollary of a stated result.
+
+I did not locate the exact displayed upper bound as an existing theorem about \(B_\omega(X)\).
+
+Nevertheless, Ford's Theorem 1.7 supplies the required quantitative sieve uniformly, and the solved-conjectures incidence comparison supplies another route.
+
+The one-line mathematical deduction is:
+Apply the pure Brun sieve to independently randomized forbidden residues \(k\bmod p\) with deletion probabilities \(1-k/L\), for \(k\le L<p\le X^{1/(100L^2)}\), and multiply the avoidance estimate by \(\prod_{k\le L}(L/k)^k\).
+
+The randomization is an elementary device, but the application and optimization are still worth recording explicitly.
+
+I would avoid describing this as a new sieve method.
+The constant \(1/4\)
+Classification (i) as a prediction, (ii) as a proved upper-bound coefficient.
+
+The numerical constant appears explicitly in the December 23 manuscript.
+
+I did not find an earlier rigorous statement using it in the barrier upper bound.
+The conjecture
+Classification (i).
+
+The conjecture is already written down in jartox11's §3, Remark (3).
+
+There is no ambiguity about the equivalence:
+\[
+B(X)=X\exp\left(-\left(\frac14+o(1)\right)L^2\right)
+\]
+is equivalent to
+\[
+\frac{\log(X/B(X))}{L^2}\longrightarrow\frac14.
+\]
+G. Recommended wording for publication
+One-sentence priority statement
+We give a short application of the classical Brun sieve proving the upper-bound direction of the \(1/4\) logarithmic asymptotic for Erdős’s \(\omega\)-barriers explicitly proposed by jartox11 in December 2026, strengthening the previously recorded fixed-window estimates, without claiming priority for the conjecture or the sieve method.
+
+I would consider this wording safe based on the sources actually examined.
+Suggested title
+A growing-window upper bound for the number of Erdős barriers for \(\omega\)
+Suggested references
+The minimum bibliography I would recommend is:
+1. P. Erdős, Some unconventional problems in number theory, Acta Math. Acad. Sci. Hungar. 33 (1979), 71–80, §1. Original scan.
+2. P. Erdős, C. Pomerance and A. Sárközy, On locally repeated values of certain arithmetic functions III, Proc. Amer. Math. Soc. 101 (1987), 1–7, §3. Original paper.
+3. K. Ford, Sieve Methods Lecture Notes, Spring 2023, §1.11, Theorems 1.5 and 1.7, Lemma 1.6. PDF.
+4. T. Tao and J. Teräväinen, Quantitative correlations and some problems on prime factors of consecutive integers, Remarks 1.2 and 2.1. arXiv:2512.01739v2.
+5. C. F. Lau, On the Number of Prime Factors of Consecutive Integers, Theorem 1.3 and Corollary 1.5. arXiv:2604.15042v3.
+6. I. Mian and S. Siddique, Kernel-Checked Reductions and Certified Ω-Barriers for Erdős Problem 413, §4 and §6. Signifer manuscript.
+7. jartox11, Erdős Problem #413 — barriers of ω and Ω: an upper bound with every power of log, and an exact census to \(10^{11}\), December 2026, Theorem 1, Corollary 2 and §3 Remark (3). Historical manuscript.
+8. solved-conjectures contributors, Pomerance–Sárközy fluctuation conjecture, §2, growing-window incidence comparison. Historical proof.
+9. S. D. Hughes, Erdős problem 647: reductions, density bounds, and the prime-tuples barrier, sections on growing-window bounds. Manuscript.
+I would also cite Gorodetsky and Ruiz Hortal if discussing alternative proofs or related transfer estimates.
+Final source audit
+Status convention: Read means I inspected the complete requested section, entry, discussion or manuscript for this question. Partly means I inspected selected sections or search-relevant passages. Not read means I could not obtain the mathematical text. Reading a manuscript does not constitute independent verification of every theorem in it.
+Source	Status	Relevant finding
+Erdős 1979, Acta, §1	Read	Original problem and height discussion, no requested count
+Erdős 1979, Mathematics Magazine	Not read	JSTOR verification prevented access
+Erdős Problems #413	Read	Historical discussion and Lau's weaker result
+#413 discussion	Read	Three comments, including empirical exponent 3.76
+Issue #1503	Read	Typical heights and extreme-value limits
+PR #1526	Read	Review and publication history
+Prime-factor height manuscript	Read	No quantitative fixed-height lower-tail theorem found
+Divisor height manuscript	Partly	One- and two-shift estimates for a different height problem
+Fluctuation proof §2	Read relevant section	Explicit incidence error implies our bound
+EPS I	Read	Collision counts and auxiliary crossing function
+EPS II	Read	Fixed blocks and consecutive values
+EPS III	Read	§3 identifies barriers with minimum crossing count
+EPS IV	Read	Prime exclusion in windows, different extremal questions
+Guy B8	Read	Page 98 discusses infinitude and finite examples
+OEIS A005236	Read	Definition, references and 10,000-term table
+teorth database	Read requested entries	Metadata for #413, #647 and #679
+AI contributions wiki	Partly	Relevant entries checked, frozen June 2026
+#647	Partly	Hughes's growing-window bound announced June 8
+#679	Partly	Distant-shift restrictions and formalization discussion
+Tao–Teräväinen	Partly	Remark 2.1 anticipates similar logarithmic scale
+Lau	Partly	Theorem 1.3, Corollary 1.5, no barrier count found
+backlands420 \(10^{11}\)	Read README	Finite census without asymptotic claim
+Mian–Siddique	Partly	\(O(X/\log^2X)\) and Poisson heuristic
+jartox11	Read relevant sections	Exact \(1/4\) conjecture and all fixed logarithmic powers
+Ford 2023	Partly	Theorem 1.7 directly applicable
+Gorodetsky 2026	Partly	Elliott's quantitative probabilistic sieve applies
+Elliott, Probabilistic Number Theory I	Not read	Theorem accessed through Gorodetsky
+Hughes consolidation paper	Partly	Related Rankin and growing-window strategy
+Hughes's separate growing-window manuscript	Not read	Could not locate accessible copy
+Ruiz Hortal survey	Partly	§12.2 gives transferable bounded-function comparison
+Hildebrand 1987	Partly	Two-shift divisor theorems
+Hall–Tenenbaum 1984	Not read	Bibliography obtained, full text inaccessible
+Yu and Choi companion manuscripts	Not read	Located through the Ruiz Hortal survey only
+Bottom line: the conjecture has prior art. The proof is sound. The sharper upper bound is worth communicating as a short application of classical sieve theory that establishes one direction of an existing prediction. I would make no stronger novelty claim.

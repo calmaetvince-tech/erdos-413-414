@@ -1,0 +1,1075 @@
+Erdős #414 — Live gates, density-one entry and the 2-adic trap
+There are four substantial results from this investigation.
+Task	Result	Status
+1. Live gates	Explicit four-form construction, extendible to arbitrary fixed chain depth under Dickson's conjecture	PROVED conditionally
+1. Sieve obstruction	GGPY can produce infinitely many gates avoiding every feeder up to any prescribed fixed distance	PROVED
+2. Density-one E	Reduction from orbit-selected entries to an averaged estimate over ordinary integer starts	PROVED conditionally
+3. E-state trap	A residence-time model predicts 83.72% persistence, compared with the earlier 84.22%	HEURISTIC / VERIFIED NUMERICALLY
+4. Modulo 5	The step-4 feeder accounts for 76.83% of the \(j=2\) deficit	VERIFIED NUMERICALLY
+OPEN — I have not established infinitely many live gates unconditionally or Property E for almost all \(k\).
+
+I independently recomputed your feeder census, including which individual gates are dynamically used.
+
+One logical clarification before proceeding. Our previous Properties E and M are sufficient conditions for eventual H1, subject to the corrected timing constants. We have not proved that they are necessary. H1 might still hold when one of these stronger properties fails.
+1. Live gates
+1.1 Independent verification of your new data
+VERIFIED NUMERICALLY
+
+I enumerated every gate of every odd square with root \(1000\leq k<40000\), followed by every feeder of each gate.
+
+I then recomputed the relevant annular paths to determine which gates are actually used.
+
+The maximum divisor count in the required numerical range was independently enumerated as 1536 using prime-exponent partitions.
+Feeders \(f\)	Gates	Used	Observed probability	\(1-0.826^f\)
+0	5,932	0	0%	0%
+1	7,504	1,308	17.43%	17.40%
+2	3,602	1,137	31.57%	31.77%
+3	858	373	43.47%	43.64%
+4	136	75	55.15%	53.45%
+5	6	6	100%	61.55%
+6	1	0	0%	68.24%
+Total	18,039	2,899	16.07%	
+There are exactly 12,107 live gates, accounting for 67.12% of the total.
+
+HEURISTIC — The agreement with your model for \(f=1,2,3\) is compelling as a descriptive observation. Shared ancestry between feeders prevents us from assuming independence without further investigation.
+
+VERIFIED NUMERICALLY — The unique gate with six feeders is particularly interesting:
+\[
+k=32203,\qquad j=64.
+\]
+Despite having six feeders, it is unused.
+1.2 An explicit live-gate construction
+PROVED — Conditional on Dickson's conjecture. Derived here.
+
+Take
+\[
+k=150x+129.
+\]
+Consider the four linear forms
+\[
+\begin{aligned}
+L_1(x)&=150x+127,\\
+L_2(x)&=150x+131,\\
+L_3(x)&=150x+133,\\
+L_4(x)&=6x+5.
+\end{aligned}
+\]
+Suppose that all four are prime and exceed 5.
+
+Set
+\[
+n=k^2-4,\qquad m=k^2-16.
+\]
+Then
+\[
+\boxed{m\xrightarrow{12}n\xrightarrow{4}k^2}.
+\]
+Proof
+We have
+\[
+n=(k-2)(k+2)=L_1L_2.
+\]
+The two primes are distinct, giving
+\[
+\tau(n)=4.
+\]
+Furthermore,
+\[
+k-4=150x+125=25(6x+5)=25L_4,
+\]
+so
+\[
+m=(k-4)(k+4)=5^2L_4L_3.
+\]
+The factors have the required coprimality since the two original factors \(k-4,k+4\) are odd and their gcd divides 8.
+
+Therefore
+\[
+\tau(m)=3\cdot2\cdot2=12.
+\]
+Consequently,
+\[
+m+\tau(m)=k^2-4=n
+\]
+and
+\[
+n+\tau(n)=k^2.
+\]
+It remains to verify admissibility.
+- Modulo 2, all four forms are odd.
+- Modulo 3, all four are nonzero constants.
+- Modulo 5, the first three are nonzero constants, and the fourth excludes one residue.
+- For every prime \(p\geq7\), four linear forms exclude at most four residues.
+Thus the tuple is admissible. Dickson's conjecture gives infinitely many simultaneous prime values. \(\square\)
+Numerical witnesses
+VERIFIED NUMERICALLY
+\(x\)	Odd root \(k\)	\(m\)	\(n\)	\(k^2\)
+1	279	77,825	77,837	77,841
+158	23,829	567,821,225	567,821,237	567,821,241
+181	27,279	744,143,825	744,143,837	744,143,841
+347	52,179	2,722,648,025	2,722,648,037	2,722,648,041
+For the first example,
+\[
+77825=5^2\cdot11\cdot283,\qquad
+77837=277\cdot281.
+\]
+An additional numerical observation is that the gate at \(23829^2-4\) actually has two feeders, of steps 8 and 12.
+1.3 A construction specifically designed for \(E_2\) sieves
+Here \(E_2\) means a product of two distinct primes.
+
+PROVED — Conditional on simultaneous \(E_2\) values of four specified forms. Derived here.
+
+Set
+\[
+k=150x+33
+\]
+and consider
+\[
+\boxed{
+150x+29,\quad150x+37,\quad150x+41,\quad6x+1.
+}
+\]
+If each form is an \(E_2\)-number with prime factors exceeding 5, then
+\[
+\boxed{k^2-64\xrightarrow{48}k^2-16
+\xrightarrow{16}k^2}.
+\]
+Proof
+The two relevant factorizations are
+\[
+k^2-16=(150x+29)(150x+37)
+\]
+and
+\[
+k^2-64=25(6x+1)(150x+41).
+\]
+The factors within each product are coprime. Each \(E_2\)-number contributes a divisor-count factor of 4.
+
+Hence
+\[
+\tau(k^2-16)=4\cdot4=16
+\]
+and
+\[
+\tau(k^2-64)=3\cdot4\cdot4=48.
+\]
+The same local argument as before verifies admissibility modulo 2, 3, 5 and every larger prime. \(\square\)
+
+VERIFIED NUMERICALLY
+\(x\)	\(k\)	Four \(E_2\) values
+41	6183	6179, 6187, 6191, 247
+93	13983	13979, 13987, 13991, 559
+180	27033	27029, 27037, 27041, 1081
+All three examples satisfy the required divisor equations.
+
+This provides a concrete target for a specialist working with multidimensional sieves.
+1.4 What the existing sieve theorems actually provide
+I checked the primary papers directly.
+
+PROVED — Published input. The GGPY Basic Theorem guarantees simultaneous \(E_2\) values for some pair among three admissible forms, with arbitrarily large prime factors. Goldston–Graham–Pintz–Yıldırım, Basic Theorem
+
+PROVED — Published input. In the explicit calculations for Sono's sieve, the unconditional tuple sizes associated with obtaining two, three and four sifted \(E_2\)-numbers are respectively 3, 10 and 23. Goldston et al., Explicit Calculations for Sono’s Multidimensional Sieve
+
+PROVED — Published input. Liu, Park and Song establish that sufficiently large admissible tuples of shifts contain at least \(m\) simultaneous \(E_r\)-numbers infinitely often, for fixed \(r,m\). Their Theorem 1.1 specifies an unspecified successful subset, and their displayed formulation uses forms \(n+h_i\). Liu–Park–Song, Theorem 1.1
+
+The quantifier distinction is decisive.
+Required	Available
+Four specified forms simultaneously successful	Four successful forms somewhere in a larger tuple
+Two pairs centered at the same \(k\)	No prescribed additive arrangement
+Correct divisor-count differences	Correct number of prime factors in individual selected forms
+OPEN — I found no theorem among these sources that delivers the required simultaneous four-form configuration.
+
+The explicit unequal slopes in my construction also require care when applying results stated only for translates.
+1.5 Why two successful forms cannot directly control both factorizations
+Lemma 1 — Disjoint linear factors
+PROVED — Derived here.
+
+Fix \(0<a<b\), and let \(K(x)\) be a nonconstant affine polynomial.
+
+The polynomials
+\[
+K(x)^2-a^2,\qquad K(x)^2-b^2
+\]
+have no common nonconstant polynomial factor over \(\mathbb Q\).
+Proof
+Any common polynomial factor divides their difference
+\[
+b^2-a^2,
+\]
+which is a nonzero constant. \(\square\)
+
+Consequently, a construction in which both numbers split into two nonconstant affine factors requires four distinct factor directions.
+
+An \(E_2\)-pair can directly control only two of them.
+
+OPEN — This does not exclude nonlinear parametrizations, changing deficits, or a method that controls divisor counts without separately controlling every factor.
+A second combinatorial obstruction
+PROVED — Derived here.
+
+Suppose a proposed construction uses \(N\) fixed translates with distinct offsets \(c_1,\ldots,c_N\), assigning a positive divisor weight \(w_i\) to each successful form. Declare a pair compatible for producing the final gate when
+\[
+(c_i-c_j)^2=4w_iw_j.
+\]
+Any two vertices have at most two common neighbors.
+Proof
+A common neighbor \(\ell\) satisfies
+\[
+\frac{|c_\ell-c_i|}{|c_\ell-c_j|}
+=
+\sqrt{\frac{w_i}{w_j}}.
+\]
+For each choice of sign after removing the absolute values, this is a linear equation in \(c_\ell\), with at most one solution. \(\square\)
+
+Writing \(d_i\) for the corresponding graph degrees, double counting gives
+\[
+\sum_i\binom{d_i}{2}\leq2\binom N2.
+\]
+By convexity, the average degree is \(O(\sqrt N)\). A greedy independent-set argument therefore provides a compatible-pair-free subset of size \(\gg\sqrt N\).
+
+PROVED — Consequence. In this framework, a theorem guaranteeing only \(O(\log N)\) unspecified successes cannot force even a compatible gate pair for every sufficiently large \(N\).
+
+The two-step requirement imposes additional restrictions.
+
+This is a reason to be cautious about simply increasing the number of forms in a Maynard construction.
+1.6 An unconditional result — Gates avoiding every bounded feeder step
+This is the strongest unconditional result I obtained for Task 1.
+Theorem 2 — Arbitrarily long finite feeder exclusions
+PROVED — Using the published GGPY theorem and the repository's existing triple. The extension is derived here.
+
+For every fixed positive integer \(T\), infinitely many odd squares \(k^2\) possess a gate \(n\) with
+\[
+k^2-n\in\{64,256\}
+\]
+such that
+\[
+\boxed{\tau(n-t)\ne t\quad\text{for every }1\leq t\leq T.}
+\]
+Proof
+Use the repository's construction
+\[
+\begin{aligned}
+L_1(x)&=2310x+61,\\
+L_2(x)&=154x+3,\\
+L_3(x)&=30x+1.
+\end{aligned}
+\]
+Put
+\[
+P_1=2310x+61,\quad
+P_2=2310x+45,\quad
+P_3=2310x+77.
+\]
+Thus \(P_i=a_iL_i\) with \(a_i=1,15,77\).
+
+For each pair \(i<j\), write
+\[
+N_{ij}(x)=P_i(x)P_j(x).
+\]
+We want to exclude, in advance, every equation
+\[
+\tau(N_{ij}(x)-t)=t,
+\qquad 1\leq t\leq T.
+\]
+Fix one pair and one \(t\). The polynomial
+\[
+F(x)=N_{ij}(x)-t
+\]
+is a quadratic with distinct roots over \(\mathbb C\), since its discriminant is a nonzero positive constant.
+
+It has no root in common with \(P_i\) or \(P_j\), because at their roots it takes the value \(-t\).
+
+The remaining linear polynomial \(P_\ell\) can share at most one of its two roots.
+
+By Schur's theorem on prime divisors of nonconstant integer polynomials, there are arbitrarily large primes \(q\) for which \(F\) has a root modulo \(q\).
+
+Exclude the finitely many primes dividing the leading coefficient, discriminant or the fixed coefficients involved. Also exclude all primes previously selected.
+
+For the resulting prime \(q\), the quadratic has two distinct roots modulo \(q\).
+
+Neither root zeros \(P_i\) or \(P_j\), and at most one zeros \(P_\ell\). Choose the other root.
+
+Choose an integer \(e\geq1\) such that
+\[
+e+1\nmid t.
+\]
+For example, take \(e=t\).
+
+The selected root is simple. Hensel lifting provides a residue class modulo \(q^{e+1}\) on which
+\[
+v_q(F(x))=e.
+\]
+Indeed, after lifting to a root modulo \(q^e\), exactly one of its \(q\) lifts remains a root modulo \(q^{e+1}\). Choose any other lift.
+
+For every \(x\) in this class,
+\[
+e+1\mid\tau(F(x)),
+\]
+so \(\tau(F(x))\ne t\).
+
+Perform this construction for every pair and every \(1\leq t\leq T\), choosing distinct primes.
+
+The Chinese remainder theorem produces a progression
+\[
+x=x_0+My
+\]
+satisfying all these exclusions simultaneously.
+
+The transformed triple
+\[
+L_i(x_0+My)
+\]
+remains admissible:
+- For primes not dividing \(M\), the substitution is invertible modulo the prime.
+- For each prime dividing \(M\), our chosen residue avoids all three original linear forms.
+Apply GGPY to this transformed triple with prime-factor threshold greater than 100.
+
+Infinitely often, two forms simultaneously take \(E_2\) values. For whichever pair succeeds, the existing GGPY construction gives
+\[
+N_{ij}+\tau(N_{ij})=k^2
+\]
+with \(k\) odd and deficit 64 or 256.
+
+All possible pairs already satisfy every imposed feeder exclusion.
+
+Therefore the resulting gates have no feeder of step at most \(T\). \(\square\)
+
+The original triple and its divisor calculation are from MARKUS-LEARNING, fed_squares_ggpy.md.
+
+PROVED — Interpretation. No fixed finite collection of feeder steps can be guaranteed solely by the original triple's \(E_2\)-pair success.
+
+OPEN — The theorem does not show that these gates have no feeders at all. Larger feeder steps remain possible.
+
+The construction also demonstrates why the quantifier over feeder steps is a serious issue:
+\[
+\forall T\ \exists^\infty k\quad
+\text{no feeder of step }\leq T
+\]
+is compatible with infinitely many live gates.
+1.7 Arbitrary fixed chain depth
+Theorem 3
+PROVED — Conditional on Dickson's conjecture. Derived here.
+
+For every fixed \(r\geq1\), infinitely many odd squares have a backward chain of length \(r\).
+Proof
+Choose an integer \(Q\) divisible by every prime at most \(2r\), and define
+\[
+d_i=2Qi,\qquad 0\leq i\leq r.
+\]
+Set
+\[
+N_i=k^2-d_i^2.
+\]
+We want
+\[
+\tau(N_i)=d_i^2-d_{i-1}^2
+=4Q^2(2i-1).
+\]
+Write
+\[
+w_i=Q^2(2i-1).
+\]
+Choose distinct primes \(q_i\) larger than \(2d_r\), and let
+\[
+A_i=q_i^{w_i-1}.
+\]
+Impose the simultaneous congruences
+\[
+k\equiv1\pmod Q,\qquad
+k\equiv d_i\pmod {A_i}.
+\]
+Enlarge \(Q\) initially to be even. The moduli are coprime, so the Chinese remainder theorem supplies a progression \(k=K(x)\).
+
+Consider the \(2r\) integral affine forms
+\[
+\frac{K(x)-d_i}{A_i},
+\qquad K(x)+d_i.
+\]
+They are admissible.
+
+For primes dividing \(Q\), every numerator before division is nonzero modulo that prime and the denominators are invertible.
+
+For \(q_i\), all the other numerators and \(K(x)+d_i\) are nonzero modulo \(q_i\). The divided form belonging to \(i\) excludes at most one residue, since its slope is invertible modulo \(q_i\) when the progression modulus is chosen as \(Q\prod A_i\).
+
+Every remaining prime exceeds \(2r\) and therefore cannot be covered by the forbidden residues of \(2r\) forms.
+
+By Dickson's conjecture, infinitely many \(x\) make all forms prime. Discard finitely many possibilities involving small primes.
+
+Consequently,
+\[
+N_i=A_i p_i p_i',
+\]
+with distinct primes outside the fixed coefficient.
+
+Thus
+\[
+\tau(N_i)=w_i\cdot2\cdot2
+=4Q^2(2i-1)
+=N_{i-1}-N_i.
+\]
+It follows that
+\[
+N_r\to N_{r-1}\to\cdots\to N_1\to k^2.
+\]
+\(\square\)
+
+OPEN — Removing Dickson's conjecture even for depth two remains the essential challenge.
+2. Property E for almost all \(k\)
+I found a reduction that avoids taking a direct union bound over the exceptional entry sets \(E_k\).
+
+The idea is to exploit the fact that a single long bad path contains many additional bad starting positions.
+2.1 A transfer from ordinary starts to selected starts
+Define the forward highway-entry distance
+\[
+D(n)=\min\{h^j(n)-n:h^j(n)\equiv2\pmod4\},
+\]
+with \(D(n)=\infty\) if the orbit never reaches the highway.
+Theorem 4 — Weighted bad-start criterion
+PROVED — Conditional reduction derived here.
+
+Suppose that
+\[
+\boxed{
+\sum_{\substack{X\leq n\leq5X\\
+4\mid n,\ D(n)>\sqrt X/20}}
+\tau(n)=o(X).
+}
+\tag{W}
+\]
+Then, for a density-one set of \(k\), every normalized off-highway entry reaches the highway within distance \(k/6\).
+
+In fact, the same statement holds for every multiple of four in the initial \(k/6\) portion of the annulus.
+Proof
+Take \(K\leq k<2K\), and set \(X=K^2\).
+
+Suppose an eligible starting position \(n\) in the initial \(k/6\) portion is bad:
+\[
+D(n)>k/6.
+\]
+Write its orbit as \(n_i=h^i(n)\).
+
+Consider all positions before the path first reaches \(n+K/12\).
+
+For each such position,
+\[
+D(n_i)>k/6-K/12\geq K/12>K/20.
+\]
+All these positions remain divisible by four because the path remains even inside the annulus and has not reached \(2\bmod4\).
+
+Their divisor counts telescope:
+\[
+\sum_{n_i<n+K/12}\tau(n_i)
+=
+n_J-n
+\geq K/12,
+\]
+where \(J\) is the first index crossing the threshold.
+
+The starting point is at most \(k^2+k/6\). The considered positions remain strictly within \(I_k\). Different bad annuli therefore supply disjoint collections of integers to the sum in (W).
+
+If \(B(K)\) denotes the number of bad annuli in \([K,2K)\), then
+\[
+\frac K{12}B(K)
+\leq
+\sum_{\substack{K^2\leq n\leq5K^2\\
+4\mid n,\ D(n)>K/20}}\tau(n).
+\]
+By (W), the right-hand side is \(o(K^2)\).
+
+Hence
+\[
+B(K)=o(K).
+\]
+Dyadic summation gives the density-one result. \(\square\)
+Why this helps
+PROVED — The sufficient input is now an ordinary integer average. It contains no reference to \(E_k\), square-crossing predecessors or the number of entries.
+
+The remaining selection difficulty lies in \(D(n)\), which depends on forward dynamics.
+
+This reduction removes one layer of the problem.
+2.2 An unweighted sufficient hypothesis
+PROVED — Conditional reduction.
+
+The simpler estimate
+\[
+\boxed{
+\#\{X\leq n\leq5X:4\mid n,\ D(n)>\sqrt X/20\}
+=o\left(\frac{X}{\log^3X}\right)
+}
+\tag{U}
+\]
+implies (W).
+Proof
+The classical elementary estimate
+\[
+\sum_{n\leq5X}\tau(n)^2\ll X\log^3X
+\]
+follows by counting pairs of divisors, using
+\[
+\sum_{a,b\leq5X}\frac1{[a,b]}
+\ll\log^3X.
+\]
+Indeed, writing \(a=gu,b=gv\) with \((u,v)=1\) bounds the sum by the product of three harmonic sums.
+
+Cauchy–Schwarz now gives
+\[
+\sum_{n\in B_X}\tau(n)
+\leq
+|B_X|^{1/2}
+\left(\sum_{n\leq5X}\tau(n)^2\right)^{1/2}
+=o(X).
+\]
+\(\square\)
+2.3 A precise second-moment hypothesis
+To state a clean input without stopping the process on its first success, define an auxiliary map on multiples of four:
+\[
+F(n)=4\left\lceil\frac{h(n)}4\right\rceil.
+\]
+Also define
+\[
+g(n)=\mathbf1_{\{h(n)\equiv2\pmod4\}}.
+\]
+Before an ordinary interior walker reaches the highway, \(F\) agrees with \(h\).
+
+For arbitrary integer starts, a square can interrupt that agreement. This must be accounted for explicitly.
+
+Let
+\[
+L=\lfloor(\log X)^6\rfloor,\qquad
+S_L(n)=\sum_{i=0}^{L-1}g(F^i(n)).
+\]
+Hypothesis OE — Orbit equidistribution
+OPEN — Proposed hypothesis, not a standard published theorem.
+
+For \(n\) uniform among multiples of four in \([X,5X]\), assume
+\[
+\mathbb E[S_L]\gg\frac L{\log X}
+\]
+and
+\[
+\operatorname{Var}(S_L)\ll
+\frac L{\log X}.
+\]
+Then Chebyshev gives
+\[
+\Pr(S_L=0)
+\ll
+\frac{\log X}{L}
+\ll\frac1{\log^5X}.
+\]
+PROVED — This is strong enough for density-one normalized Property E.
+
+To see this directly, take a bad annulus as in Theorem 4. For every path position contributing its first \(K/12\) of travel, the remaining bad distance exceeds \(K/12\).
+
+The divisor bound
+\[
+\tau(n)\leq4n^{1/3}
+\]
+ensures that \(L\) steps travel at most
+\[
+O(X^{1/3}\log^6X)=o(\sqrt X).
+\]
+Thus for sufficiently large \(X\), those \(L\) steps remain inside the original square-free annulus, where \(F=h\), and \(S_L=0\).
+
+Apply Cauchy–Schwarz to the entire set of starts with \(S_L=0\), then repeat the disjoint-annulus argument of Theorem 4.
+
+This avoids needing to establish that \(F\) agrees globally with \(h\) after arbitrary square encounters.
+Is OE known?
+OPEN — I found no applicable theorem establishing this estimate.
+
+The Matomäki–Radziwiłł theorem supplies powerful comparisons between short and long averages of multiplicative functions. Its averaging sets are conventional intervals. Matomäki–Radziwiłł, Multiplicative Functions in Short Intervals
+
+An Elliott–Halberstam-type estimate provides distribution in arithmetic progressions. A further argument would be needed to convert either type of result to correlations along
+\[
+n,\ F(n),\ F^2(n),\ldots.
+\]
+In particular, bounded memory of the small prime factors has not been established here.
+
+HEURISTIC — I would prioritize a weaker block version of OE. It would be enough to prove a sufficiently strong bound on the probability of avoiding entry throughout a polylogarithmic block, without proving a complete limit law for the walk.
+2.4 Repairing the previously withdrawn fixed-time argument
+The previous investigation withdrew the assertion that almost every multiple of four can remain outside the highway for any fixed number of steps.
+
+There is a way to control the adaptive shifts. It also explains why a constant waiting-time bound is unrealistic.
+Proposition 5 — Fixed-time persistence
+PROVED — Derived here.
+
+For every fixed positive integer \(T\), the proportion of multiples of four \(n\leq X\) satisfying
+\[
+4\mid h^i(n)\qquad(0\leq i\leq T)
+\]
+tends to one as \(X\to\infty\).
+Proof
+Write \(L=\log\log X\).
+
+For each fixed stage \(i\), choose
+\[
+Y_i=L^{4^{i+1}}.
+\]
+Every integer \(m\) has a unique representation
+\[
+m=d^2s,\qquad s\text{ squarefree}.
+\]
+Call \(m\leq2X\) regular at stage \(i\) if
+\[
+d\leq Y_i,\qquad
+\tau(m)\leq(\log X)^2,\qquad
+4\mid\tau(m).
+\]
+We first bound the number of irregular integers.
+1. Integers with \(d>Y_i\) number \(O(X/Y_i)\), by summing \(X/d^2\).
+2. Integers with \(\tau(m)>(\log X)^2\) number \(O(X/\log X)\), by the divisor summatory estimate.
+3. Integers with \(4\nmid\tau(m)\) are either squares or of the form \(pv^2\), for some prime \(p\). This follows from the divisor-exponent characterization. They number \(O(X/\log X)\), by splitting \(v\leq X^{1/4}\) and \(v>X^{1/4}\), using the standard Chebyshev upper bound for primes in the former range and the trivial bound in the latter.
+Thus the irregular set has size
+\[
+O(X/Y_i+X/\log X).
+\]
+For a regular integer \(m=d^2s\), split the squarefree factor \(s\) into primes shared with \(d\) and the remaining primes.
+
+Then
+\[
+\tau(m)=b2^j,
+\]
+where \(b\leq d^2\cdot d=d^3\) is a crude sufficient bound on the divisor count of the part supported on primes dividing \(d\), and \(j=O(L)\).
+
+A sharper bound on the number of possible \(b\)'s is obtained by counting the choices of \(d\leq Y_i\) and the subsets of its prime divisors:
+\[
+\sum_{d\leq Y_i}2^{\omega(d)}
+\leq\sum_{d\leq Y_i}d
+=O(Y_i^2).
+\]
+Consequently the possible increments at stage \(i\) belong to a set of size \(O(Y_i^2L)\).
+
+If the first irregular visit occurs at stage \(i\), its position must equal \(n+s_i\), where \(s_i\) lies in a fixed set of size at most
+\[
+M_i=\prod_{j<i}O(Y_j^2L).
+\]
+Since \(T\) is fixed,
+\[
+M_i
+\ll_T L^{i+2\sum_{j<i}4^{j+1}}
+=o(Y_i).
+\]
+The number of possible initial \(n\) leading to a first irregular visit at stage \(i\) is therefore at most
+\[
+O\left(
+M_i\frac X{Y_i}
++
+M_i\frac X{\log X}
+\right)
+=o(X).
+\]
+All relevant positions remain below \(2X\) for large \(X\), because regular increments are bounded by \((\log X)^2\).
+
+Summing over the fixed number of stages gives only \(o(X)\) exceptional starting positions.
+
+For all remaining starts, every increment is divisible by four. Thus any multiple of four remains a multiple of four throughout those \(T\) steps. \(\square\)
+
+PROVED — Interpretation. Any density-one entry theorem must permit a waiting time that increases with the numerical scale.
+
+This is compatible with the observed decreasing entry probability.
+
+It also illustrates why a naive finite-state model with fixed transition probabilities cannot be an asymptotically correct description of ordinary integer starts.
+3. Explaining the E-state trap
+Here E denotes the Markov state, independently of Property E.
+
+Define
+\[
+a=v_2(n),\qquad n=2^au,\qquad u\text{ odd},
+\]
+and suppose
+\[
+a\geq3\text{ odd},\qquad4\mid\tau(u).
+\]
+Write
+\[
+r=v_2((a+1)\tau(u)).
+\]
+3.1 Exact valuation law
+PROVED — Deterministic identity.
+
+Write
+\[
+(a+1)\tau(u)=2^rv,\qquad v\text{ odd}.
+\]
+Then
+\[
+\boxed{
+v_2(h(n))=
+\begin{cases}
+r,&r<a,\\
+a,&r>a,\\
+a+v_2(u+v),&r=a.
+\end{cases}}
+\]
+Proof
+Simply factor the smaller power of two from
+\[
+h(n)=2^au+2^rv.
+\]
+If the exponents differ, the remaining sum is odd. If they agree, the remaining sum is \(u+v\). \(\square\)
+Exact law in a specified random model
+PROVED — Within the stated model.
+
+Condition on \(a,r\). In the tie case \(r=a\), suppose the odd units \(u,v\) are independently Haar-uniform in the odd 2-adic integers.
+
+Then
+\[
+\Pr(v_2(u+v)=j)=2^{-j},\qquad j\geq1.
+\]
+Indeed, for each fixed odd \(u\), precisely one odd residue class modulo \(2^j\) satisfies \(u+v\equiv0\pmod{2^j}\).
+
+It follows that
+\[
+\Pr(v_2(h(n))\text{ odd}\mid a,r)
+=
+\begin{cases}
+1,&r>a,\\
+1,&r<a,\ r\text{ odd},\\
+0,&r<a,\ r\text{ even},\\
+1/3,&r=a.
+\end{cases}
+\]
+The last line uses
+\[
+\sum_{j\geq1}2^{-2j}=\frac13.
+\]
+HEURISTIC — Independence of the two odd units is a modeling assumption. In the actual map, \(v\) is constructed from \(\tau(u)\).
+3.2 The strongest deterministic trap is \(a=3\)
+PROVED
+
+When \(a=3\),
+\[
+r=v_2(4\tau(u))\geq4.
+\]
+Therefore \(r>a\), so
+\[
+\boxed{v_2(h(n))=3.}
+\]
+This improves the earlier observation that \(8\mid h(n)\). The valuation remains exactly three.
+
+More explicitly,
+\[
+h(8u)=8u+4\tau(u)
+=8\left(u+\frac{\tau(u)}2\right).
+\]
+Because \(4\mid\tau(u)\), the new odd part
+\[
+u'=u+\frac{\tau(u)}2
+\]
+is odd.
+
+Consequently the \(a=3\) component of the trap evolves under the map
+\[
+\boxed{u\longmapsto u+\tau(u)/2}
+\]
+until it encounters an odd \(u\) with \(4\nmid\tau(u)\).
+
+This gives a particularly concrete arithmetic subsystem to investigate.
+3.3 Numerical test of the valuation model
+VERIFIED NUMERICALLY
+
+I generated two new samples from the range \(60000\leq k<100000\), sampling every 83rd annulus.
+- 349,759 ordinary integer E-state observations from nearby integer windows.
+- 108,059 E-state observations along accessible off-highway walks.
+Quantity	Ordinary integers	Walker observations
+Fraction with \(a=3\)	75.30%	91.41%
+Tied valuations \(a=r\)	4.16%	1.71%
+Predicted next valuation odd	87.88%	95.55%
+Observed next valuation odd	87.89%	95.45%
+Observed E→E	77.33%	83.92%
+The earlier full-census E→E frequency was 84.22%.
+
+The tie model worked very closely for ordinary integers. For orbit-selected ties the observed odd-valuation probability was approximately 27.43%, compared with the model's 33.33%.
+
+That discrepancy deserves further investigation.
+3.4 Why the self-transition is approximately 84%
+The dominant effect is residence-time weighting.
+
+VERIFIED NUMERICALLY
+
+For uniformly sampled E-state integers, the chance of \(a=3\) is about 75%.
+
+For starts of actual E-state runs, the distribution was:
+Initial valuation	Number of runs
+3	9,804
+5	5,645
+7	1,522
+9	304
+11 or higher	103
+Total	17,378
+Although only about 56% of the observed runs begin at valuation three, over 91% of observed E-state time is spent there.
+Renewal calculation
+HEURISTIC
+
+Let \(P_{ab}\) denote the modeled probability of the next valuation being \(b\), using the valuation formula above.
+
+Let
+\[
+q_b=\Pr(4\mid\tau(u')\mid v_2(n')=b).
+\]
+Estimate \(q_b\) from ordinary integer windows.
+
+For odd \(b\), define the transient kernel
+\[
+Q_{ab}=P_{ab}q_b.
+\]
+With starting distribution \(\pi\), the modeled mean duration of a run is
+\[
+\mathbb E[T_E]=\pi(I-Q)^{-1}\mathbf1.
+\]
+The long-run fraction of E transitions remaining inside E is
+\[
+p_{EE}=1-\frac1{\mathbb E[T_E]}.
+\]
+The last identity follows because each completed run contributes exactly one departure.
+Comparison
+Quantity	Renewal model	Sampled walkers	Earlier full transition matrix
+Mean E-run duration	6.14	6.22	6.34 implied
+E→E probability	83.72%	83.92%	84.22%
+Time at \(a=3\)	91.42%	91.41%	—
+HEURISTIC — The numerical agreement supports a specific mechanism for the trap. Walkers disproportionately occupy the valuation-three subsystem because that subsystem cannot change valuation while \(4\mid\tau(u)\).
+
+The model uses the observed distribution of run starts and independently sampled arithmetic transition inputs. It does not derive 84% as a universal constant.
+
+OPEN — The asymptotic run-length law for actual walkers is unknown. A scale-dependent persistence probability is more plausible than a fixed 84%.
+4. Why roots \(\pm1\bmod5\) have fewer feeders
+4.1 The general congruence
+PROVED
+
+For a gate of step \(j\) and feeder of step \(t\),
+\[
+n=k^2-j,\qquad m=k^2-j-t.
+\]
+Therefore
+\[
+\boxed{5\mid m\iff t\equiv k^2-j\pmod5.}
+\]
+This matters because requiring a specific divisor count restricts the factorization of \(m\).
+Gate step	\(k^2\equiv1\)	\(k^2\equiv4\)	\(k^2\equiv0\)
+\(j=2\)	\(t\equiv4\)	\(t\equiv2\)	\(t\equiv3\)
+\(j=8\)	\(t\equiv3\)	\(t\equiv1\)	\(t\equiv2\)
+All residues in this table are modulo 5 and indicate when the feeder is forced to be divisible by 5.
+4.2 Gate step \(j=2\)
+VERIFIED NUMERICALLY
+Root class	Gates	Feeders	Mean feeders per gate
+\(k\equiv\pm1\pmod5\)	1,547	1,024	0.66193
+Other roots	2,273	2,166	0.95293
+This reproduces your finding.
+
+The total difference is approximately 0.291 feeder per gate.
+Breakdown by feeder step
+Feeder step \(t\)	Mean for ±1	Mean for others	Difference, others minus ±1
+4	0.1623	0.3858	+0.2236
+8	0.3012	0.2961	−0.0051
+12	0.0149	0.0678	+0.0529
+16	0.0575	0.0651	+0.0076
+24	0.0556	0.0066	−0.0490
+32	0.0239	0.0774	+0.0535
+The step-4 deficit accounts for
+\[
+\boxed{76.83\%}
+\]
+of the total observed difference.
+Why step 4 is suppressed
+PROVED
+
+For \(j=2,t=4\), the feeder candidate is
+\[
+m=k^2-6.
+\]
+If \(k\equiv\pm1\pmod5\), then
+\[
+5\mid k^2-6.
+\]
+An integer with exactly four divisors has the form \(p^3\) or \(pq\) for distinct primes.
+
+For \(k\geq1000\), the possibility \(m=5^3\) is excluded.
+
+Consequently,
+\[
+\boxed{
+\tau(k^2-6)=4
+\iff
+\frac{k^2-6}{5}
+\text{ is a prime different from }5
+}
+\]
+in these root classes.
+
+For the other root classes, there is no forced factor 5. The candidate may have any admissible pair of distinct prime factors.
+
+HEURISTIC — The forced prime divisor changes the underlying event from an unrestricted semiprime event to primality of a specific quotient. This naturally suppresses the expected count of step-4 feeders at large scales.
+
+VERIFIED NUMERICALLY — All 251 successful step-4 feeders in the disadvantaged group are divisible by 5. None is divisible by 25.
+4.3 Gate step \(j=8\)
+VERIFIED NUMERICALLY
+Root class	Gates	Feeders	Mean feeders per gate
+\(k\equiv\pm1\pmod5\)	2,169	1,465	0.67543
+Other roots	3,259	2,961	0.90856
+Here the dominant differences are at steps 8 and 16.
+Feeder step	Mean for ±1	Mean for others
+4	0.3555	0.3584
+8	0.0498	0.1921
+12	0.0115	0.0120
+16	0.0858	0.1909
+24	0.0088	0.0037
+32	0.0267	0.0469
+Together steps 8 and 16 contribute 106.1% of the total observed deficit. Other steps partially compensate.
+The special factorization at step 8
+PROVED
+
+For \(j=t=8\),
+\[
+m=k^2-16=(k-4)(k+4).
+\]
+For odd \(k\), the two factors are coprime.
+
+Since each factor is greater than one,
+\[
+\tau(m)=8
+\]
+requires divisor-count factors \(2\) and \(4\), in either order.
+
+Thus one factor must be prime and the other must be a prime cube or a product of two distinct primes.
+
+When \(k\equiv\pm1\pmod5\), exactly one of \(k-4,k+4\) is divisible by 5.
+
+For large \(k\), that factor cannot be prime and cannot equal \(5^3\).
+
+Therefore a successful feeder requires
+\[
+\boxed{\{k-4,k+4\}=\{p,5q\}}
+\]
+for suitable distinct primes, with \(q\ne5\).
+
+VERIFIED NUMERICALLY — All 108 successful step-8 feeders in this root group were divisible by 5, and none by 25.
+The opposite effect at step 16
+For \(j=8,t=16\),
+\[
+m=k^2-24.
+\]
+PROVED
+
+If \(k^2\equiv4\pmod5\), then \(5\mid m\).
+
+When \(v_5(m)=1\),
+\[
+\tau(m)=16
+\iff
+\tau(m/5)=8.
+\]
+HEURISTIC — Here the forced factor can increase the likelihood of reaching the comparatively high target divisor count of 16.
+
+VERIFIED NUMERICALLY
+- At \(k^2\equiv1\pmod5\), step-16 feeders occurred at 8.58% of gates.
+- At \(k^2\equiv4\pmod5\), they occurred at 23.84% of gates.
+All 512 successful step-16 feeders in the latter class were divisible by 5.
+
+The same prime can therefore suppress one feeder step while enhancing another.
+4.4 Does the modulo-5 effect disappear after conditioning?
+VERIFIED NUMERICALLY
+Feeder count	Roots ±1	Other roots
+1	17.31%	17.50%
+2	30.13%	32.16%
+3	37.25%	45.41%
+The \(f=1\) agreement is excellent.
+
+OPEN — I would not yet conclude complete conditional independence for all feeder counts. At \(f=3\), the difference is about eight percentage points, with 204 and 654 observations respectively.
+
+This could reflect sampling variation, residual arithmetic structure or differences in feeder ancestry.
+
+A useful refinement would condition on both feeder count and feeder-step multiset.
+5. How promising are the two proof routes?
+These are subjective research judgments, not statistical probabilities.
+
+HEURISTIC
+
+I interpret “provable with existing tools” as requiring a new argument built from established theorems, without first resolving a major independent open conjecture.
+Target	My probability estimate
+Infinitely many live gates, allowing variable gate and feeder steps	25–40%
+Infinitely many live gates with prescribed fixed steps using the four-form approach	5–15%
+Arbitrarily deep fixed-length chains unconditionally	5–10%
+Property E for density-one \(k\)	10–20%
+Eventual Property E for every sufficiently large \(k\)	Below 5%
+Task 1 remains my preferred unconditional target.
+
+It is static, has strongly structured polynomial factorizations, and allows freedom in the two deficits.
+
+Task 2 retains a dynamical correlation problem even after the weighted reduction.
+6. What I would ask a sieve specialist to try first
+Priority 1 — Variable-step live gates
+HEURISTIC
+
+Study the counting function
+\[
+\mathcal L(K)=
+\sum_{\substack{K<k\leq2K\\k\text{ odd}}}
+\sum_{j,t\geq1}
+\mathbf1_{\tau(k^2-j)=j}
+\mathbf1_{\tau(k^2-j-t)=t}.
+\]
+The desired result is simply
+\[
+\mathcal L(K)>0
+\]
+for infinitely many dyadic scales.
+
+Restrict initially to
+\[
+j=a^2,\qquad j+t=b^2,
+\]
+so that both candidates split.
+
+Then investigate averaging over \(a,b\). This freedom may provide a way around the obstruction attached to four prescribed successful forms.
+
+The finite feeder-exclusion theorem gives another reason to allow growing deficits.
+Priority 2 — A weighted short-orbit theorem
+HEURISTIC
+
+Investigate the weighted bad-start sum from Theorem 4,
+\[
+\sum_{\substack{X\leq n\leq5X\\4\mid n}}
+\tau(n)\mathbf1_{D(n)>\sqrt X/20}.
+\]
+The \(o(X)\) target would deliver a density-one result immediately.
+
+Even an intermediate theorem establishing effective decay of the probability of spending a growing polylogarithmic number of steps outside the highway would be useful.
+Priority 3 — The valuation-three subsystem
+HEURISTIC
+
+Study
+\[
+g(u)=u+\frac{\tau(u)}2
+\]
+on odd \(u\) satisfying \(4\mid\tau(u)\).
+
+The immediate escape targets are precisely odd integers with divisor count congruent to two modulo four, together with the exceptional squares.
+
+This subsystem captures the largest empirically observed part of the trap and has a simpler arithmetic description than the complete highway process.
+7. Originality, verification and remaining gaps
+Result	Attribution
+Square-annular transfer framework	Li
+Finite frontier certificates	Mian–Siddique
+GGPY simultaneous pair theorem	GGPY
+Original three-form square construction	MARKUS-LEARNING PR #31
+Highway identity, return criterion and qualitative trap	MARKUS-LEARNING
+Feeder-count model	Your supplied finding, independently reproduced
+Four-form constructions and arbitrary-depth conditional construction	Derived here
+Finite feeder-exclusion theorem	Derived here using GGPY and the existing triple
+Weighted density-one reduction	Derived here
+Fixed-time persistence proof	Derived here, repairing the earlier gap
+Residence-time trap model	Developed and tested here
+Quantitative modulo-5 feeder decomposition	Computed here
+I checked the cited sieve results and repository material live. The numerical work was executed in JavaScript after the earlier computation session expired. I did not compile Lean formalizations, and I have not performed an exhaustive priority search covering all related literature.
+My assessment: The two most valuable mathematical results to subject to independent review are Theorem 2, which produces gates avoiding arbitrarily large finite feeder ranges, and Theorem 4, which transfers density-one highway entry to an ordinary weighted integer average.
+
+The most satisfying numerical result is the trap calculation:
+\[
+\boxed{
+83.72\%\text{ modeled}
+\quad\text{versus}\quad
+84.22\%\text{ previously observed}.
+}
+\]
+It identifies an explicit arithmetic reason for the long waits and a smaller dynamical system on which to concentrate further work.
+
+OPEN — The live-gate infinitude problem, density-one Property E, H1, H2 and Erdős #414 itself remain unresolved.

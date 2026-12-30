@@ -1,0 +1,903 @@
+Erdős #413 and #414 — independent verification and extensions
+The main results are:
+- VERIFIED — #413. All four of your \(B_1\) counts and the record gap agree exactly, subject to the convention \(n\ge3\).
+- PROVED — #413. Lau already implies bounded additive height infinitely often. I obtain an explicit bound \(c=6\) by a block Brun sieve, together with a quantitative lower bound. I do not obtain \(c=1\).
+- VERIFIED — #414. All seven hit counts agree exactly, across all 257,000 squares. I found no disagreement between the short-window calculation and the independent crossing calculation.
+- HEURISTIC — #414. The fitted constant is \(2.8373\pm0.0320\) under a one-parameter independent-binomial model. Allowing a second-order term substantially widens the uncertainty.
+- HEURISTIC — #414. A factorization-aware feeder model predicts 2.8374 using your supplied feeder density, but 3.0094 using the elementary renewal-density prediction alone. The discrepancy matters.
+I also address the conditional lower-bound and local-correction questions in the pasted attachment.
+Part I — Erdős #413
+A. Literature and priority
+1. Bounded additive height already follows from Lau
+PROVED. There exists an absolute integer \(c\) such that infinitely many integers satisfy
+\[
+H_\omega(n)\le c.
+\]
+This is an immediate consequence of Lau, Theorem 1.3.
+
+The theorem supplies infinitely many \(N\) satisfying
+\[
+\omega(N-j)\le C\log j,\qquad 2\le j<N.
+\]
+Put \(n=N-1\). Then, simultaneously for every \(1\le k<n\),
+\[
+\omega(n-k)\le C\log(k+1).
+\]
+Consequently,
+\[
+H_\omega(n)\le
+\sup_{k\ge1}\{C\log(k+1)-k\}<\infty.
+\]
+For \(C\ge2\), calculus gives the explicit expression
+\[
+\boxed{c=\left\lceil C\log C-C+1\right\rceil.}
+\]
+The theorem's statement does not specify a numerical \(C\).
+
+There is an even shorter deduction from Corollary 1.5. If its threshold is \(k_0\), put \(n=N-k_0+1\). Then
+\[
+\omega(n-k)\le k+k_0-1.
+\]
+Thus \(c=k_0-1\) works.
+
+Priority finding. The translation resolving the missing first shift is already explicitly discussed by Mian and Siddique in Signifer. Lau himself also mentions translation immediately after Theorem 1.3.
+2. What the earlier sources establish
+Source	Access in this investigation	Relevant finding
+Erdős 1979, §1, pp. 71–72	Relevant pages read	Defines the height, discusses barriers, and proposes stronger logarithmic inequalities in (3) and (4).
+Erdős–Pomerance–Sárközy III, §3, pp. 5–6	Relevant pages read	The minimal order of their \(g(n)\) is bounded above by \(O(\log\log\log n)\).
+Tao–Teräväinen, Theorem 1.1 and Remark 2.1	Relevant statements read	Simultaneous \(O(k)\) bounds, and a quantitative lower-bound observation for that different condition.
+Lau, Theorem 1.3 and Corollary 1.5	Relevant statements and construction read	Immediately implies some fixed additive relaxation.
+Barrier heights manuscript and issue #1503	Opened, relevant text inspected	Typical-height distribution and extreme-value analysis. I found no fixed-height infinitude theorem there.
+jartox11, #413 write-up	Opened, relevant sections inspected	Fixed-shift upper bounds, numerical work and the \(1/4\) conjecture for ordinary barriers.
+Mian–Siddique	Partly read	Explicit \(N-1\) translation and the classical two-form obstruction.
+Problem #413 and discussion	Page and three displayed comments read	Lau and numerical experiments with multiplicative relaxation.
+Ali Uyar, Lean formalization	Description read	Already uses a block Brun sieve on a primorial progression and factorial moments. Important methodological precedent.
+PROVED. A subtle distinction in EPS III is that
+\[
+g(n)=\#\{m\le n:m+\omega(m)>n\}
+\]
+counts overshooting starts. It does not measure their largest overshoot. For \(n>1\), ordinary barriers correspond to \(g(n)=1\), but an upper bound on \(g(n)\) alone does not bound \(H_\omega(n)\).
+
+OPEN. I found no earlier explicit \(c=1\) theorem, or smaller numerical additive constant that I could substantiate from these sources. I could not verify the full Lean source and all supplementary proofs or the entire historical submission chain. I make no priority claim for the explicit constant below.
+B. Independent enumeration through \(10^9\)
+I used a sieve storing \(\omega\) only for odd integers. For even \(m\),
+\[
+\omega(m)=1+\omega\left(\frac m{2^{v_2(m)}}\right).
+\]
+I then processed integers in increasing order using the exact recurrence
+\[
+\boxed{H_\omega(n+1)=\max\{H_\omega(n),\omega(n)\}-1.}
+\]
+This avoids testing each candidate against a list of backward shifts.
+Counts
+VERIFIED. The following are my actual computed counts, excluding \(n=1,2\), consistently with your data.
+\(X\)	\(B_0(X)\)	\(B_1(X)\)	\(B_2(X)\)	\(B_3(X)\)
+\(10^5\)	1,187	30,620	80,452	98,132
+\(10^6\)	5,942	212,187	702,639	952,913
+\(10^7\)	32,873	1,525,230	6,103,948	9,158,017
+\(10^8\)	200,209	11,328,001	53,107,084	87,444,110
+\(10^9\)	1,288,601	86,349,983	464,091,126	831,782,542
+PROVED. Under the literal definition counting every positive integer, add two to every entry. Both 1 and 2 qualify.
+Record gap
+VERIFIED.
+\[
+\boxed{884065650\longrightarrow884065824}
+\]
+The difference is exactly 174, as reported.
+Density by decade
+VERIFIED.
+Decade	New 1-relaxed barriers	Density
+\((10^5,10^6]\)	181,567	20.1741%
+\((10^6,10^7]\)	1,313,043	14.5894%
+\((10^7,10^8]\)	9,802,771	10.8920%
+\((10^8,10^9]\)	75,021,982	8.3358%
+Residues modulo 30
+VERIFIED.
+Residue	Count	Residue	Count	Residue	Count
+0	11,145,006	10	3,857,220	20	4,277,462
+1	0	11	52	21	54
+2	623	12	4,024,516	22	1,378,656
+3	1,475,924	13	42	23	2,695,767
+4	2,878,391	14	4,022,389	24	10,457,641
+5	3,596,705	15	3,896,206	25	58
+6	3,866,220	16	65	26	1,483,724
+7	43	17	1,357,680	27	2,710,656
+8	3,957,815	18	8,091,425	28	3,547,219
+9	3,884,363	19	52	29	3,744,009
+Mismatch. Residue 1 is empty.
+
+PROVED. If \(n\equiv1\pmod{30}\) and \(n>1\), then \(30\mid n-1\), contradicting \(\omega(n-1)\le2\).
+
+The tiny classes also have a simple explanation. For example, \(n\equiv7\pmod{30}\) forces \(6\mid n-1\), hence
+\[
+n-1=2^a3^b.
+\]
+Such a class has at most \(O((\log X)^2)\) candidates up to \(X\), even before testing the other shifts.
+C. An explicit unconditional additive relaxation
+First, the two smallest shifts
+PROVED. Infinitely many \(n\) satisfy the first two conditions for \(c=1\).
+
+Use the admissible-pair form of Chen's theorem, recorded as \(\mathrm{DHL}_\Omega[2;3]\) by Lewulis, pp. 1–2.
+
+Take
+\[
+L_1(t)=t,\qquad L_2(t)=2t+1.
+\]
+The pair is admissible:
+- modulo 2 choose \(t=1\);
+- modulo every odd prime at most two residues are excluded.
+The theorem gives infinitely many \(t\) with
+\[
+\Omega(t(2t+1))\le3.
+\]
+Both factors exceed one for large \(t\), so each has at most two prime factors. Set \(n=2t+2\). Then
+\[
+\omega(n-1)\le2,\qquad
+\omega(n-2)=\omega(2t)\le3.
+\]
+This handles exactly the first two shifts.
+
+OPEN. I cannot extend this Chen deduction to all the remaining shifts for the same integers. An unrestricted total almost-prime bound for a longer tuple does not automatically give the separate constraints \(2,3,4,\ldots\).
+Explicit theorem
+PROVED. For sufficiently large \(X\), with \(L=\log\log X\),
+\[
+\boxed{
+ B_6(X)\ge
+ X\exp\left(-\left(\frac14+o(1)\right)L^2\right).
+}
+\]
+In particular, there are infinitely many 6-relaxed barriers.
+
+The argument below gives the constant and the simultaneous construction. Its ingredients are classical Brun truncation and factorial moments, closely related to Uyar's approach cited above.
+Proof
+Let
+\[
+H=\lceil10L\rceil,\qquad
+w=L^{3/2},\qquad
+W=\prod_{p\le w}p,\qquad z=X^{1/L^5}.
+\]
+Work with \(X/2<n\le X\) and \(W\mid n\).
+
+The cost of restricting to this progression is negligible on the \(L^2\) logarithmic scale, since \(\log W=O(L^{3/2})\).
+
+For every \(k\le H\), the primes up to \(w\) dividing \(n-k\) are precisely those dividing \(k\).
+
+Define
+\[
+h_k=\min\{k+7-\omega(k),\,100+\lceil\sqrt{k}\rceil\},
+\]
+and prescribe exactly
+\[
+a_k=\min\{\lfloor L\rfloor,\ k+7-\omega(k)-h_k\}
+\]
+distinct factors in \(w<p\le z\).
+
+The remaining task for these shifts is to ensure fewer than \(h_k\) factors above \(z\).
+Step 1. Cost of the prescribed small factors
+For every prime \(w<p\le z\), the \(H\) classes \(n\equiv k\pmod p\) are distinct.
+
+The independent-residue generating function is
+\[
+\prod_{w<p\le z}
+\left(1-\frac Hp+\frac{u_1+\cdots+u_H}{p}\right).
+\]
+Write \(\mu=\sum_{w<p\le z}1/p=L+O(\log L)\).
+
+The coefficient of \(\prod u_k^{a_k}\) has logarithm
+\[
+-H\mu+\sum_{k\le H}
+\big(a_k\log\mu-\log(a_k!)\big)+o(L^2).
+\]
+Here is a justification of the approximation. After extracting the constant local factors, the coefficient is an elementary symmetric sum of \(1/(p-H)\), multiplied by the multinomial factor. Requiring all selected primes to be different costs \(\exp(-o(L^2))\). For a direct lower bound, restrict the selected primes to \(p>L^6\); this removes only \(O(\log L)\) from the reciprocal sum and makes the collision probability \(o(1)\). The upper bound follows by allowing repetitions.
+
+Since
+\[
+a_k=\min(k,L)+O(\sqrt L+\log L)
+\]
+uniformly for \(k\le H\), Stirling's formula and a Riemann sum give
+\[
+\log P_{\rm small}
+=-L^2\int_0^1(1-t+t\log t)\,dt+o(L^2).
+\]
+The integral equals \(1/4\).
+
+To transfer this calculation to integers, first specify the assigned prime factors, then use Bonferroni on all additional forbidden classes up to \(z\), with even truncation \(R=2\lceil100L^2\rceil\).
+
+The total reciprocal mass is at most \((10+o(1))L^2\), so the omitted relative error tends to zero by the factorial bound. Every product of assigned and inclusion-exclusion primes has size \(X^{o(1)}\). The combined CRT rounding errors are \(X^{o(1)}\), since there are \(O(L^2)\) selected primes, each at most \(z\), and at most \(H\) choices of shift per prime.
+
+Thus the desired population at this point has size
+\[
+X\exp(-L^2/4+o(L^2)).
+\]
+Step 2. Sieve the intermediate factors
+Partition the primes above \(z\) into blocks with endpoints
+\[
+y_b=X^{1/(76\cdot2^b)},\qquad b\ge0.
+\]
+In the block \(y_{b+1}<p\le y_b\), intersected with \(p>z\), forbid the first
+\[
+m_b=\min\{H,\lfloor4(13/10)^b\rfloor\}
+\]
+shifts.
+
+Use the even Brun truncation
+\[
+R_b=2\lceil3m_b/2\rceil.
+\]
+The product of all selected block moduli is at most
+\[
+X^{\sum_bR_b/(76\cdot2^b)}
+<X^{0.442}.
+\]
+For clarity, the unscaled sum is less than 33.521. Its first 16 terms are obtained with
+\[
+4,5,6,8,11,14,19,25,32,42,55,71,93,121,157,204.
+\]
+The remaining terms are bounded by the geometric series from \(R_b\le12(1.3)^b+2\).
+
+For each block its exclusion mass is at most \(0.70m_b\), by Mertens' theorem, uniformly once \(X\) is sufficiently large.
+
+Let \(U_b\) and \(L_b\) denote the even and preceding odd Bonferroni truncations. The normalized difference of their means is bounded by
+\[
+\epsilon_b=
+e^{0.71m_b}\frac{(0.70m_b)^{R_b}}{R_b!}.
+\]
+Here the exponential factor bounds the reciprocal of the unsieved local probability.
+
+The total loss is below \(0.02\). Indeed, before capping at \(H\), the \(m_b\) are strictly increasing integers starting at 4. Replacing \(R_b\) by \(3m_b\) increases the bound. The resulting terms start below \(0.0083\), with consecutive ratios bounded by
+\[
+\frac{0.70^3e^{3.71}}{27}<0.52.
+\]
+The capped blocks contribute \(o(1)\).
+
+The elementary product inequality used here is
+\[
+\prod_b I_b\ge
+\prod_bU_b-
+\sum_b(U_b-L_b)\prod_{a\ne b}U_a,
+\]
+where \(I_b\) is the true zero-hit indicator. It follows by telescoping, using \(U_b\ge I_b\ge0\) and \(I_b\ge L_b\).
+
+The product of the actual local block probabilities costs only \(\exp(-O(L\log L))\), since there are \(O(\log L)\) blocks and each has at most \(H\) forbidden residues.
+
+The remaining population still has the required exponent.
+Step 3. Bound violations using small divisor subsets
+This is the useful improvement over a crude large-prime count.
+
+Put \(\rho=11/20\). For shift \(k\), let \(b(k)\) be the first block with \(m_b\ge k\). All its remaining factors above \(z\) must exceed \(y_{b(k)}\).
+
+Suppose there are at least \(h=h_k\) such distinct primes \(p_1,\ldots,p_h\). Their product is at most \(X\).
+
+For any \(1\le r<\rho h\),
+\[
+\sum_{\substack{S\subseteq[1,h]\\|S|=r}}
+\prod_{i\in S}\left(1-\frac{\log p_i}{\rho\log X}\right)_+
+\ge {h\choose r}\left(1-\frac r{\rho h}\right).
+\]
+To prove it, put \(x_i=\log p_i/(\rho\log X)\). The inequality
+\[
+\prod_{i\in S}(1-x_i)_+\ge1-\sum_{i\in S}x_i
+\]
+and \(\sum x_i\le1/\rho\) give the result after summing.
+
+For the sieve application, use the smaller weight
+\[
+\left(1-\frac{\log\prod_{i\in S}p_i}{\rho\log X}\right)_+.
+\]
+The same lower bound holds directly by averaging the linear expression. This weight is supported on products at most \(X^\rho\), and it is bounded above by the preceding product weight.
+
+That support is essential:
+\[
+0.442+0.55<1.
+\]
+Hence CRT summation with the upper block weights remains available after forcing each divisor.
+
+The reciprocal weighted prime sum is at most
+\[
+\begin{aligned}
+\mu_k
+&=\sum_{y_{b(k)}<p\le X^\rho}
+\frac{1-\log p/(\rho\log X)}p\\
+&\le 2.76+0.694b(k)
+\end{aligned}
+\]
+for all sufficiently large \(X\), by partial summation and Mertens' theorem. In fact its asymptotic expression is
+\[
+\log(76\rho\,2^{b(k)})-1+
+\frac1{76\rho\,2^{b(k)}}+o(1).
+\]
+Forcing a prime removes its previous local sieve restrictions. The resulting correction is \(1+o(1)\) uniformly, because these primes exceed \(z\).
+
+Thus the mass of violations, relative to the product of the upper-truncation means, is bounded by
+\[
+Q_k=
+\min_{1\le r<\rho h_k}
+\frac{\mu_k^r}
+{h_k(h_k-1)\cdots(h_k-r+1)
+(1-r/(\rho h_k))}.
+\]
+The cumulative finite inequalities are:
+Through \(k\)	Upper bound on \(\sum Q_k\)
+4	0.535519
+8	0.781231
+16	0.870832
+32	0.871564
+64	0.871564
+127	0.871564
+These can be checked using rational arithmetic alone. The following is a reproducible finite certificate, with its divisions interpreted as rational divisions.
+from fractions import Fraction as F
+from math import isqrt
+
+def omega(k):
+    p, w = 2, 0
+    while p <= k:
+        if k % p == 0:
+            w += 1
+            while k % p == 0:
+                k //= p
+        p += 1
+    return w
+
+def finite_cost(offset):
+    total = F(0)
+    for j in range(1, 128):
+        b = 0
+        while 4 * 13**b < j * 10**b:
+            b += 1
+        k = offset + j
+        h = min(k + (1 if offset else 7) - omega(k),
+                101 + isqrt(j - 1))
+        mu = F(276, 100) + F(694, 1000) * b
+        v, best = F(1), F(1)
+        for r in range(1, h):
+            if 20*r >= 11*h:
+                break
+            v *= mu / (h + 1 - r)
+            best = min(best, v / (1 - F(20*r, 11*h)))
+        total += best
+    return total
+
+assert finite_cost(0) < F(872, 1000)
+assert finite_cost(7) < F(611, 1000)
+VERIFIED. I evaluated these finite sums independently in JavaScript, obtaining 0.8715638814424561 and 0.6097371117657376, respectively. The rational version above specifies the same finite inequalities.
+
+For \(k\ge128\), \(h_k=100+\lceil\sqrt k\rceil\). Using the definition of \(b(k)\),
+\[
+\mu_k\le 3.46+2.65\log(k/4)\le h_k/4.
+\]
+The last inequality follows by elementary differentiation, with the minimum of the difference occurring at a bounded value of \(k\). Taking \(r=\lfloor h_k/3\rfloor\) gives
+\[
+Q_k\le3(3/8)^{\lfloor h_k/3\rfloor}.
+\]
+Grouping by \(\lfloor\sqrt{k}\rfloor\) makes the sum over \(k\ge128\) less than \(0.001\).
+Step 4. Shifts beyond \(H\)
+For \(H<k\le L^2\), there are at most \(\omega(k)\) factors at most \(w\).
+
+When \(k<w\), no assigned prime from the small-factor stage can divide this additional shift. When \(k\ge w\), for each earlier shift \(j\le H\) at most one assigned prime can also divide \(n-k\), because \(k-j\le L^2<w^2\).
+
+Thus at most \(H\) assigned factors can interfere in that latter range, and \(H=o(k)\) there.
+
+A violation consequently requires at least \(0.9k\) additional distinct factors for sufficiently large \(X\). Apply the same weighted-subset estimate with \(r=\lfloor0.3k\rfloor\). The weighted reciprocal mass of all available primes above \(w\) is at most \(1.1L\).
+
+The local correction for primes in the original sieve can be bounded by replacing \(1/p\) with \(1/(p-H)\). The change in the reciprocal sum is \(O(H/w)=o(1)\).
+
+The resulting sum of violation bounds is
+\[
+\ll \sum_{k>10L}
+\left(\frac{1.1L}{0.6k}\right)^{\lfloor0.3k\rfloor}
+=o(1).
+\]
+All CRT rounding errors remain negligible. For the block expansions, a selected squarefree modulus is at most \(X^{0.442+o(1)}\), with at most \(X^{o(1)}\) assignments of classes per modulus, because the total number of selected block primes is \(O(L\log L)\). Adding a forced divisor at most \(X^{0.55}\) gives total error \(X^{0.992+o(1)}\).
+
+Finally, for \(k>L^2\) use the unconditional estimate
+\[
+\sum_{m\le X}2^{\omega(m)}
+=\sum_{d\le X}\mu^2(d)\left\lfloor X/d\right\rfloor
+\ll X\log X.
+\]
+The number of integers violating any such shift is bounded by
+\[
+\ll X\log X\sum_{k>L^2}2^{-k}
+=X\exp(-(\log2+o(1))L^2).
+\]
+This is negligible compared with the constructed population.
+
+We have spent less than
+\[
+0.02+0.872+0.001+o(1)<1
+\]
+of the available sieve mass. A positive proportion remains, proving the claimed lower bound. \(\square\)
+Where the argument loses
+OPEN. The method does not reach \(c=1\).
+
+The difficult point is the factorial-moment inequality for the first few shifts, where the available number of prime factors is very small. In particular, lowering \(c\) reduces \(h_k\), leaving too few admissible values of \(r\) to make the union bound effective.
+
+The separate Chen theorem and Lau theorem do not guarantee an intersection of their good sets.
+D. Quantitative upper bound for relaxed barriers
+PROVED. For fixed \(c\ge0\),
+\[
+\boxed{
+B_c(X)\le
+X\exp\left(-\frac14L^2+O_c(L\log L)\right).
+}
+\]
+More generally, if \(c/L\to\alpha\in[0,1]\), then
+\[
+B_c(X)\le X\exp\big(-J(\alpha)L^2+o(L^2)\big),
+\]
+where
+\[
+\boxed{
+J(\alpha)=\frac14-\alpha+\frac34\alpha^2
+-\frac{\alpha^2}{2}\log\alpha.
+}
+\]
+Proof. Set \(K=\lfloor L-c\rfloor\), and use
+\[
+t_k=\frac{k+c}{L}.
+\]
+With \(W_k\) counting divisors in the selected prime range, the barrier indicator is bounded by \(\prod t_k^{W_k-k-c}\).
+
+The previous even Bonferroni truncation gives the logarithmic upper bound
+\[
+-\mu\sum_{k\le K}(1-t_k)
+-\sum_{k\le K}(k+c)\log t_k+o(1),
+\]
+where \(\mu=L+O(\log L)\). Its leading term is
+\[
+-L^2\int_\alpha^1(1-t+t\log t)\,dt.
+\]
+Integration gives the displayed expression. The fixed-\(c\) error follows from the same estimates with \(K=L+O_c(1)\). \(\square\)
+
+PROVED. Combining the lower bound above and monotonicity gives, for every fixed \(c\ge6\),
+\[
+\boxed{\log(X/B_c(X))\sim \tfrac14(\log\log X)^2.}
+\]
+HEURISTIC. I expect the same exponent for \(0\le c<6\). The lower bound in that range remains unresolved here.
+Comparison at \(c=1\)
+The leading asymptotic alone gives the following crude comparison.
+\(X\)	Actual cumulative density	\(e^{-L^2/4}\)
+\(10^6\)	21.219%	17.841%
+\(10^7\)	15.252%	14.486%
+\(10^8\)	11.328%	11.978%
+\(10^9\)	8.635%	10.055%
+HEURISTIC. These scales are too small to estimate the leading exponent reliably. Terms of order \(L\log L\) remain comparable with \(L^2/4\).
+Consequence for iteration
+PROVED. Infinitely many 1-relaxed barriers would imply that all increasing orbits starting above 1 belong to at most two eventual coalescence classes, since each crosses every sufficiently large such barrier at either \(n\) or \(n+1\). It would not by itself establish ordinary barriers or a single coalescence class. Also, \(1\) is a fixed point since \(\omega(1)=0\).
+Part II — Conditional lower bound for ordinary #413
+This addresses Task 1 of the attachment.
+A sufficient prime-tuples hypothesis
+HEURISTIC H7. Put
+\[
+W=7!\prod_{p\le L^{3/2}}p,\qquad n=Wt.
+\]
+Require the seven forms
+\[
+\mathcal L_i(t)=\frac Wi t-1,\qquad 1\le i\le7
+\]
+to be prime.
+
+Let \(\mathcal A_X\) be the resulting set of \(n\in(X/2,X]\), and \(Y_X=|\mathcal A_X|\).
+
+Assume
+\[
+Y_X\ge X\exp(-o(L^2))
+\]
+and, with
+\[
+g(d)=\prod_{p\mid d}\frac1{p-7},
+\]
+assume the following distribution estimate:
+\[
+\sum_{\substack{d\le X^{0.993}\\
+d\ {\rm squarefree}\\
+(d,W)=1}}
+\max_{\substack{a\bmod d\\
+(a-i,d)=1\ (1\le i\le7)}}
+\left|
+\#\{n\in\mathcal A_X:n\equiv a\bmod d\}
+-Y_Xg(d)
+\right|
+\le Y_Xe^{-10000L^2\log L}.
+\]
+This is a deliberately strong, precisely stated hypothesis.
+
+PROVED. The seven forms are admissible. For \(p\le w\), each coefficient is divisible by \(p\), so the forms are \(-1\pmod p\). Larger primes exclude at most seven residue classes.
+Conditional theorem
+PROVED, conditional on H7.
+\[
+\boxed{B_0(X)\ge X\exp(-(1/4+o(1))L^2).}
+\]
+Proof. For \(1\le k\le7\),
+\[
+n-k=k\mathcal L_k(t).
+\]
+Hence \(\omega(n-k)\le\omega(k)+1\le k\).
+
+Apply the preceding construction to \(k=7+j\), \(1\le j\le H\), ordering the blocks by \(j\) and replacing the allowance by
+\[
+h_j=\min\{7+j+1-\omega(7+j),100+\lceil\sqrt j\rceil\},
+\]
+\[
+a_j=\min\{\lfloor L\rfloor,7+j+1-\omega(7+j)-h_j\}.
+\]
+The local denominators are now \(p-7\). Replacing \(p\) by \(p-7\) in the reciprocal sums changes them by \(o(1)\), since \(p>w\).
+
+All leading entropy estimates are unchanged, because translating the index by seven changes \(a_j\) by only \(O(1)\) in the bulk. The finite cost is bounded by 0.611, as in the certificate. The large-shift argument is unchanged with seven additional excluded classes.
+
+The moduli used have size at most \(X^{0.992+o(1)}\). For each modulus the total absolute multiplicity of the expansions is at most \(\exp(O(L^2\log L))\), with the coefficient in the exponent below 10,000 for the specified truncations. Indeed the small-prime phase selects at most \(211L^2+o(L^2)\) primes, each with \(O(L)\) choices, and the block phase uses \(O(L\log L)\) primes. The forced-divisor phase introduces no further shift choices per prime once the tested shift is fixed.
+
+H7 therefore makes the aggregate distribution error negligible relative to the desired lower bound.
+
+The remaining positive mass has size
+\[
+Y_X\exp(-L^2/4+o(L^2))
+=X\exp(-L^2/4+o(L^2)).
+\]
+This proves the implication. \(\square\)
+How strong is H7?
+OPEN. I have not established that H7 is the weakest sufficient hypothesis.
+
+It has two advantages over prime-tuples hypotheses with a growing number of forms:
+- It requires only seven prime forms.
+- The other shifts, including the growing tail, are handled by sieve arguments.
+Its disadvantages are serious. The distribution level is close to one, and its error requirement is substantially stronger than an ordinary fixed-power logarithmic saving.
+
+The usual Elliott–Halberstam conjecture for individual primes does not supply this simultaneous seven-prime estimate.
+
+OPEN. The two-prime-only version remains the more attractive objective. The present sieve does not leave enough mass when only the first two shifts are removed.
+
+Literature. I found the \(1/4\) conjecture in jartox11's work, the quantitative observation for a different condition in Tao–Teräväinen Remark 2.1, and the block sieve precedent in Uyar. I did not find this exact conditional implication in the inspected material.
+Part III — Erdős #414
+A. Independent reproduction across 257,000 squares
+Computation method
+For each odd \(K\), I indexed the odd integers by
+\[
+m_i=K^2-2i.
+\]
+Throughout the open annulus these are nonsquares, so the induced map in this coordinate is
+\[
+i\mapsto i-\frac{\tau(m_i)}2.
+\]
+I sieved odd prime factors and their powers directly on these indices. I retained the product of extracted prime powers to determine whether a residual prime remained.
+
+For the first two heights I used all odd integers in the whole annulus. For the remaining heights I used 180,000 integers, three times the length of your window.
+
+I also used many more starts than the three proposed.
+A stronger entrance check
+PROVED. Let \(D\) bound the divisor count of every odd integer below the upper endpoint. Any odd walker crossing a chosen boundary lands within the first \(D\) integers beyond it.
+
+Thus, merging every odd position in that strip certifies the merger of every odd crossing from below.
+
+I computed \(D\) independently by enumerating nonincreasing exponent vectors on the consecutive odd primes. This is exhaustive because an integer with specified prime exponents is minimized by assigning the largest exponents to the smallest primes.
+
+VERIFIED. The resulting odd divisor-count bounds were
+\[
+768,\ 1024,\ 1440,\ 2304,\ 3456,\ 5760,\ 8192.
+\]
+I used \(D/2\) odd starting positions at each boundary, and separately checked the three starts corresponding to your offsets.
+Hit counts
+VERIFIED.
+Starting odd \(K\)	Squares	My hits	Your hits	Difference
+30,001	35,000	4,424	4,424	0
+100,001	40,000	4,891	4,891	0
+300,001	40,000	4,423	4,423	0
+1,000,001	40,000	4,030	4,030	0
+3,000,001	40,000	3,867	3,867	0
+10,000,001	40,000	3,595	3,595	0
+30,000,001	22,000	1,759	1,759	0
+Total	257,000	26,989	26,989	0
+Every single reported hit total is correct.
+Normalization
+The appropriate normalization for varying \(K\) is
+\[
+\widehat a=
+\frac{\#\text{hits}}{\sum_K1/\log(K^2)}.
+\]
+VERIFIED.
+Starting \(K\)	My normalized constant	Yours
+30,001	2.785495	2.785
+100,001	2.893772	2.894
+300,001	2.816128	2.816
+1,000,001	2.791671	2.792
+3,000,001	2.886200	2.886
+10,000,001	2.897945	2.898
+30,000,001	2.753225	2.753
+The normalization matters most for the first band. Multiplying its hit fraction by the arithmetic mean logarithm would instead give 2.788109.
+B. Is the merger assumption safe?
+VERIFIED. No square in the 257,000-square census produced a different result between the independent crossing calculation and the three-start calculation.
+
+I measured two distances, both in ordinary integer units:
+- \(D_{\rm all}\): from the first odd position at my boundary until all positions in the entrance strip have merged.
+- \(D_3\): from the latest of your three starts until all three have merged.
+Starting \(K\)	Maximum \(D_{\rm all}\)	Root attaining it	Maximum \(D_3\)	Root attaining it
+30,001	2,820	74,079	1,154	68,479
+100,001	2,826	135,831	1,266	128,793
+300,001	3,790	369,735	1,490	302,005
+1,000,001	4,568	1,075,085	2,110	1,012,511
+3,000,001	6,506	3,034,395	2,220	3,053,835
+10,000,001	8,756	10,017,345	2,308	10,000,671
+30,000,001	12,686	30,031,129	4,756	30,043,283
+The largest three-start delay leaves
+\[
+30000-4756=25244
+\]
+integers before the square, far beyond your required margin of 2,000.
+
+PROVED. Agreement of three sampled starts alone is insufficient to certify every possible entrance. The entrance-strip argument provides the stronger finite certificate.
+
+OPEN. I cannot prove that a fixed window of 60,000 works for every larger \(K\). The observed maximum distances grow with scale, and a fixed finite window should not be assumed uniformly valid.
+C. Gates and river density
+VERIFIED.
+Starting \(K\)	Gates	Gates/square	Yours	Odd river density	Yours
+30,001	31,835	0.909571	0.910	0.154049	0.1540
+100,001	36,602	0.915050	0.915	0.144490	0.1445
+300,001	36,690	0.917250	0.917	0.135171	0.1352
+1,000,001	36,619	0.915475	0.915	0.125157	0.1252
+3,000,001	36,372	0.909300	0.909	0.116809	0.1168
+10,000,001	36,319	0.907975	0.908	0.108734	0.1087
+30,000,001	20,149	0.915864	0.916	0.102231	0.1022
+All agree at the reported precision.
+Feeder census
+VERIFIED. For the first 35,000 squares:
+Gate \(j\)	Gates	Total feeders	Feeders/gate	Used gates	Use rate
+2	5,801	4,841	0.834511	704	0.121358
+8	10,285	8,133	0.790763	1,089	0.105882
+16	7,607	9,451	1.242408	1,285	0.168923
+64	3,849	4,613	1.198493	708	0.183944
+All four agree with your rounded results.
+Exact feeder-product prediction
+Using your supplied \(\rho=0.1528\) and the independently enumerated feeder counts, I obtain
+\[
+\sum_{\rm gates}(1-0.8472^f)=4487.640651.
+\]
+Therefore,
+\[
+\boxed{\widehat a_{\rm feeder}=2.825565443.}
+\]
+Your 2.825 is consistent with truncation. Rounded conventionally to three decimals, my result is 2.826.
+
+This exceeds the observed value by 1.44%.
+Difference-of-squares experiment
+I evaluated the 8,750 roots \(K=30001,30009,\ldots,99993\) by direct trial division.
+Event	Count	My probability	Yours
+\(\tau(K^2-16)=8\)	974	0.11131429	0.111
+\(\tau(K^2-14)=8\)	2,769	0.31645714	0.317
+Mismatch. The second probability rounds to 0.316, differing from your reported value by \(0.000542857\) before rounding.
+
+PROVED. The special algebraic structure is real:
+\[
+K^2-16=(K-4)(K+4),\qquad
+\gcd(K-4,K+4)=1
+\]
+for odd \(K\).
+
+Consequently,
+\[
+\tau(K^2-16)=\tau(K-4)\tau(K+4).
+\]
+Since both factors exceed one, divisor count eight requires divisor counts \(2\) and \(4\) in some order. This imposes a prime and a number with four divisors. There is no analogous integral factorization of \(K^2-14\).
+D. Does the normalized constant drift?
+I fitted the seven aggregate counts using the exact sums
+\[
+U_i=\sum_{K\in i}\frac1{\log K^2},
+\qquad
+V_i=\sum_{K\in i}\frac1{\log^2 K^2}.
+\]
+The expected hit count is \(aU_i+bV_i\). I used iteratively weighted least squares with binomial working variances.
+Results
+VERIFIED for the numerical fits. HEURISTIC for their probabilistic interpretation.
+Model	\(a\)	\(b\)	Pearson statistic	df
+\(a/\log(K^2)\)	2.83726	—	10.088	6
+\(a/\log(K^2)+b/\log^2(K^2)\)	2.90443	−1.77429	9.752	5
+The improvement is only 0.336 in the statistic for one extra parameter.
+
+HEURISTIC. I see no statistically persuasive evidence for drift in these seven bands.
+
+The approximate 95% intervals are
+Assumption	Interval for limiting \(a\)
+Strict one-term model	[2.8053, 2.8692]
+Allowing the second-order term	[2.6724, 3.1364]
+The second-order coefficient has standard error approximately 3.10, much larger than its fitted magnitude.
+
+These intervals assume effectively independent observations with binomial variance. Arithmetic correlations could change them. They are not rigorous confidence intervals for a deterministic number-theoretic limit.
+Part IV — A no-fit local model for #414
+1. Gate density
+HEURISTIC. For the prime gate \(j=2\), Bateman–Horn on odd roots predicts
+\[
+\Pr(\tau(K^2-2)=2)
+\sim \frac{2C_2}{\log K^2},
+\]
+where here
+\[
+C_2=\prod_{p>2}
+\left(1-\frac{(2/p)}{p-1}\right).
+\]
+VERIFIED. My partial Euler product through 30.1 million gives
+\[
+2C_2\approx3.7000594,
+\]
+against an observed 3.6524995.
+
+For the other divisor counts I used a finite-scale local factorization model instead of assigning a fitted density to each gate type.
+2. Construction of the local model
+HEURISTIC. At each root, let \(x=K^2\) and \(y=x^{1/3}\). For each offset \(c=j\) or \(j+t\), write
+\[
+K^2-c=A_cR_c,
+\]
+where \(A_c\) contains all prime powers with primes at most \(y\).
+
+The small factors are determined exactly by congruences. This automatically preserves the quadratic-residue constraints and correlations across nearby shifts.
+
+The residual \(R_c\) has at most two prime factors, counted with multiplicity.
+
+I used the following approximations:
+1. If \(R_c=1\), its divisor contribution is 1.
+2. If \(1<R_c<y^2\), it must be prime.
+3. Otherwise, write \(u=\log R_c/\log y\). For an irreducible quadratic, model the residual prime probability by the rough-number approximation\[
+   P_{\rm prime}\approx\frac1{1+\log(u-1)},\qquad 2\le u\le3.
+   \]
+   The complementary mass is assigned to semiprimes.
+4. For \(c=s^2\), separately factor \(K-s\) and \(K+s\) at small primes. Each remaining linear factor is prime or one at these scales. The known small-prime common factors are retained in \(A_c\).
+5. Residual square events and correlations between residual primality events of different irreducible polynomials are neglected.
+6. Given the feeder probabilities, model use of at least one feeder by a product of complementary probabilities.
+Thus, writing \(G_j\) for the conditional gate probability and \(F_{j,t}\) for the feeder probability,
+\[
+\widehat P_{\rm hit}(K)=
+\sum_jG_j
+\left(1-\prod_t(1-\rho_{j,t}F_{j,t})\right).
+\]
+This approach uses the known small-prime factorization data of the roots. It does not use any observed river hits to set its parameters.
+Prediction of gate and feeder statistics
+VERIFIED as numerical model outputs.
+\(j\)	Predicted gates	Actual gates	Predicted feeders/gate	Actual
+2	5,854.2	5,801	0.8283	0.8345
+8	10,353.6	10,285	0.7892	0.7908
+16	7,607	7,607	1.2466	1.2424
+64	3,849	3,849	1.1996	1.1985
+The total predicted gate count is 31,967.25, against 31,835.
+
+The exact matches for 16 and 64 are explained by explicitly resolving the two linear factors. These are not independent forecasts of their factorization.
+
+A useful control is removal of the square-offset correction. That changes the predicted \(j=16\) count from 7,607 to approximately 6,220.
+
+The difference-of-squares effect is therefore substantial for individual gate types.
+3. Testing all ten door categories
+VERIFIED for observed data and calculated model outputs. HEURISTIC for the model itself.
+
+The model column here uses your externally supplied feeder density \(0.1528\).
+\(j\)	Gates	Used	Gates normalized	Observed use	Model use
+2	5,801	704	3.6525	0.1214	0.1204
+4	748	85	0.4710	0.1136	0.1502
+6	496	76	0.3123	0.1532	0.1344
+8	10,285	1,089	6.4758	0.1059	0.1154
+12	509	62	0.3205	0.1218	0.1260
+16	7,607	1,285	4.7896	0.1689	0.1763
+24	888	127	0.5591	0.1430	0.1426
+32	419	58	0.2638	0.1384	0.1215
+64	3,849	708	2.4235	0.1839	0.1705
+Other	1,233	230	0.7763	0.1865	0.1515
+Your normalized door counts and observed use fractions all agree at their reported precision.
+
+The model clearly misses some individual categories, particularly \(j=4\), \(j=8\) and the mixed remainder.
+4. River-density checks
+Using 100 consecutive odd roots beginning immediately above each indicated even height, I measured the river over the second half of each annulus.
+
+VERIFIED.
+Height	My density	Yours	Difference
+35,000	0.161240	0.16134	−0.000100
+50,000	0.156931	0.15655	+0.000381
+65,000	0.153128	0.15350	−0.000372
+80,000	0.150748	0.15088	−0.000132
+95,000	0.148837	0.14865	+0.000187
+I cannot establish whether these differences are implementation discrepancies or different choices of the 100 annuli.
+Class	My 35,000	Yours	My 95,000	Yours
+Coprime to 15	0.148621	0.1486	0.136699	0.1366
+Divisible by 3 only	0.185411	0.1860	0.171919	0.1716
+Divisible by 15	0.196407	0.1967	0.180057	0.1805
+The mod-15 bias is independently confirmed.
+5. How much of the discrepancy closes?
+Prediction method	Predicted constant	Error relative to 2.785495
+Flat river density at gates	3.09038	+10.95%
+Mod-15 density at gates	3.06319	+9.97%
+Approximate feeder law, supplied \(\rho\), ignoring square splitting	2.85152	+2.37%
+Approximate feeder law, supplied \(\rho\), square splitting	2.83742	+1.86%
+Same model, independently measured mod-15 feeder densities	2.86717	+2.93%
+Exact feeder counts, supplied \(\rho\)	2.82557	+1.44%
+Factorization model with elementary renewal density	3.00935	+8.04%
+HEURISTIC. The supplied-density local feeder model closes approximately 83% of the original flat-density discrepancy.
+
+The square-factor correction itself accounts for approximately 0.0141 in the normalized constant. Most of the improvement comes from recognizing that a gate needs a usable predecessor.
+
+The distinction between 2.837 and 3.009 is important. I would not claim a first-principles derivation of the observed constant 2.83.
+Why the elementary renewal estimate misses
+For uniformly sampled odd integers, the mean divisor count near \(x\) is approximately
+\[
+\frac12\log x+\gamma+\log2.
+\]
+The corresponding independent renewal density among odd integers is
+\[
+\rho_{\rm renewal}(x)\approx
+\frac4{\log x+2\gamma+2\log2}.
+\]
+HEURISTIC. The actual river samples the arithmetic environment nonuniformly. The independently measured mod-15 differences already demonstrate one source of selection bias.
+
+A successful parameter-free calculation must account for the distribution of divisor counts as seen by a walker.
+6. Fresh out-of-sample test
+Because the original seven totals were already supplied, I selected two new, disjoint bands. I calculated the predictions before counting their hits.
+
+Each contains 3,000 consecutive odd roots.
+
+VERIFIED.
+Starting \(K\)	Predicted using local feeder densities	Renewal-only prediction	Actual hits	Actual constant
+1,080,001	2.9870	3.1416	311	2.88095
+3,080,001	3.0114	3.1650	303	3.01817
+The local-density predictions differ from observation by +3.68% and −0.22%, respectively.
+
+HEURISTIC. Both are compatible with ordinary counting fluctuations. Three thousand roots per band are insufficient to discriminate constants differing by a few percent.
+Part V — Would a \(c/\log(K^2)\) hit law prove infinitely many hits?
+PROVED. If the law is a deterministic counting asymptotic, for example
+\[
+\#\{K\le X:K\text{ odd and hit}\}
+\sim c\sum_{\substack{K\le X\\K\text{ odd}}}
+\frac1{\log K^2},
+\]
+with \(c>0\), then infinitely many hits follow immediately. No probabilistic independence is required.
+
+The right side grows like
+\[
+\frac{cX}{4\log X}.
+\]
+PROVED. If instead this is a probability model for events \(A_K\), the divergence of \(\sum P(A_K)\) alone is insufficient.
+
+For example, let \(U\) be uniform on \([0,1]\) and take
+\[
+A_K=\left\{U\le\frac c{\log K^2}\right\}
+\]
+for sufficiently large \(K\). The marginal probabilities have the requested size, yet almost surely only finitely many events occur.
+
+A sufficient second-moment condition is
+\[
+\operatorname{Var}\left(\sum_{K\le X}1_{A_K}\right)
+=o\left(
+\left(\sum_{K\le X}P(A_K)\right)^2
+\right).
+\]
+Chebyshev then implies that the probability of at most any fixed number of hits tends to zero, proving infinitely many hits almost surely.
+
+OPEN. I know no corresponding theorem controlling these correlations for the actual divisor-driven river. The principal obstacle remains the dependence between the dynamically selected orbit and the factorization of forthcoming integers.
+Final assessment
+#413
+Claim	Status	Proof
+Your four \(B_1\) values	VERIFIED	Independent exhaustive computation
+Gap 174 after 884065650	VERIFIED	Independent exhaustive computation
+\(B_2(10^9)=464091126\), excluding 1 and 2	VERIFIED	Independent computation
+\(B_3(10^9)=831782542\), excluding 1 and 2	VERIFIED	Independent computation
+Some fixed additive relaxation occurs infinitely often	PROVED	Complete deduction from Lau
+First two \(c=1\) shifts simultaneously	PROVED	Complete deduction from Chen
+Infinitely many 6-relaxed barriers	PROVED	Block sieve and finite inequalities above
+Matching \(1/4\) exponent for fixed \(c\ge6\)	PROVED	Upper and lower arguments above
+Ordinary lower bound under H7	PROVED conditionally	Complete implication above
+Infinitely many 1-relaxed barriers	OPEN	Small-shift obstacle remains
+Infinitely many ordinary barriers	OPEN	H7 remains conjectural
+#414
+Claim	My result	Yours	Status
+Hits near 30,000	4,424	4,424	VERIFIED
+Hits near 100,000	4,891	4,891	VERIFIED
+Hits near 300,000	4,423	4,423	VERIFIED
+Hits near \(10^6\)	4,030	4,030	VERIFIED
+Hits near \(3\cdot10^6\)	3,867	3,867	VERIFIED
+Hits near \(10^7\)	3,595	3,595	VERIFIED
+Hits near \(3\cdot10^7\)	1,759	1,759	VERIFIED
+Window disagreements	0	0	VERIFIED
+First-band gates	31,835	31,835	VERIFIED
+Exact feeder model	2.825565	2.825	VERIFIED, rounding difference
+\(P(\tau(K^2-16)=8)\)	0.111314	0.111	VERIFIED
+\(P(\tau(K^2-14)=8)\)	0.316457	0.317	VERIFIED, mismatch
+Limiting hit constant	2.8373 under one-term fit	Approx. 2.83	HEURISTIC
+Infinitely many river hits	Unresolved	—	OPEN
+The most useful next step for #413 is an independent adversarial review of the explicit \(c=6\) lower-bound argument, particularly the simultaneous Brun expansions and forced-divisor estimates, before making any publication or priority claim.
+
+The most useful next experiment for #414 is to measure feeder-of-feeder structure conditioned on gate step, residue class and factorization pattern. The present one-generation correction removes most of the discrepancy, but its remaining category-specific errors are large enough to investigate directly.
+
+The attachment's Task 1 succeeds conditionally under H7. It does not yet succeed under a two-prime-only hypothesis or unconditionally for ordinary barriers.

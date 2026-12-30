@@ -1,0 +1,1131 @@
+Erdős #414 — Coalescence rates and the renewal model
+The strongest finding is that the even slowdown can be reproduced remarkably well by a random model that preserves a small amount of arithmetic information.
+
+VERIFIED NUMERICALLY — I independently reproduced your experiment, extended it to 5,600 annuli and 28 million starting positions, and compared it with three stochastic models.
+
+At \(k\approx10^5\), the results are:
+Model	Mean odd merge distance	Mean even merge distance
+Actual arithmetic	208.6	3,450.5
+Random jumps conditioned on parity	183.1	1,738.3
+Random jumps conditioned on \(v_2(n)\)	171.6	2,656.0
+Conditioned on \(v_2(n)\) and \(\gcd(n,315)\)	191.7	3,394.7
+HEURISTIC — This suggests that much of the apparent complexity of even coalescence comes from local arithmetic structure. The last model reproduces the mean even merge distance to within 1.7% in this experiment.
+
+OPEN — I have not proved Property M or Property E. I do obtain an exact stochastic recurrence and a conditional theorem reducing the deterministic problem to explicit moment estimates.
+1. Independent reproduction
+1.1 Your original experiment
+VERIFIED NUMERICALLY — I used
+\[
+k=100000+100i,\qquad 0\leq i<40.
+\]
+For each \(k\), I computed \(\tau\) independently using a segmented divisor sieve.
+
+The initial positions were
+\[
+k^2+1,\ldots,k^2+5000.
+\]
+I counted the first orbit point strictly greater than
+\[
+k^2+5000+d.
+\]
+That convention matters. It reproduces your results exactly before rounding.
+\(d\)	Your odd	My odd	Your even	My even
+0	5.08	5.075	14.82	14.825
+40	2.73	2.725	11.57	11.575
+160	1.45	1.450	7.08	7.075
+640	1.00	1.000	2.90	2.900
+2,560	1.00	1.000	1.57	1.575
+10,240	1.00	1.000	1.00	1.000
+The differences displayed are rounding conventions.
+
+VERIFIED NUMERICALLY — For these 40 annuli, the largest odd merge distance was 597 and the largest even merge distance was 9,530.
+1.2 Expanded experiment
+VERIFIED NUMERICALLY — I then examined every integer root in three intervals.
+Scale	Roots tested	Annuli	Starting positions
+\(10^4\)	10000–10399	400	2,000,000
+\(3\cdot10^4\)	30000–31199	1,200	6,000,000
+\(10^5\)	100000–103999	4,000	20,000,000
+All observed groups merged within the computation range.
+Odd survivor curves
+VERIFIED NUMERICALLY
+\(d\)	\(10^4\)	\(3\cdot10^4\)	\(10^5\)
+0	4.458	4.795	5.314
+5	4.003	4.349	4.844
+10	3.615	3.983	4.465
+20	3.083	3.395	3.883
+40	2.433	2.707	3.126
+60	2.005	2.257	2.641
+80	1.768	1.991	2.293
+120	1.475	1.629	1.863
+160	1.275	1.408	1.604
+240	1.088	1.170	1.317
+320	1.035	1.090	1.178
+480	1.005	1.021	1.057
+640	1.000	1.006	1.017
+960	1.000	1.000	1.001
+1,280	1.000	1.000	1.000
+Even survivor curves
+VERIFIED NUMERICALLY
+\(d\)	\(10^4\)	\(3\cdot10^4\)	\(10^5\)
+0	11.528	13.003	14.447
+10	10.538	12.026	13.476
+20	9.738	11.134	12.594
+40	8.505	9.818	11.179
+80	6.748	7.838	9.130
+160	4.953	5.833	6.869
+320	3.328	3.968	4.671
+640	2.228	2.574	3.000
+960	1.863	2.099	2.375
+1,280	1.643	1.826	2.045
+1,920	1.368	1.558	1.731
+2,560	1.213	1.379	1.553
+3,840	1.088	1.173	1.327
+5,120	1.033	1.093	1.190
+7,680	1.000	1.025	1.062
+10,240	1.000	1.006	1.021
+12,800	1.000	1.003	1.006
+There is an important correction to the original interpretation.
+
+VERIFIED NUMERICALLY — Among the 4,000 largest-scale annuli:
+- 66 odd groups had not merged at \(d=640\).
+- 83 even groups had not merged at \(d=10240\).
+Your 40-annulus observation holds for that sample. It does not extend to every nearby annulus.
+1.3 Full-merge distance
+Define
+\[
+D_{\rm merge}(k)=\min\{d\geq0:C_k(d)=1\},
+\]
+where \(C_k(d)\) is the corresponding crossing count.
+
+PROVED — Once the count becomes one, it remains one, since all walkers then share the same future.
+
+This crossing-based definition can give a slightly smaller distance than the location of the actual first common orbit point.
+Odd walkers
+VERIFIED NUMERICALLY
+Scale	Mean	Median	95th percentile	99th percentile	Maximum
+\(10^4\)	126.4	111	282	425	574
+\(3\cdot10^4\)	157.6	131	379	566	781
+\(10^5\)	208.6	172	500	685	1,148
+Even walkers
+VERIFIED NUMERICALLY
+Scale	Mean	Median	95th percentile	99th percentile	Maximum
+\(10^4\)	1,912.7	1,594	4,642	6,386	6,845
+\(3\cdot10^4\)	2,595.8	2,045	6,269	9,181	16,694
+\(10^5\)	3,450.5	2,769	8,325	11,705	22,061
+VERIFIED NUMERICALLY — Using the actual first common point instead, the largest observed distances at the highest scale were 1,150 and 22,093.
+
+The distinction is small here, although it matters when formulating a theorem.
+1.4 Is the growth polylogarithmic?
+VERIFIED NUMERICALLY — Fitting
+\[
+\log \mathbb E D=A+\beta\log\log k
+\]
+to the three scale means gives
+Walkers	Fitted \(\beta\)
+Odd	2.246
+Even	2.644
+Fitting an ordinary power of \(k\) instead gives exponents 0.218 and 0.256.
+
+HEURISTIC — My preferred working hypothesis is
+\[
+\boxed{
+\mathbb E D_{\rm odd}(k)\asymp(\log k)^{2+o(1)}
+}
+\]
+and potentially
+\[
+\boxed{
+\mathbb E D_{\rm even}(k)
+=(\log k)^{2+o(1)}
+}
+\]
+with a substantially larger constant and slower convergence for even walkers.
+
+The renewal calculation below supplies a mathematical reason to expect the exponent two for the basic model.
+
+OPEN — Three scales spanning one decade cannot reliably distinguish a logarithmic power from a small power of \(k\). The starting width is also fixed at 5,000, whereas Property M concerns growing windows.
+2. The decay law is more interesting than a power law
+Let
+\[
+R(d)=\mathbb E C(d)-1.
+\]
+I fitted
+\[
+R(d)\approx Ad^{-\alpha}
+\]
+separately over different distance ranges.
+2.1 Effective exponents
+VERIFIED NUMERICALLY
+Walkers	Distance range	\(10^4\)	\(3\cdot10^4\)	\(10^5\)
+Odd	20–160	0.95	0.84	0.75
+Odd	80–320	2.26	1.76	1.43
+Odd	160–480	3.62	2.68	2.14
+Even	40–640	0.66	0.62	0.59
+Even	160–2,560	1.02	0.91	0.87
+Even	1,280–5,120	2.12	1.59	1.21
+The effective exponent increases substantially with distance.
+
+This is strong numerical evidence against describing the entire survivor curve with a single power law.
+2.2 The late stage looks exponential
+I compared the regressions
+\[
+\log R(d)=a-\alpha\log d
+\]
+and
+\[
+\log R(d)=a-\lambda d.
+\]
+VERIFIED NUMERICALLY
+Scale	Odd \(\lambda\)	Odd exponential \(R^2\)	Even \(\lambda\)	Even exponential \(R^2\)
+\(10^4\)	0.01239	0.9985	0.00077	0.9984
+\(3\cdot10^4\)	0.00917	0.9977	0.00057	0.9978
+\(10^5\)	0.00734	0.9993	0.00044	0.9976
+The fitting ranges were 160–480 for odd walkers and 1,280–5,120 for even walkers.
+
+At the highest scale, the corresponding exponential length scales are approximately
+\[
+\ell_{\rm odd}=136,\qquad
+\ell_{\rm even}=2273.
+\]
+HEURISTIC — The most natural interpretation is a two-stage process.
+Many surviving lineages
+          │
+          │ Frequent mergers
+          │ Approximately power-law decay
+          ▼
+Two or three surviving lineages
+          │
+          │ Waiting for the last collision
+          │ Approximately exponential decay
+          ▼
+One lineage
+This is encouraging for H1. An exponential tail with a polylogarithmic length scale would make failures at distances proportional to \(k\) extraordinarily rare.
+
+OPEN — The fitted exponential is a statement about finite ranges. Extrapolating it to distances of order \(k\) requires a theorem or substantially stronger numerical evidence.
+3. Which stochastic model is appropriate?
+3.1 Kingman's coalescent
+PROVED — Model calculation. Suppose each unordered pair of surviving lineages merges at rate \(\lambda\) per unit distance, independently of its history in the usual continuous-time coalescent construction.
+
+With \(r\) lineages, the total merger rate is
+\[
+q_r=\lambda\binom r2.
+\]
+The expected distance to complete coalescence from \(N\) lineages is therefore
+\[
+\begin{aligned}
+\mathbb E T_N
+&=\sum_{r=2}^{N}\frac{1}{\lambda\binom r2}\\
+&=\frac{2}{\lambda}
+\left(1-\frac1N\right).
+\end{aligned}
+\]
+The final waiting time, with two lineages remaining, is exponential with rate \(\lambda\).
+
+HEURISTIC — Approximating the lineage count by a continuous variable gives
+\[
+\frac{dr}{dd}
+=-\frac{\lambda}{2}r(r-1).
+\]
+Consequently,
+\[
+r(d)\approx
+\frac{1}
+{1-(1-1/N)e^{-\lambda d/2}}.
+\]
+This captures the early inverse-distance behavior. The exact finite-state Kingman process should be used for the last few lineages, where the mean-field approximation loses accuracy.
+
+HEURISTIC — Verdict. Kingman is a useful approximation to the shape. It leaves out the geometry of jumps, overshoots, divisibility and the dependence of collision probabilities on the current gap.
+3.2 Coalescing random walks and the Brownian web
+PROVED — Literature. The Brownian web describes systems of coalescing Brownian paths starting throughout space-time, building on Arratia's construction. Its one-dimensional diffusive setting leads to inverse-square-root density behavior under standard normalizations. [Fontes, Isopi, Newman and Ravishankar, The Brownian Web](https://arxiv.org/abs/math/0203184).
+
+There is a fundamental geometric difference here.
+
+PROVED — For the divisor walk, two walkers may exchange order without merging.
+
+For example,
+\[
+h(9)=12,\qquad h(10)=14
+\]
+illustrates different jump sizes, and the same-parity example
+\[
+h(15)=19,\qquad h(17)=19
+\]
+illustrates a collision. A strict crossing occurs at
+\[
+h(45)=51>49=h(47).
+\]
+Thus a walker can jump over another walker's current position.
+
+Moreover, your time coordinate \(d\) measures spatial distance crossed. Two orbits merge when they visit the same integer, possibly after different numbers of iterations.
+
+HEURISTIC — Verdict. Brownian coalescence provides useful intuition for an intermediate regime. The observed exponent near \(1/2\) for even walkers does not establish a Brownian universality class.
+3.3 Coalescing renewal processes
+This is the closest stochastic analogue I found.
+
+There is an existing mathematical model of coalescing renewal paths on the integers, associated with the Hammond–Sheffield urn. Its heavy-tailed versions have been studied rigorously by Igelbrink and Wakolbinger. [Asymptotic Gaussianity via coalescence probabilities in the Hammond–Sheffield urn](https://arxiv.org/abs/2201.06576).
+
+Our application has a different increment distribution, but the underlying directed graph construction is particularly natural.
+
+Assign each integer \(x\) a random positive jump \(J_x\), and define
+\[
+F(x)=x+J_x.
+\]
+All walkers use the same arrow when visiting \(x\).
+x₁ ───────────► a ─────► c ─────► e
+                          ▲
+x₂ ─────► b ──────────────┘
+
+x₃ ───────────────► d ───────────► e
+Walkers evolve independently until they intersect. After intersection they have identical futures.
+
+This is exactly the graph structure of \(h\) once the deterministic values \(\tau(x)\) are replaced by random arrows.
+4. A correction to the renewal-rate argument
+The distinction between \(1/\mu\) and \(1/\mu^2\) is important.
+4.1 Pairwise intersections
+PROVED — Renewal model. Let the jump distribution have positive integer values, span one and finite mean \(\mu\).
+
+Write
+\[
+u_n=\Pr(n\text{ is a renewal point}\mid 0\text{ is one}).
+\]
+The arithmetic renewal theorem gives
+\[
+u_n\longrightarrow\frac1\mu.
+\]
+For two independent renewal sequences starting at zero,
+\[
+\Pr(n\text{ belongs to both})=u_n^2
+\longrightarrow\frac1{\mu^2}.
+\]
+The intersection is itself a renewal process. Its mean return distance is therefore
+\[
+\boxed{\mathbb E T_{\rm return}=\mu^2.}
+\]
+This uses the regeneration of both processes at common renewal points.
+
+Intersection and first-intersection distributions have a substantial existing literature. [Alexander and Berger, Local asymptotics for the first intersection of two independent renewals](https://arxiv.org/abs/1603.05531).
+Including parity
+Away from squares, the jumps of \(h\) are even. Compress a single parity class by a factor of two.
+
+If the mean original jump is \(\mu\), the compressed mean is
+\[
+m=\frac{\mu}{2}.
+\]
+Provided the compressed distribution has span one, its mean intersection return distance in the original coordinates becomes
+\[
+\boxed{\ell_{\rm return}=2m^2=\frac{\mu^2}{2}.}
+\]
+The spatial intersection intensity is
+\[
+\boxed{\lambda_{\rm int}=\frac{2}{\mu^2}.}
+\]
+PROVED — Correction. A collision rate of order \(1/\mu\) is natural when measuring opportunities per walker jump. The corresponding rate per unit spatial distance has order \(1/\mu^2\).
+
+Also, the mean return distance after intersection does not automatically equal the expected first meeting distance from arbitrary starting offsets.
+4.2 An exact first-meeting formula
+PROVED — Renewal model. Consider two independent renewal sequences starting at 0 and \(r>0\). Work in compressed coordinates.
+
+Define
+\[
+A_r(z)=\sum_{n\geq0}u_nu_{n-r}z^n,
+\]
+where \(u_j=0\) for \(j<0\).
+
+Let \(T_r\) be their first common renewal point and
+\[
+F_r(z)=\mathbb E[z^{T_r};T_r<\infty].
+\]
+Then
+\[
+\boxed{
+F_r(z)=
+\frac{\displaystyle\sum_{n\geq0}u_nu_{n-r}z^n}
+{\displaystyle\sum_{n\geq0}u_n^2z^n}.
+}
+\]
+Proof
+For both sequences to visit \(n\), their first common point must be some \(j\leq n\).
+
+Conditional on this event, the two future renewal processes restart independently at \(j\).
+
+Hence
+\[
+u_nu_{n-r}
+=\sum_{j=0}^{n}\Pr(T_r=j)u_{n-j}^2.
+\]
+Taking generating functions gives
+\[
+A_r(z)=F_r(z)A_0(z).
+\]
+Division proves the formula. \(\square\)
+
+HEURISTIC — This provides a more faithful pairwise prediction than replacing all gaps by a single constant collision hazard.
+4.3 Exact survivor recurrence for \(N\) walkers
+This formulation is particularly useful for your experiment.
+
+PROVED — Model theorem. At a spatial cut \(x\), let \(S_x\) be the set of occupied first crossing positions, measured relative to \(x\), using the first position greater than or equal to \(x\).
+
+Once all initial positions are behind the cut, the update is
+\[
+S_{x+1}=
+\begin{cases}
+\{s-1:s\in S_x\},&0\notin S_x,\\[2mm]
+\{s-1:s\in(S_x\setminus\{0\})\cup\{J_x\}\},
+&0\in S_x.
+\end{cases}
+\]
+The difference between this indexing and your strict-crossing convention is one unit.
+
+Let \(p_x(j)=\Pr(J_x=j)\) and suppose that the arrow at \(x\) is independent of previously exposed arrows.
+
+Then
+\[
+\boxed{
+\mathbb E[C_x-C_{x+1}]
+=
+\mathbb E\left[
+\mathbf1_{\{0\in S_x\}}
+\sum_{\substack{j\in S_x\\j>0}}p_x(j)
+\right].
+}
+\]
+Proof
+If zero is absent, no walker moves when the cut advances.
+
+If zero is present, one occupied position is removed and a new destination \(J_x\) is inserted.
+
+The number of occupied positions decreases by one precisely when \(J_x\) is already occupied.
+
+Conditional on \(S_x\), that event has probability
+\[
+\sum_{j\in S_x,\ j>0}p_x(j).
+\]
+Taking expectations proves the result. \(\square\)
+
+This recurrence applies to any number of starting walkers.
+
+It also accommodates the following choices:
+\[
+p_x(j)=
+\begin{cases}
+p_{\rm odd}(j),&x\text{ odd},\\
+p_{\rm even}(j),&x\text{ even},
+\end{cases}
+\]
+or the more refined model
+\[
+p_x(j)=p_{v_2(x),\,\gcd(x,315)}(j).
+\]
+HEURISTIC — The important quantity for deterministic coalescence is therefore the agreement between actual divisor jumps and occupied future positions. Marginal equidistribution of the jumps alone cannot guarantee this agreement.
+5. Testing the renewal model against arithmetic
+5.1 Simulation design
+VERIFIED NUMERICALLY — I constructed an empirical jump library using 1.6 million integers from 80 annuli near \(10^5\), then simulated 1,000 starting windows for each model.
+
+Each simulated integer received a shared random outgoing arrow so that coalesced walkers remained together.
+
+The three models were:
+Model	Preserved information
+A	Parity
+B	Exact \(v_2(n)\), with special handling of square odd parts
+C	Model B plus \(\gcd(n,315)\)
+Here
+\[
+315=3^2\cdot5\cdot7.
+\]
+Model C consequently retains some information about divisibility by 3, 9, 5 and 7.
+
+I used empirical sampling with replacement. For exceptional square odd parts or missing conditional classes in the refined models, I computed the actual divisor count.
+5.2 Odd walkers
+VERIFIED NUMERICALLY
+\(d\)	Actual	A	B	C
+0	5.314	5.277	5.234	5.304
+40	3.126	3.002	2.967	3.106
+160	1.604	1.537	1.513	1.552
+640	1.017	1.011	1.004	1.013
+2,560	1.000	1.000	1.000	1.000
+Mean \(D\)	208.6	183.1	171.6	191.7
+Even the simple renewal model does reasonably well for odd walkers.
+5.3 Even walkers
+VERIFIED NUMERICALLY
+\(d\)	Actual	A	B	C
+0	14.447	14.671	14.327	14.447
+40	11.179	11.261	10.951	11.075
+160	6.869	6.691	6.516	6.833
+640	3.000	2.723	2.630	3.025
+2,560	1.553	1.162	1.419	1.524
+10,240	1.021	1.000	1.006	1.024
+Mean \(D\)	3,450.5	1,738.3	2,656.0	3,394.7
+The late-stage difference is particularly informative.
+
+At \(d=2560\), the excess survivor counts are
+\[
+\begin{array}{ll}
+\text{Arithmetic}&0.553\\
+\text{Model A}&0.162\\
+\text{Model B}&0.419\\
+\text{Model C}&0.524.
+\end{array}
+\]
+HEURISTIC — The simplest renewal model destroys much of the trapping mechanism. Restoring local divisibility restores most of the measured delay.
+
+Limitations — VERIFIED NUMERICALLY. These are Monte Carlo comparisons with a jump library drawn from the same scale. The simulation roots also form a regular subsample. I have not established out-of-sample predictive accuracy or confidence intervals for the 1.7% discrepancy.
+6. Why even walkers are approximately 15 times slower
+This is the clearest arithmetic explanation emerging from the experiment.
+6.1 Highway conjugacy
+PROVED — If \(u\) is odd, then
+\[
+\tau(2u)=2\tau(u).
+\]
+Consequently,
+\[
+\boxed{h(2u)=2h(u).}
+\]
+The identity itself holds for every odd \(u\), including squares.
+
+If \(u\) is a nonsquare, then \(\tau(u)\) is even and \(h(u)\) is odd. Hence the highway \(n\equiv2\pmod4\) is preserved.
+
+If \(u\) is a square, the walker leaves the highway.
+
+Therefore, until a departure at \(2s^2\), highway walkers are exactly conjugate to odd walkers under division by two.
+6.2 Highway-only experiment
+I repeated the previous measurements with starting positions restricted to \(n\equiv2\pmod4\).
+
+VERIFIED NUMERICALLY
+Scale	Odd mean \(D\)	Highway-only mean \(D\)	All-even mean \(D\)
+\(10^4\)	126.4	225.1	1,912.7
+\(3\cdot10^4\)	157.6	306.3	2,595.8
+\(10^5\)	208.6	381.8	3,450.5
+The corresponding ratios are:
+Scale	Highway / odd	All-even / odd
+\(10^4\)	1.78	15.14
+\(3\cdot10^4\)	1.94	16.47
+\(10^5\)	1.83	16.54
+HEURISTIC — Highway conjugacy explains a slowdown of roughly two. Most of the remaining slowdown comes from the time spent outside the highway.
+6.3 The valuation-three subsystem
+Write
+\[
+n=8u,\qquad u\text{ odd}.
+\]
+Then
+\[
+h(8u)=8u+4\tau(u).
+\]
+When \(u\) is a nonsquare,
+\[
+\boxed{
+h(8u)=8\left(u+\frac{\tau(u)}2\right).
+}
+\]
+PROVED — There are three cases.
+Condition	Consequence
+\(4\mid\tau(u)\)	\(v_2(h(8u))=3\)
+\(\tau(u)\equiv2\pmod4\)	\(v_2(h(8u))\geq4\)
+\(\tau(u)\) odd	\(v_2(h(8u))=2\)
+Indeed, in the first case \(\tau(u)/2\) is even, so the new odd part remains odd.
+
+In the second case it is odd, so the parenthesized expression becomes even.
+
+In the third case \(8u+4\tau(u)\equiv4\pmod8\).
+
+In particular,
+\[
+\boxed{v_2(n)=3\implies v_2(h(n))\neq1.}
+\]
+A valuation-three walker can never enter the highway in one step.
+
+Its typical escape route requires several transitions.
+             4 | τ(u)
+          ┌────────────┐
+          ▼            │
+        v₂ = 3 ────────┘
+          │
+          │ τ(u) ≡ 2 mod 4
+          ▼
+        v₂ ≥ 4
+          │
+          ├────────► v₂ = 3
+          │
+          ▼
+    even valuation
+          │
+          │ suitable divisor jump
+          ▼
+        v₂ = 1
+        HIGHWAY
+6.4 How strong is the trap?
+VERIFIED NUMERICALLY — In the jump library near \(10^{10}\), for nonsquare odd parts:
+\(a=v_2(n)\)	Mean jump	Probability of retaining \(a\)	Probability of direct highway entry
+2	36.25	56.74%	11.84%
+3	47.15	87.73%	0%
+4	57.13	5.47%	12.74%
+5	65.86	4.95%	0%
+These are static conditional frequencies, so they should be distinguished from frequencies along selected orbit trajectories.
+
+HEURISTIC — With independent resampling, a valuation-three residence would last approximately
+\[
+\frac{1}{1-0.8773}\approx8.15
+\]
+steps, corresponding to an approximate spatial residence of
+\[
+8.15\cdot47.15\approx384.
+\]
+That only measures one visit to valuation three. A walker may return repeatedly before entering the highway.
+6.5 Direct measurement of the bottleneck
+For each annulus I measured \(T_{\rm last}\), the latest first highway entrance among walkers starting at multiples of four, relative to the end of the starting window and clipped below at zero.
+
+VERIFIED NUMERICALLY
+Scale	Mean \(T_{\rm last}\)	Mean even \(D\)	Difference of means	Regression \(R^2\)
+\(10^4\)	1,796.8	1,912.7	115.9	0.955
+\(3\cdot10^4\)	2,440.6	2,595.8	155.3	0.982
+\(10^5\)	3,249.1	3,450.5	201.4	0.988
+The differences of means are strikingly close to the odd merge distances.
+
+At the highest scale,
+\[
+\begin{aligned}
+\mathbb E D_{\rm even}&=3450.5,\\
+\mathbb E T_{\rm last}&=3249.1,\\
+\mathbb E D_{\rm odd}&=208.6.
+\end{aligned}
+\]
+Thus
+\[
+3249.1+208.6=3457.7.
+\]
+The discrepancy from the observed mean is only about 0.2%.
+
+HEURISTIC — New empirical decomposition.
+\[
+\boxed{
+\mathbb E D_{\rm even}
+\approx
+\mathbb E T_{\rm last}
++
+\mathbb E D_{\rm odd}.
+}
+\]
+I would treat this as a research hypothesis. It is not a deterministic identity. In particular, off-highway walkers can merge before their first highway visit.
+Which subsystem survives late?
+VERIFIED NUMERICALLY — At the highest scale I decomposed the actual even crossing counts by the valuation of the crossing position.
+\(d\)	Highway	\(v_2=3\)	Other even	Total
+0	5.336	3.025	6.086	14.447
+160	2.477	1.914	2.478	6.869
+640	1.316	0.999	0.685	3.000
+2,560	1.049	0.352	0.152	1.553
+5,120	1.019	0.116	0.055	1.190
+10,240	1.001	0.015	0.005	1.021
+Among the 4,000 annuli, approximately 99% of the latest first-entry records had at least one history passing through valuation three.
+
+HEURISTIC — Conclusion. Property E appears to account for most of the numerical difficulty of even merging. Improving our understanding of the valuation-three subsystem is probably more valuable than refining the highway merging argument.
+7. A rigorous exponential-tail theorem for the random model
+The following elementary statement explains why an exponential late stage is plausible.
+Theorem A — Synchronization by a block
+PROVED. Let \(J_x\) be independent positive integer-valued random variables satisfying
+\[
+1\leq J_x\leq B
+\]
+and
+\[
+\Pr(J_x=1)\geq p>0
+\]
+uniformly in \(x\). Define \(F(x)=x+J_x\).
+
+For any collection of walkers starting at or before \(x_0\),
+\[
+\Pr(\text{failure to merge by }x_0+mB)
+\leq(1-p^B)^m,
+\]
+where merging by a level means that a common point has been reached at or before that level.
+Proof
+Partition the future into consecutive blocks of length \(B\).
+
+A block starting at \(a\) is good if
+\[
+J_a=J_{a+1}=\cdots=J_{a+B-1}=1.
+\]
+Its probability is at least \(p^B\).
+
+Every walker approaching the block from the left has its first position at or beyond \(a\) inside
+\[
+[a,a+B-1],
+\]
+because no jump exceeds \(B\).
+
+If the block is good, every walker follows consecutive integers until reaching \(a+B\).
+
+All walkers therefore meet at or before \(a+B\).
+
+Good-block events are independent for disjoint blocks. Consequently the probability that none of the first \(m\) blocks is good is at most
+\[
+(1-p^B)^m.
+\]
+This proves the claim. \(\square\)
+
+PROVED — On a compressed odd lattice, a jump of one corresponds to \(\tau(n)=2\).
+
+The theorem rigorously establishes exponential coalescence tails for a class of bounded random renewal systems.
+
+OPEN — Arithmetic obstruction. For actual odd integers, a long run of unit compressed jumps would require a long run of consecutive odd primes. Every three consecutive odd integers include a multiple of three. Thus this particular synchronization mechanism is arithmetically impossible far from the origin.
+
+This pinpoints why importing a standard renewal coupling proof directly fails.
+
+A useful arithmetic synchronization block would need a more complicated pattern of divisor values.
+8. Literature and the digit-sum analogy
+8.1 Lindvall's coupling method
+PROVED — Literature. Lindvall developed coupling methods for discrete renewal processes. The central objective is to arrange a common renewal epoch after which two processes can evolve together. [Torgny Lindvall, On coupling of discrete renewal processes, 1979](https://link.springer.com/article/10.1007/BF00534882).
+
+The relevant ideas for us are:
+- follow the difference between competing renewal epochs,
+- obtain repeated opportunities to reduce that difference,
+- establish eventual successful coupling,
+- estimate the time to coupling.
+PROVED — The deterministic analogue of the difference process already appears in Li's paper.
+
+If the lower walker is at \(x\), the upper walker at \(x+g\), then advancing the lower walker gives
+\[
+g'=|g-\tau(x)|
+\]
+and
+\[
+x'=x+\min(g,\tau(x)).
+\]
+The walkers meet exactly when \(g'=0\). [Li, §9, Square-Annular Dynamics and Coalescence Frontiers](https://arxiv.org/html/2606.17926v1#S9).
+
+The same gap race is explicitly recognized in the [MARKUS-LEARNING repository](https://github.com/MARKUS-LEARNING/erdos-414-squares).
+
+OPEN — The missing ingredient is control of the conditional divisor distribution at the adaptively selected lower-runner positions. In the actual arithmetic process, there is no fresh randomness that can be chosen to couple the walkers.
+8.2 The digit-sum premise needs correction
+I cannot substantiate the assertion that general orbit coalescence for \(n+s_b(n)\) has already been proved by Stolarsky.
+
+In decimal, universal coalescence is directly false.
+
+PROVED — Let
+\[
+f_b(n)=n+s_b(n).
+\]
+Since
+\[
+s_b(n)\equiv n\pmod{b-1},
+\]
+we have
+\[
+f_b(n)\equiv2n\pmod{b-1}.
+\]
+For \(b=10\), the residue classes split into three disjoint cycles:
+\[
+\{1,2,4,8,7,5\},\qquad
+\{3,6\},\qquad
+\{0\}.
+\]
+No two walkers belonging to different cycles can meet.
+
+Thus decimal digit-sum dynamics has at least three disjoint rivers.
+What has actually been proved?
+PROVED — Finite theorem. The argument by Willie Wong and Max Alekseyev establishes that every decimal starting value up to
+\[
+10^{11111}
+\]
+flows into one of the three main rivers. [MathOverflow, Convergence of rivers of numbers](https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers).
+
+Here is the essential argument.
+
+Put
+\[
+P=10^{11111},\qquad Q=10^5.
+\]
+Before reaching \(P\), every jump has size at most
+\[
+9\cdot11111=99999<Q.
+\]
+Hence every orbit crosses into
+\[
+[P,P+Q).
+\]
+Now use the exact identity
+\[
+s(P+a)=1+s(a),\qquad 0\leq a<Q.
+\]
+Every jump in this interval is at most 46.
+
+The next crossing therefore lies in
+\[
+[P+Q,P+Q+45].
+\]
+For the remaining small offsets,
+\[
+s(P+Q+t)=2+s(t).
+\]
+The entire gigantic problem has been compressed into the tiny map
+\[
+t\longmapsto t+2+s(t).
+\]
+VERIFIED NUMERICALLY — I independently advanced the lower occupied offsets starting from all \(0,\ldots,45\). They reduce to three occupied positions
+\[
+910,\quad911,\quad925.
+\]
+The modular obstruction shows that three is the minimum possible.
+Exactly which step fails for \(\tau\)?
+PROVED — The digit-sum argument depends on a decomposition identity across disjoint digit blocks.
+
+The analogue
+\[
+\tau(P+a)=c+\tau(a)
+\]
+with a uniform prefix-dependent constant has no comparable general validity.
+
+For instance,
+\[
+\tau(10^r)=(r+1)^2,
+\]
+while the factorization of \(10^r+a\) depends on the entire shifted integer.
+
+The digit-sum system admits a self-similar local description around powers of the base. Our divisor system lacks that particular mechanism.
+
+OPEN — I did not verify an unrestricted proof of convergence to exactly the main rivers in all bases, or the claimed Stolarsky attribution. I withdraw that premise as a usable theorem.
+8.3 Other arithmetic maps
+PROVED — For \(n+\varphi(n)\), Euler's totient is even for \(n\geq3\). Consequently odd and even starting values above that threshold cannot coalesce across parity.
+
+For \(n+\sigma(n)\), one has
+\[
+\sigma(n)\geq n+1\qquad(n>1),
+\]
+giving
+\[
+n+\sigma(n)\geq2n+1.
+\]
+That growth regime is substantially different from the divisor walk.
+
+OPEN — I did not locate a verified coalescence theorem for these two maps that transfers to Property M. The strongest directly relevant published framework I found remains renewal coupling and the lower-runner race in Li.
+9. A clean pseudo-randomness hypothesis for Property M
+The main challenge is to formulate a hypothesis that can be investigated independently of the conclusion.
+
+I suggest examining frequencies of local collision opportunities along a continued race, including what happens after a successful collision.
+9.1 Adjacent pairs suffice
+PROVED — Lemma B. Let
+\[
+a,a+2,\ldots,a+2r
+\]
+be odd starting positions. Suppose every adjacent pair has a common orbit point at or before \(Y\).
+
+Then all these starting positions have a common orbit point at or before \(Y\).
+Proof
+For \(0\leq i<r\), choose a common point \(z_i\leq Y\) of the orbits starting at \(a+2i\) and \(a+2i+2\).
+
+Take the largest of the \(z_i\).
+
+Consecutive common points lie on the same intermediate orbit. Since the map is strictly increasing along each orbit, the larger common point lies in the future of the smaller one.
+
+Inductively combining the adjacent pairs shows that the largest \(z_i\) is visited by every starting orbit. \(\square\)
+
+This reduces the required number of initial races in a region of size \(K^2\) to \(O(K^2)\).
+9.2 A continued race
+Start from an odd adjacent pair
+\[
+(x_0,g_0)=(n,2).
+\]
+Define
+\[
+x_{i+1}=x_i+\min(g_i,\tau(x_i)),
+\]
+and
+\[
+g_{i+1}=
+\begin{cases}
+|g_i-\tau(x_i)|,&g_i\ne\tau(x_i),\\
+2,&g_i=\tau(x_i).
+\end{cases}
+\]
+After a collision, this artificially restarts an adjacent race. Before the first collision it is precisely Li's race.
+
+Define the observable
+\[
+X_i(n)=
+\mathbf1_{\{g_i=2,\ \tau(x_i)=2\}}.
+\]
+A value of one is a particularly simple collision certificate.
+
+More general collisions can be included later.
+
+Let
+\[
+T=\lfloor K^{1/4}\rfloor,\qquad
+S_M(n)=\sum_{i<T}X_i(n).
+\]
+Consider odd starts in the relevant dyadic region, including the halved highway region, for which the short forward segment is free of odd squares.
+9.3 Hypothesis \(PR_M\)
+OPEN — Proposed arithmetic hypothesis.
+
+There exist fixed constants \(B,C>0\) and an integer \(r>8\) such that, for every sufficiently large \(K\), one has a positive reference count
+\[
+m_K\geq\frac{T}{(\log K)^B}
+\]
+and
+\[
+\boxed{
+\sum_{n\in\mathcal A_K}
+|S_M(n)-m_K|^{2r}
+\leq
+CK^2T^r(\log K)^C.
+}
+\]
+Here \(\mathcal A_K\) consists of the admissible odd adjacent starts in a dyadic region containing the intervals required for M.
+
+The reference count can also depend on local arithmetic classes, provided it has the same uniform lower bound.
+
+This is a high-moment equidistribution hypothesis for a specific observable along the race.
+9.4 Conditional theorem
+PROVED — Theorem C. Hypothesis \(PR_M\) implies Property M for all sufficiently large \(k\), with linear spatial room as in the previous formulation of M.
+Proof
+If an adjacent pair fails to merge within the first \(T\) race updates, then
+\[
+S_M(n)=0.
+\]
+Such a start contributes at least \(m_K^{2r}\) to the moment sum.
+
+The number of failed starts is consequently at most
+\[
+\begin{aligned}
+N_{\rm bad}
+&\leq
+\frac{CK^2T^r(\log K)^C}{m_K^{2r}}\\
+&\leq
+CK^2T^{-r}(\log K)^{C+2rB}.
+\end{aligned}
+\]
+Using \(T=\lfloor K^{1/4}\rfloor\),
+\[
+N_{\rm bad}
+\ll K^{2-r/4}(\log K)^{C+2rB}.
+\]
+Since \(r>8\), this tends to zero.
+
+For sufficiently large \(K\), the nonnegative integer \(N_{\rm bad}\) is therefore zero.
+
+It remains to check the available distance.
+
+In the region \(n\asymp K^2\), the elementary bound established previously gives
+\[
+\tau(n)\leq4n^{1/3}\ll K^{2/3}.
+\]
+Each lower-runner update advances \(x_i\) by at most this amount. Thus all \(T\) updates occupy distance
+\[
+O(TK^{2/3})
+=
+O(K^{11/12})
+=o(K).
+\]
+The upper position is also within this range up to one additional maximum jump, since
+\[
+g_{i+1}\leq\max(g_i,\tau(x_i),2).
+\]
+Hence every eligible adjacent pair merges with spatial cost \(o(K)\).
+
+Lemma B extends this to all odd starts in a window, using the common deadline after its right endpoint.
+
+Since M permits positive linear spatial room beyond the starting window, its deadline is eventually satisfied. The same proof applies to the halved interval whenever the required odd-square-free condition holds. \(\square\)
+
+OPEN — The difficult estimate is \(PR_M\) itself. The proof supplies no effective numerical threshold until its constants and starting scale are established.
+10. A separate hypothesis for Property E
+Property E admits a simpler observable because it involves only one walker.
+
+For \(4\mid n\), write
+\[
+n=2^au,\qquad u\text{ odd},\quad a\geq2.
+\]
+Define
+\[
+Y(n)=\mathbf1_{\{h(n)\equiv2\pmod4\}}.
+\]
+PROVED — Away from square odd parts, this is equivalent to
+\[
+a\text{ even},\qquad \tau(u)\equiv2\pmod4.
+\]
+In general the exact criterion is
+\[
+(a+1)\tau(u)\equiv2\pmod4,
+\]
+which also handles square odd parts.
+
+Define an auxiliary map on multiples of four,
+\[
+G(n)=4\left\lceil\frac{n+\tau(n)}4\right\rceil.
+\]
+Before a successful highway entry, and in an interval without square-induced parity changes, \(G\) agrees with \(h\).
+
+After a successful entry it continues the experiment on multiples of four, allowing the observable to be sampled repeatedly.
+
+Set
+\[
+S_E(n)=\sum_{i<T}Y(G^i(n)).
+\]
+Hypothesis \(PR_E\)
+OPEN — Proposed arithmetic hypothesis.
+
+For some \(r>8\) and fixed \(B,C\), suppose
+\[
+m'_K\geq\frac{T}{(\log K)^B}
+\]
+and
+\[
+\boxed{
+\sum_{\substack{n\asymp K^2\\4\mid n\\
+\text{eligible}}}
+|S_E(n)-m'_K|^{2r}
+\leq CK^2T^r(\log K)^C.
+}
+\]
+Eligibility requires sufficient room before the next square for the short segment under consideration.
+
+PROVED — Theorem D. Hypothesis \(PR_E\) implies highway entry within \(o(k)\) spatial distance for every eligible start, and hence Property E in the previously specified entry and return windows.
+Proof
+If a walker has not entered the highway in its first \(T\) steps, then \(S_E(n)=0\), because \(G\) agrees with the actual orbit until its first entry.
+
+Exactly as in Theorem C, the number of such starts is bounded by
+\[
+O\left(K^{2-r/4}(\log K)^{C+2rB}\right)=o(1).
+\]
+Thus eventually there are none.
+
+Each auxiliary step has size at most
+\[
+\tau(n)+3\ll K^{2/3},
+\]
+so the spatial distance is again
+\[
+O(K^{11/12})=o(K).
+\]
+This is eventually smaller than \(k/6\). \(\square\)
+10.1 Do we really need such high moments?
+For the density-one version, there is an improvement.
+
+PROVED — Corollary. In either hypothesis, it is enough to take \(r>4\) to obtain the corresponding property for a density-one set of roots, assuming the same eligible windows.
+
+Indeed, the bad-start bound becomes
+\[
+O\left(K^{2-r/4}(\log K)^{O(1)}\right)=o(K).
+\]
+Each failing annulus contributes a bad start in its associated window. The annular or halved-annular windows have bounded overlap, so the number of failing roots in \([K,2K)\) is \(o(K)\).
+
+A dyadic summation gives density one. \(\square\)
+
+There is also a way to reduce the moment requirement using the standard divisor bound
+\[
+\tau(n)\ll_\varepsilon n^\varepsilon.
+\]
+PROVED — Conditional refinement. For any fixed \(0<\delta<1\), one may replace \(T\) by
+\[
+T=\lfloor K^{1-\delta}\rfloor,
+\]
+using a sufficiently small fixed divisor-bound exponent to retain \(o(K)\) spatial cost.
+
+The threshold for all roots becomes
+\[
+r(1-\delta)>2,
+\]
+and for density one it becomes
+\[
+r(1-\delta)>1.
+\]
+Thus an appropriate fourth-moment estimate would suffice for density one, and an appropriate sixth-moment estimate would suffice for every sufficiently large root, with suitable choices of \(\delta\).
+
+The corresponding estimates remain unproved.
+11. Do known conjectures imply these hypotheses?
+OPEN — I do not know a valid deduction of either \(PR_M\) or \(PR_E\) from the standard forms of the following conjectures.
+Input	What it would control	Missing ingredient
+Elliott–Halberstam	Prime distribution in arithmetic progressions on average	Adaptively selected race positions
+Chowla-type correlations	Cancellation for multiplicative functions at shifted arguments	The shifts depend on earlier divisor values
+Hardy–Littlewood prime tuples	Simultaneous primality at prescribed shifts	The positions to test are generated by the walk
+Shifted divisor correlations	Joint divisor statistics at specified offsets	Uniform control through a growing number of adaptive offsets
+Matomäki–Radziwiłł-type results	Typical short-interval statistics	Sampling along selected deterministic trajectories
+An important distinction is that
+\[
+\tau(n),\ \tau(n+4),\ \tau(n+10)
+\]
+is a prescribed collection of shifts, whereas
+\[
+\tau(n),\quad
+\tau(n+\tau(n)),\quad
+\tau(n+\tau(n)+\tau(n+\tau(n)))
+\]
+has endogenous shifts.
+
+After \(T\) steps, expanding the latter into prescribed patterns introduces a rapidly growing family of possible histories.
+
+HEURISTIC — A promising intermediate target would be a mean-square or fourth-moment estimate uniform over a moderately growing collection of such histories, with error bounds retaining the local effects of small primes.
+
+The numerical success of Model C suggests that conditioning on small-prime information may reduce the discrepancy one needs to estimate.
+12. What is new here?
+I checked the relevant Li material, the certificates paper's published description, the repository overview and the probability literature. I have not audited every file and pull request in the repository.
+Result or idea	Status and attribution
+Lower-runner race (g'=	g-\tau(x)
+Square-annular frontier framework	PROVED, already in Li
+Kernel-checked finite frontier computations	PROVED within their stated finite scope, Mian and Siddique
+Renewal coupling	PROVED, established probability literature
+Coalescing renewal forests	PROVED, existing Hammond–Sheffield framework
+Pair first-intersection generating function	PROVED, elementary renewal decomposition
+Finite-state crossing recurrence	PROVED, derived here for this experiment
+Three-scale, 5,600-annulus census	VERIFIED NUMERICALLY, computed here
+Parity versus valuation versus small-prime renewal comparison	VERIFIED NUMERICALLY, computed here
+Last highway-entry regression	VERIFIED NUMERICALLY, computed here
+Continued-race moment hypotheses	OPEN, proposed here
+Moment-to-M and moment-to-E implications	PROVED, conditional arguments derived here
+Relevant sources include [Li](https://arxiv.org/abs/2606.17926), [Mian and Siddique](https://arxiv.org/abs/2609.22298), and the [MARKUS-LEARNING repository](https://github.com/MARKUS-LEARNING/erdos-414-squares).
+
+I make no claim of worldwide priority for the new formulations.
+13. My assessment and recommended direction
+HEURISTIC — I would now separate the research program into three distinct layers.
+Layer 1 — Odd coalescence
+The measured odd rates and the renewal calculation support a characteristic length of roughly
+\[
+(\log k)^2.
+\]
+The late stage is approximately exponential in the observed ranges.
+
+This is the most plausible setting in which to develop a rigorous arithmetic analogue of renewal coupling.
+Layer 2 — Highway entry
+The empirical relationship
+\[
+\mathbb E D_{\rm even}
+\approx
+\mathbb E T_{\rm last}
++
+\mathbb E D_{\rm odd}
+\]
+and the \(R^2=0.988\) regression point directly toward Property E.
+
+The valuation-three process
+\[
+u\mapsto u+\frac{\tau(u)}2
+\]
+deserves study as an independent arithmetic dynamical system, with escape whenever the odd-part condition changes.
+Layer 3 — Local arithmetic dependence
+The next experiment I would prioritize is a systematic comparison of models conditioned on
+\[
+\begin{aligned}
+&v_2(n),\\
+&(v_2(n),v_3(n)),\\
+&(v_2(n),v_3(n),v_5(n)),\\
+&(v_2(n),v_3(n),v_5(n),v_7(n)).
+\end{aligned}
+\]
+The goal would be to determine whether a fixed finite collection of local arithmetic states continues to predict the merger tail across substantially larger scales, using separate training and testing regions.
+
+OPEN — Even perfect numerical agreement would leave the deterministic orbit-selection problem unresolved.
+Bottom line
+VERIFIED NUMERICALLY — Your coalescence experiment is reproducible. The enlarged census suggests logarithmic-power growth and an exponential late-stage decay. Even walkers are 15–17 times slower, while highway-only walkers are less than twice as slow as odd walkers.
+
+PROVED — Coalescing renewal processes admit an exact survivor recurrence, the natural spatial intersection scale is quadratic in the mean jump, and explicit adaptive moment hypotheses imply Properties M and E.
+
+HEURISTIC — The numerical evidence now points toward a locally conditioned renewal process as the most promising stochastic model for H1.
+
+OPEN — The essential mathematical challenge is proving enough pseudo-randomness along adaptively generated arithmetic trajectories. Neither the renewal theory nor the current numerical evidence supplies that missing theorem.
+
+The single result I would investigate most aggressively is the agreement
+\[
+\boxed{
+D_{\rm even}^{\rm arithmetic}\approx3450
+\qquad\text{versus}\qquad
+D_{\rm even}^{\rm local\ random\ model}\approx3395.
+}
+\]
+It gives us a substantially more specific target for explaining the dynamics than a generic assumption that divisor jumps behave randomly

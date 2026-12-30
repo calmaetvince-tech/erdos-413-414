@@ -1,0 +1,1287 @@
+Erdős #414 — The arithmetic of escape, the merger-budget census and a lower-bound sieve
+There are three particularly important results from this round.
+1. PROVED — The orbit-weighted distribution of transition cells cannot converge to the static distribution of transition cells. There is a conservation-of-flow obstruction.
+2. VERIFIED NUMERICALLY — The combined merger budget \(\mathcal B_k<k/4\) passes every root from 100,000 through 200,000, inclusive. The maximum remains at \(k=100345\).
+3. PROVED — A lower-bound sieve produces \(\gg X/\log X\) starting positions satisfying a four-valued relaxation of the exact one-step exit equation. The remaining gap is an exact prime-factor multiplicity problem.
+The compensation responsible for the nearly constant hazard is more subtle than the two-state model suggested.
+1. Complete transition-cell experiment
+1.1 Definitions and computation
+For an odd prime \(q\), write
+\[
+A=v_q(u),\qquad B=v_q(\tau(u)),\qquad
+C=v_q(g(u)),
+\]
+where
+\[
+g(u)=u+\frac{\tau(u)}2
+\]
+and \(4\mid\tau(u)\).
+
+Define an exit by
+\[
+F(g(u))=\mathbf1_{\{4\nmid\tau(g(u))\}}.
+\]
+I measured two distributions:
+- Static-start distribution. Each eligible starting integer contributes one outgoing transition.
+- Orbit-weighted distribution. Each transition receives the number of eligible starting positions whose trajectories pass through it.
+The latter counts trajectories with their inherited multiplicities after coalescence.
+
+VERIFIED NUMERICALLY — The two windows were the same as in the previous experiment.
+Quantity	Window I	Window II
+Starting \(X\)	\(1.25\cdot10^9\)	\(10^{12}\)
+Window width	40,000,000	40,000,000
+Odd integers	20,000,000	20,000,000
+Eligible starts	17,543,688	18,161,016
+Orbit-weighted transitions	148,854,676	207,957,993
+Overall exit hazard	11.7858%	8.7330%
+I computed all three primes \(q=3,5,7\) during the same traversal.
+
+For the arrival valuation I refined your proposed grouping. Grouping all \(C\geq3\) together would hide a major arithmetic obstruction.
+
+The following notation is used in the tables:
+Digit	First coordinate \(A\)	Second coordinate \(B\)	Third coordinate \(C\)
+0	0	0	0
+1	1	1	1
+2	2	\(\geq2\)	2
+3	\(\geq3\)	—	Odd, \(\geq3\)
+4	—	—	Even, \(\geq4\)
+For example, cell 211 means
+\[
+v_q(u)=2,\quad v_q(\tau(u))=1,\quad v_q(g(u))=1.
+\]
+2. What can be proved about every cell?
+Before examining the numerical tables, we need the correct static benchmark.
+Theorem 1 — Exit density conditional on an exact prime valuation
+PROVED. Let \(q\) be a fixed odd prime and \(c\geq0\) a fixed integer.
+
+For uniformly sampled odd integers \(y\leq X\), if \(c\) is even,
+\[
+\boxed{
+\Pr(4\nmid\tau(y)\mid v_q(y)=c)
+\sim
+\frac{\pi^2}{4\log X}\frac{q+1}{q}.
+}
+\]
+If \(c\) is odd, then
+\[
+\boxed{
+\Pr(4\nmid\tau(y)\mid v_q(y)=c)
+=O_{q,c}(X^{-1/2}).
+}
+\]
+When \(c\equiv3\pmod4\), the probability is exactly zero.
+Proof
+Recall that a nonsquare exit has the form
+\[
+y=p^{4b+1}v^2,\qquad p\nmid v.
+\]
+Even valuation
+Write \(c=2e\).
+
+The dominant representation is \(y=pv^2\), with the contribution from higher exponents of \(p\) bounded by \(O(\sqrt X)\).
+
+The exceptional case \(p=q\) cannot give an even \(q\)-adic valuation in this representation.
+
+Consequently,
+\[
+v_q(y)=2e\iff v_q(v)=e.
+\]
+The corresponding reciprocal-square sum is
+\[
+\begin{aligned}
+\sum_{\substack{v\text{ odd}\\v_q(v)=e}}\frac1{v^2}
+&=\frac1{q^{2e}}
+\left(1-\frac1{q^2}\right)
+\frac{\pi^2}{8}.
+\end{aligned}
+\]
+The prime number theorem, with the same truncation argument as in our earlier density theorem, gives the count
+\[
+\sim
+\frac{X}{\log X}
+\frac{\pi^2}{8q^{2e}}
+\left(1-\frac1{q^2}\right).
+\]
+Meanwhile, the number of odd integers of valuation \(2e\) is
+\[
+\sim\frac X{2q^{2e}}\left(1-\frac1q\right).
+\]
+Division yields
+\[
+\frac{\pi^2}{4\log X}
+\frac{1-q^{-2}}{1-q^{-1}}
+=
+\frac{\pi^2}{4\log X}\frac{q+1}{q}.
+\]
+The additional square exits contribute only \(O(\sqrt X)\).
+Odd valuation
+If \(v_q(y)=c\) is odd, \(y\) cannot be a square.
+
+Its unique odd prime exponent must therefore be the exponent of \(q\).
+
+Hence an exit is possible only when
+\[
+c\equiv1\pmod4
+\]
+and
+\[
+y=q^cv^2,\qquad q\nmid v.
+\]
+There are \(O_{q,c}(\sqrt X)\) such integers.
+
+If \(c\equiv3\pmod4\), the factor \(c+1\) itself is divisible by four, making an exit impossible. \(\square\)
+
+The same leading constant applies to the combined even class \(C\geq4\), by summing the corresponding reciprocal-square series. The combined odd class has only \(O_q(\sqrt X)\) possible exit endpoints.
+2.1 Arithmetic classification of the transition
+PROVED. Since \(q\) is odd,
+\[
+v_q(\tau(u)/2)=v_q(\tau(u))=B.
+\]
+Therefore
+\[
+\boxed{A\ne B\implies C=\min(A,B).}
+\]
+When \(A=B\),
+\[
+C=A+v_q\left(
+\frac{u}{q^A}+\frac{\tau(u)}{2q^A}
+\right).
+\]
+This determines all the possible cells, subject to the divisor-exponent constraints that determine \(B\).
+
+A further consequence generalizes our previous suppressed-exit lemma.
+
+PROVED — Corollary. For any fixed odd prime \(q\), the number of eligible starting positions in \([X,2X]\) whose next position is an exit with odd \(q\)-adic valuation is
+\[
+O_{q,\varepsilon}(X^{1/2+\varepsilon}).
+\]
+Proof
+Every such arrival belongs to
+\[
+\bigcup_{b\geq0}\{q^{4b+1}v^2:q\nmid v\}.
+\]
+The number of possible arrival positions is
+\[
+\ll\sqrt X\sum_{b\geq0}q^{-(4b+1)/2}
+\ll_q\sqrt X.
+\]
+Each possible arrival has at most \(O_\varepsilon(X^\varepsilon)\) immediate predecessors, since
+\[
+g(u)-u=\tau(u)/2\ll_\varepsilon X^\varepsilon.
+\]
+Multiplication proves the result. \(\square\)
+
+This also applies after any fixed number of preceding steps, with a corresponding change in the implied constant.
+
+Important limitation — OPEN. The exact static formula for an even arrival valuation is a benchmark for a uniform endpoint. It does not automatically give the true conditional probability after additionally imposing the source conditions \(A,B\). Those conditions select endpoints arithmetically.
+
+That distinction is one of the central findings below.
+3. Complete cell measurements for \(q=3\)
+In the following tables:
+- \(w\) is the percentage of all orbit-weighted transitions belonging to the cell.
+- \(h\) is the percentage of transitions within the cell that exit.
+- E denotes an even-arrival static benchmark.
+- S denotes the proved odd-arrival suppression.
+For \(q=3\), the leading E benchmark is
+\[
+\frac{\pi^2}{3\log X}.
+\]
+It equals approximately 15.694% and 11.906% in the two windows.
+All observed cells
+VERIFIED NUMERICALLY
+Cell	Type	\(w_1\)%	\(h_1\)%	\(w_2\)%	\(h_2\)%
+000	E	27.2782	16.229	27.6614	12.109
+001	S	17.4543	.0023	17.8062	.0001
+002	E	6.9711	17.450	6.7874	12.741
+003	S	2.5227	.0023	2.4399	.0001
+004	E	.8466	20.448	.8228	14.151
+010	E	4.0810	18.656	4.2763	13.961
+020	E	.1019	20.357	.1223	15.398
+100	E	26.7947	16.212	26.3160	12.104
+111	S	1.1102	.0003	1.0803	0
+112	E	.7195	20.489	.7054	14.863
+113	S	.2880	.0033	.2831	0
+114	E	.0987	23.939	.0933	15.565
+121	S	.0703	0	.0713	0
+211	S	6.8619	.0016	6.8652	0
+222	E	.2693	20.510	.2907	15.015
+223	S	.1924	0	.2008	0
+224	E	.0656	25.130	.0676	16.792
+300	E	3.6303	16.271	3.4779	12.113
+311	S	.5995	.0065	.5893	0
+322	E	.0422	21.280	.0413	13.354
+323	S	.00157	0	.00153	0
+324	E	.00006	13.253	.00002	2.857
+The final cell has only 83 and 35 weighted transitions, respectively. Its rate carries almost no statistical information.
+
+Unlisted cells had no observations in these windows. Some are structurally impossible. Others simply involve very rare prime exponents.
+3.1 The most important cells
+VERIFIED NUMERICALLY — At \(X\approx10^{12}\)
+Cell	Interpretation	Orbit weight	Exit hazard
+000	Nonmultiple stays a nonmultiple without a jump divisible by 3	27.66%	12.11%
+001	Nonmultiple lands at exact valuation one	17.81%	Practically zero
+002	Nonmultiple lands at exact valuation two	6.79%	12.74%
+010	Nonmultiple remains so with a jump divisible by 3	4.28%	13.96%
+100	Exact valuation one leaves divisibility by 3	26.32%	12.10%
+211	Exact valuation two falls to valuation one	6.87%	Zero
+The suppression of 211 reproduces the previous theorem.
+
+The more surprising result is cell 010. Its hazard exceeds both 000 and 100 substantially, despite all three sharing the same arrival valuation \(C=0\).
+
+HEURISTIC — The missing information includes the prime-power structure that caused \(3\mid\tau(u)\). Knowing the arrival residue alone discards that information.
+4. How the compensation actually works
+4.1 The exact accounting identity
+PROVED. For a collection of completed trajectories, let \(N\) be the number of eligible starts, and \(L_i\) their run lengths.
+
+Each trajectory contributes exactly one exit.
+
+Therefore
+\[
+\boxed{
+\sum_{a,b,c}w_{abc}h_{abc}
+=
+\frac{N}{\sum_{i=1}^{N}L_i}
+=
+\frac1{\overline L}.
+}
+\]
+This identity holds regardless of coalescence, residue dependence or independence.
+
+It does not prove that the right-hand side equals \(\pi^2/(4\log X)\).
+4.2 Weighting only the proved static leading constants
+Let
+\[
+H_X=\frac{\pi^2}{4\log X}.
+\]
+Our static theorem predicts the following hazard for a uniform endpoint of a prescribed valuation:
+\[
+h_c^{\rm static}\sim
+\begin{cases}
+\frac43H_X,&c\text{ even},\\
+0,&c\text{ odd}.
+\end{cases}
+\]
+Consequently, if \(W_{\rm even}\) is the orbit-weighted fraction of even arrival valuations, the static-valuation prediction becomes
+\[
+\widehat H_X=\frac43W_{\rm even}H_X.
+\]
+VERIFIED NUMERICALLY
+Quantity	\(1.25\cdot10^9\)	\(10^{12}\)
+Even arrival valuation fraction	70.8992%	70.6624%
+Static leading mixture / \(H_X\)	0.94532	0.94217
+Actual hazard / \(H_X\)	1.00128	0.97796
+Static leading mixture	11.127%	8.413%
+Actual orbit hazard	11.786%	8.733%
+Thus weighting the proved leading constants by the actual transition-cell frequencies still underpredicts the hazard.
+
+The discrepancy is approximately 0.659 and 0.320 percentage points.
+4.3 Removing finite-scale effects
+A better diagnostic is to replace asymptotic constants by the actual static exit rates measured within the same windows.
+
+VERIFIED NUMERICALLY — Static endpoint hazards for \(q=3\)
+Arrival valuation	Window I	Window II
+\(C=0\)	16.1182%	12.1216%
+\(C=1\)	.00243%	.00009%
+\(C=2\)	18.0962%	13.2065%
+\(C\geq3\), odd	.00234%	.00018%
+\(C\geq4\), even	21.0606%	14.6397%
+The distinctly higher rates at larger even valuations are consistent with the residual cofactor being smaller. The leading asymptotic suppresses those finite-scale differences.
+
+Weighting these measured static rates by the actual orbit frequencies gives:
+Quantity	Window I	Window II
+Full static endpoint mixture	11.6366%	8.6751%
+Actual orbit hazard	11.7858%	8.7330%
+Remaining discrepancy	+0.1491 pp	+0.0579 pp
+Here pp means percentage points.
+
+Much of the apparent compensation is therefore a finite-scale divisor-distribution effect.
+4.4 Which cells provide the remaining compensation?
+Define the contribution from an individual cell by
+\[
+\Delta_{abc}
+=
+w_{abc}
+\left(h_{abc}-h_c^{\rm measured\ static}\right).
+\]
+VERIFIED NUMERICALLY — Contributions in percentage points
+Cell	Window I	Window II
+010	+0.10355	+0.07866
+002	−0.04505	−0.03162
+000	+0.03025	−0.00349
+100	+0.02524	−0.00463
+112	+0.01721	+0.01168
+222	Positive	+0.00526
+Cell 010 supplies the largest positive residual in both windows.
+
+At \(10^{12}\), its positive contribution alone exceeds the net discrepancy, because other cells compensate in the opposite direction.
+
+HEURISTIC — This is evidence for structured compensation rather than an exact cancellation identity.
+
+OPEN — I cannot prove that the weighted hazard is asymptotic to \(H_X\). In fact, the refined chain below gives a reason to remain skeptical of exact compensation.
+5. Does the orbit distribution differ from the static distribution?
+Yes, in a precise sense that does not require assuming a Markov model.
+
+We can prove a discrepancy by comparing the incoming and outgoing probability flows of the static transition distribution.
+5.1 The static one-step arrival bias
+For an odd prime \(q\), define
+\[
+R_q=
+\prod_{\substack{p\text{ odd prime}\\p\ne q}}
+\left(1-\frac{p-1}{p^q-1}\right).
+\]
+This is the limiting probability that none of the other prime exponents contributes a factor \(q\) to the divisor count.
+
+Also define
+\[
+\delta_q=\frac{q(q-1)}{q^q-1}.
+\]
+PROVED. For a uniformly sampled odd multiple of \(q\),
+\[
+\Pr(q\mid\tau(u)\text{ because of }v_q(u))
+\longrightarrow\delta_q.
+\]
+Indeed,
+\[
+\Pr(v_q(u)\equiv q-1\pmod q)
+=\frac{q-1}{q^q-1},
+\]
+and conditioning on \(q\mid u\) multiplies the probability by \(q\).
+Theorem 2 — Static forward bias
+PROVED. For uniformly sampled eligible starts \(u\in[X,2X]\),
+\[
+\boxed{
+\Pr(q\mid g(u))
+\longrightarrow
+\frac1q+\frac{R_q\delta_q}{q}.
+}
+\]
+In particular, this limiting probability is strictly greater than \(1/q\).
+Proof
+First consider \(q\mid u\).
+
+The arrival is divisible by \(q\) exactly when \(q\mid\tau(u)\).
+
+The limiting contribution of these starts to the arrival probability is
+\[
+\frac1q\bigl(1-(1-\delta_q)R_q\bigr).
+\]
+Now consider \(q\nmid u\).
+
+To arrive at a multiple of \(q\), we must have \(q\nmid\tau(u)\) and
+\[
+\frac{2u}{\tau(u)}\equiv-1\pmod q.
+\]
+The ratio \(2u/\tau(u)\), restricted to these units, is asymptotically uniform on the nonzero residues.
+
+Here is a justification of that equidistribution.
+
+For a nonprincipal multiplicative character \(\chi\bmod q\), consider the bounded multiplicative function
+\[
+f(n)=\mathbf1_{\{n\text{ odd}\}}\chi(n)\overline{\chi(\tau(n))}.
+\]
+At primes \(p\ne2,q\),
+\[
+f(p)=\chi(p)\overline{\chi(2)}.
+\]
+For each fixed real \(t\), the prime number theorem in arithmetic progressions implies
+\[
+\sum_{p\leq x}
+\frac{1-\Re(f(p)p^{-it})}{p}
+\longrightarrow\infty.
+\]
+Halász's mean-value theorem therefore gives
+\[
+\sum_{n\leq x}f(n)=o(x).
+\]
+See Granville, Harper and Soundararajan, A new proof of Halász's Theorem, and its consequences.
+
+Character orthogonality now supplies uniformity of the unit ratio. The exclusion of ineligible starts changes only a density-zero set.
+
+Thus the contribution of nonmultiples of \(q\) is
+\[
+\left(1-\frac1q\right)R_q\frac1{q-1}
+=\frac{R_q}{q}.
+\]
+Adding the two contributions,
+\[
+\frac1q\bigl(1-(1-\delta_q)R_q\bigr)
++\frac{R_q}{q}
+=
+\frac1q+\frac{R_q\delta_q}{q}.
+\]
+This proves the theorem. \(\square\)
+Numerical consequences
+VERIFIED NUMERICALLY — Euler-product evaluations
+Prime	Uniform population \(1/q\)	Limiting static one-step arrival	Measured age-zero arrival at \(10^{12}\)
+3	33.3333%	40.4380%	39.4369%
+5	20.0000%	20.1269%	19.7499%
+7	14.2857%	14.2864%	14.0943%
+For \(q=3\), the formula simplifies to
+\[
+\boxed{
+\Pr(3\mid g(u))
+\longrightarrow\frac13+\frac{R_3}{13}.
+}
+\]
+This gives a rigorous explanation for the strong first-step bias towards multiples of three.
+5.2 The orbital conservation law
+PROVED — Theorem 3. Suppose a family of finite trajectories contributes a total of \(M\) transitions from \(N\) starts.
+
+For any set of states \(S\),
+\[
+\left|
+\Pr_{\rm orbit}(\text{departure}\in S)
+-
+\Pr_{\rm orbit}(\text{arrival}\in S)
+\right|
+\leq\frac NM.
+\]
+Proof
+For each trajectory,
+\[
+\sum_{i=0}^{L-1}
+\left(\mathbf1_S(u_{i+1})-\mathbf1_S(u_i)\right)
+=
+\mathbf1_S(u_L)-\mathbf1_S(u_0).
+\]
+The absolute value of the right-hand side is at most one.
+
+Sum over trajectories and divide by \(M\). \(\square\)
+
+This identity remains valid for truncated trajectories.
+
+Our previous fixed-age upper-bound argument implies that the length of a typical eligible trajectory tends to infinity in probability. Consequently, in an ensemble truncated at any diverging number of steps, the mean truncated length also diverges.
+
+Hence
+\[
+\frac NM\longrightarrow0.
+\]
+Taking \(S=\{u:q\mid u\}\), every limiting orbit-weighted transition distribution must have equal departure and arrival mass for \(S\).
+
+The static transition distribution does not have this property, by Theorem 2.
+
+Therefore:
+\[
+\boxed{
+\text{The limiting orbit-weighted cell distribution cannot equal
+the static one-step cell distribution.}
+}
+\]
+This conclusion also excludes convergence to that static distribution if the orbital distribution itself has no limit.
+
+We even obtain a quantitative separation. In total variation distance, the two distributions must differ by at least
+\[
+\boxed{\frac{R_q\delta_q}{2q}-o(1).}
+\]
+For \(q=3\), this lower bound is approximately 3.55 percentage points.
+
+OPEN — This proves that the complete transition distributions differ. It does not prove that the stationary arrival marginal itself must equal 38%, or that a limiting orbital distribution exists.
+6. The refined Euler-product chain
+We can improve the earlier two-state model by retaining the exact input valuation.
+6.1 Distribution of the divisor-count valuation
+For a fixed \(q\), let
+\[
+Z_q=\sum_{\substack{p\text{ odd}\\p\ne q}}
+v_q(v_p(u)+1).
+\]
+PROVED — Static model. Its limiting probability generating function is
+\[
+\boxed{
+G_q(z)=
+\prod_{\substack{p\text{ odd}\\p\ne q}}
+\left[
+\left(1-\frac1p\right)
+\sum_{e\geq0}\frac{z^{v_q(e+1)}}{p^e}
+\right].
+}
+\]
+This follows from the limiting independence of the individual prime valuations, with the tails controlled by the convergent sum of probabilities of nonzero contributions.
+
+Given \(A=a\),
+\[
+B=v_q(a+1)+Z_q.
+\]
+VERIFIED NUMERICALLY — Euler-product calculations
+\(q\)	\(\Pr(Z_q=0)\)	\(\Pr(Z_q=1)\)	\(\Pr(Z_q=2)\)
+3	.9236032	.0740985	.0022621
+5	.9912618	.0087342	.00000399
+7	.9990332	.0009668	.0000000048
+The contrast is substantial.
+
+A divisor count acquires a factor three from another prime power with probability about 7.64%, compared with 0.87% for five and 0.097% for seven.
+6.2 The tied-valuation kernel
+When \(A=B=a\), write
+\[
+u=q^a r,\qquad
+\tau(u)/2=q^a s,
+\]
+where \(r,s\) are units modulo \(q\).
+
+If their unit ratio is uniformly distributed, then
+\[
+\Pr(C=a\mid A=B=a)=\frac{q-2}{q-1}
+\]
+and
+\[
+\Pr(C=a+j\mid A=B=a)=q^{-j},
+\qquad j\geq1.
+\]
+PROVED — Static limiting kernel. For fixed \(a,b\), the unit-ratio uniformity required here can be obtained by the same multiplicative-character argument as in Theorem 2, using characters modulo \(q^m\) and a generating variable to select the prescribed value of \(Z_q\).
+
+More explicitly, after removing the fixed power of \(q\) from \(u\), the relevant multiplicative function at the remaining primes has prime values
+\[
+\chi(p)\overline{\chi(2)}
+\]
+for every nonprincipal character \(\chi\bmod q^m\), multiplied by the valuation-generating factor, which equals one at those primes. Halász's criterion still applies. Fourier coefficient extraction in the generating variable selects each fixed value of \(Z_q\).
+
+This proves the static tied-valuation distribution.
+
+HEURISTIC — Dynamic chain. Reapplying that kernel independently at every visited position is an additional assumption.
+
+The resulting transition matrix on \(a=0,1,\ldots\) is
+\[
+P_{ac}=\sum_b
+\Pr(Z_q=b-v_q(a+1))K(a,b,c),
+\]
+where
+\[
+K(a,b,c)=
+\begin{cases}
+\mathbf1_{\{c=\min(a,b)\}},&a\ne b,\\
+(q-2)/(q-1),&a=b=c,\\
+q^{-(c-a)},&a=b<c,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+The stationary distribution satisfies
+\[
+\pi=\pi P.
+\]
+Its stationary transition-cell weights are
+\[
+\boxed{
+W_{abc}=\pi_a\Pr(B=b\mid A=a)K(a,b,c).
+}
+\]
+6.3 Numerical stationary distribution
+I evaluated the Euler products and iterated the transition matrix using valuations through 25.
+
+VERIFIED NUMERICALLY — Model calculations
+Valuation	\(q=3\)	\(q=5\)	\(q=7\)
+0	.615923	.798977	.857137
+1	.273155	.161060	.122455
+2	.073217	.031972	.017493
+3	.025141	.006392	.002499
+4	.008376	.001278	.000357
+5	.002792	.000256	.000051
+Does this predict the 38% effect?
+Prime	Stationary prediction of divisibility	Actual Window I	Actual Window II
+3	38.4077%	38.1139%	38.1461%
+5	20.1023%	20.1594%	20.0425%
+7	14.2863%	14.3116%	14.3657%
+HEURISTIC — This is a particularly good prediction from a model with no fitted parameters.
+
+The refined chain improves on the earlier \(13/33=39.39\%\) prediction for three.
+6.4 Does the stationary mixture recover exactly \(\pi^2/4\)?
+Using Theorem 1, the ratio of the predicted stationary hazard to the unconditional leading hazard is
+\[
+\frac{\widehat H_q}{H_X}
+=
+\frac{q+1}{q}
+\sum_{c\text{ even}}\pi_c.
+\]
+VERIFIED NUMERICALLY — Model calculations
+Prime	Predicted ratio
+3	0.9314166
+5	0.9987373
+7	0.9999927
+For comparison, the previous two-state model gave
+\[
+31/33\approx0.939394.
+\]
+The more detailed chain gives an even larger deficit for three.
+
+HEURISTIC — Conclusion. The stationary valuation distribution explains the observed excess of multiples of three. It does not explain exact compensation of the exit hazard.
+
+The missing quantity is the joint correlation between the divisor structure of the source and the probability that its destination belongs to the thin exit set.
+
+The measured cell 010 residual identifies one important component of that correlation.
+7. Repeating the experiment for five and seven
+7.1 Prime five
+The E benchmark is
+\[
+\frac{6}{5}H_X,
+\]
+approximately 14.125% and 10.716% in the respective windows.
+
+VERIFIED NUMERICALLY
+Cell	Type	\(w_1\)%	\(h_1\)%	\(w_2\)%	\(h_2\)%
+000	E	57.3603	14.023	58.1101	10.362
+001	S	15.7042	.0025	15.6321	0
+002	E	3.2983	16.469	3.2750	11.801
+003	S	.6829	.0033	.6764	0
+004	E	.1374	20.839	.1330	13.845
+010	E	.6299	18.923	.6580	14.050
+020	E	.00037	17.431	.00037	12.645
+100	E	17.9608	13.764	17.2853	10.300
+111	S	.1369	0	.1259	0
+112	E	.0368	22.395	.0340	15.828
+113	S	.00718	0	.00695	0
+114	E	.00166	27.049	.00136	14.579
+121	S	.00005	0	.00012	0
+200	E	3.1132	14.840	3.1587	11.106
+211	S	.02636	0	.02847	0
+223	S	—	—	\(<.000005\)	0
+300	E	.7759	13.838	.7450	10.408
+311	S	.1266	.0005	.1283	0
+322	E	.00105	23.575	.00089	12.778
+The 223 observation in the second window consists of only one weighted transition.
+7.2 Prime seven
+The E benchmark is
+\[
+\frac87H_X,
+\]
+approximately 13.452% and 10.206%.
+
+VERIFIED NUMERICALLY
+Cell	Type	\(w_1\)%	\(h_1\)%	\(w_2\)%	\(h_2\)%
+000	E	69.7422	13.427	70.0623	9.972
+001	S	12.2380	.0041	12.2823	0
+002	E	1.7632	16.487	1.7770	11.491
+003	S	.2570	.0037	.2535	0
+004	E	.03703	20.257	.03607	14.299
+010	E	.07273	17.749	.08022	12.990
+100	E	13.8821	13.170	13.4603	9.773
+111	S	.01185	0	.01150	0
+112	E	.00224	16.407	.00216	19.140
+113	S	.00028	0	.00030	0
+114	E	.00006	54.651	.00005	0
+200	E	1.6673	14.309	1.7201	10.587
+211	S	.00130	0	.00204	0
+300	E	.3241	13.214	.3114	9.196
+311	S	.00074	0	.00084	0
+Cell 114 has only 86 and 108 weighted observations. Its large variation should not be interpreted as a stable rate.
+7.3 Do we see the predicted ratios 4, 6 and 8?
+PROVED. The static limiting ratio is
+\[
+\frac{\Pr(\text{exit}\mid q\nmid y)}
+{\Pr(\text{exit}\mid q\mid y)}
+\longrightarrow q+1.
+\]
+This follows from the previous conditional-density theorem.
+
+VERIFIED NUMERICALLY
+\(q\)	Asymptotic ratio	Static I	Orbital I	Static II	Orbital II
+3	4	3.498	3.805	3.628	4.022
+5	6	4.982	4.868	5.228	5.081
+7	8	6.383	6.414	6.812	6.816
+HEURISTIC — The hierarchy is clear. Convergence of the finite-scale ratio is slower for the larger primes.
+
+The explanation is that the dominant exits divisible by \(q\) contain \(q^2\). Their remaining cofactor has scale \(X/q^2\), so the logarithm in the prime-density approximation changes appreciably.
+
+For example, the leading contribution to the conditional divisible-by-\(q\) hazard is more accurately associated with
+\[
+\frac1{\log(X/q^2)}
+\]
+than with \(1/\log X\) at these finite scales.
+7.4 Why three remains exceptional
+Although five and seven have larger conditional hazard ratios, three creates much stronger dynamic feedback.
+
+VERIFIED NUMERICALLY — Window II
+Statistic	\(q=3\)	\(q=5\)	\(q=7\)
+Orbit arrival divisible by \(q\)	38.15%	20.04%	14.37%
+Static population	33.33%	20.00%	14.29%
+Weight of cell 211	6.865%	.0285%	.0020%
+Weight of cell 010	4.276%	.658%	.080%
+This follows the divisor ladder.
+
+For three,
+\[
+v_3(u)=2\implies3\mid\tau(u).
+\]
+For five, the first analogous forced exponent is four. For seven, it is six.
+
+Those larger exponents occur much less frequently.
+8. Extended \(\mathcal B_k\) census
+Recall the combined budget
+\[
+\mathcal B_k=
+\max\{C_k^{\rm odd},C_k^{\rm even}\},
+\]
+where the even family must reach a common highway point after all its individual first highway entrances.
+
+The previously proved criterion gives H1 whenever
+\[
+\mathcal B_k<2k+1.
+\]
+8.1 Computation and validation
+VERIFIED NUMERICALLY — I computed:
+- Every integer root from 100,000 through 200,000, inclusive.
+- 2,000 stratified roots from 1,000,000 through 1,039,999.
+- 2,000 stratified roots from 3,000,000 through 3,119,999.
+Total:
+\[
+\boxed{104001\text{ annuli}.}
+\]
+For the two larger samples, I selected one root from each successive stratum of width 20 and 60, respectively, using a fixed pseudorandom seed.
+
+I used an adaptive segmented sieve, expanding the forward computation window whenever necessary.
+
+For the backward entry enumeration, I computed maximal divisor-count bounds by enumerating nonincreasing prime-exponent vectors.
+Root range	Backward search bound
+Through 200,000	3,072
+Near \(10^6\)	6,720
+Near \(3\cdot10^6\)	10,752
+PROVED — This way of bounding the divisor count is exhaustive because an integer with a given multiset of prime exponents is minimized by assigning the largest exponents to the smallest primes in decreasing order.
+
+The optimized implementation also matched all 4,000 earlier budget ratios exactly.
+
+No forward computation was censored.
+8.2 Distribution of the combined budget ratio
+VERIFIED NUMERICALLY
+Statistic	\(10^5\)–\(2\cdot10^5\)	Near \(10^6\)	Near \(3\cdot10^6\)
+Roots tested	100,001	2,000	2,000
+Median \(\mathcal B_k/k\)	.020973	.004433	.001803
+90th percentile	.049791	.010761	.004430
+95th percentile	.062703	.013464	.005496
+99th percentile	.093525	.020325	.007625
+99.9th percentile	.137665	.028105	.010836
+Maximum	.245403	.029990	.014544
+Mean absolute \(\mathcal B_k\)	3,812.8	5,694.1	6,960.6
+Percentiles use the nearest-rank convention.
+Record cases
+\(k\)	Latest highway entry \(T_k\)	Residual \(R_k\)	Odd merger	\(\mathcal B_k\)	Ratio
+100345	24,545	80	170	24,625	.245403
+1022684	30,250	420	549	30,670	.029990
+3001959	42,885	776	586	43,661	.014544
+The same structural pattern survives across scales. The entry phase consumes most of the record budget.
+Visual comparison
+VERIFIED NUMERICALLY — Largest observed fraction of \(k\)
+100k–200k    █████████████████████████  24.54%
+Near 1M      ███                         3.00%
+Near 3M      █▌                          1.45%
+The absolute merger distances grow, while their ratios to the available annular width decrease dramatically.
+8.3 Tail counts
+VERIFIED NUMERICALLY — Number of roots with \(\mathcal B_k/k\geq r\)
+\(r\)	100,001 roots	Near \(10^6\)	Near \(3\cdot10^6\)
+.001	100,001	1,992	1,646
+.002	100,001	1,790	890
+.003	99,979	1,463	481
+.005	99,288	860	142
+.01	87,507	236	7
+.02	52,787	23	0
+.04	17,296	0	0
+.06	5,808	0	0
+.08	1,988	0	0
+.10	679	0	0
+.12	236	0	0
+.15	52	0	0
+\(1/6\)	23	0	0
+.20	3	0	0
+.25	0	0	0
+2	0	0	0
+This gives a useful correction to our earlier tail intuition.
+
+There are now 23 violations of the combined \(k/6\) deadline among the 100,001 consecutive roots. The original threshold was indeed unnecessarily restrictive.
+
+HEURISTIC — The observed maxima and the 99.9th percentiles both support decreasing normalized merger budgets.
+
+OPEN — This is not a proof of \(\mathcal B_k/k\to0\). The high-scale samples are also much smaller than the exhaustive low-scale census.
+9. Fitting the budget tail and extrapolating H1 failures
+9.1 Tail fitting
+I divided the consecutive census into five successive groups of 20,000 roots, then included the two high-scale samples.
+
+Within each group, let \(u\) be the empirical 90th percentile of \(\mathcal B_k\). I estimated the exponential mean excess by
+\[
+s=\mathbb E[\mathcal B_k-u\mid\mathcal B_k>u].
+\]
+The corresponding fitted survival function above \(u\) is
+\[
+\Pr(\mathcal B_k>d)
+\approx
+Ae^{-d/s},
+\]
+where
+\[
+A=\Pr(\mathcal B_k>u)e^{u/s}.
+\]
+VERIFIED NUMERICALLY — Fitted parameters
+Representative \(k\)	Threshold \(u\)	Exponential length \(s\)	\(A\)
+110,000	6,777	2,317	1.863
+130,000	6,974	2,460	1.702
+150,000	7,190	2,549	1.678
+170,000	7,393	2,710	1.530
+190,000	7,586	2,695	1.668
+1,020,000	11,010	4,069	1.496
+3,060,000	13,478	4,631	1.836
+9.2 Is the exponential approximation good?
+An exponential excess distribution predicts
+\[
+\Pr(\mathcal B_k>u+js\mid\mathcal B_k>u)=e^{-j}.
+\]
+VERIFIED NUMERICALLY
+Group	\(j=1\)	\(j=2\)	\(j=3\)	\(j=4\)
+Exponential prediction	.3679	.1353	.0498	.0183
+110k	.3680	.1305	.0515	.0165
+130k	.3670	.1355	.0485	.0165
+150k	.3682	.1346	.0470	.0195
+170k	.3645	.1345	.0515	.0185
+190k	.3672	.1416	.0495	.0170
+1.02M	.3600	.1350	.0550	.0200
+3.06M	.3750	.1250	.0500	.0300
+This is unusually consistent across the consecutive census.
+
+The two high-scale samples contain approximately 200 upper-decile observations each, so their most extreme comparisons have limited precision.
+9.3 Scale dependence and expected number of failures
+VERIFIED NUMERICALLY — Fit
+
+Logarithmic regression across the seven groups gives
+\[
+\boxed{
+s(k)\approx2324.34
+\left(\frac{\log k}{\log100000}\right)^{2.788}
+}
+\]
+with average fitted prefactor
+\[
+A\approx1.682.
+\]
+HEURISTIC — Baseline model
+\[
+P_k=
+1.682\exp\left[
+-\frac{2k}{2324.34}
+\left(\frac{\log100000}{\log k}\right)^{2.788}
+\right].
+\]
+Numerically summing this expression gives
+\[
+\boxed{
+\sum_{k\geq100000}P_k
+\approx1.1\cdot10^{-34}.
+}
+\]
+For a pessimistic sensitivity scenario, I doubled the characteristic length and rounded the logarithmic exponent up to three.
+Scenario	Expected failures from \(10^5\)	Expected failures beyond 200,000
+Baseline	\(1.1\cdot10^{-34}\)	\(9.5\cdot10^{-61}\)
+Doubled length, exponent 3	\(1.1\cdot10^{-15}\)	\(2.7\cdot10^{-28}\)
+I evaluated the sums numerically through \(1.5\cdot10^6\). The remaining contributions under the stated formulas are negligible at the displayed precision.
+
+Critical qualification — HEURISTIC. These figures should not be read as credible measured probabilities of an H1 counterexample.
+
+We have observed the tail over a handful of exponential lengths. The proposed H1 failure threshold near \(10^5\) lies roughly 86 characteristic lengths away.
+
+A rare arithmetic obstruction invisible to the observed distribution could dominate that extrapolation.
+
+Furthermore, once a trajectory reaches the next square, the square-free-annulus surrogate used to motivate the tail changes character.
+
+PROVED — If an actual uniform estimate
+\[
+\Pr(\mathcal B_k\geq2k)
+\ll
+\exp\left(-\frac{ck}{(\log k)^A}\right)
+\]
+were available in a suitable probability ensemble, its sum would converge.
+
+OPEN — Establishing an appropriate deterministic analogue of that bound remains the fundamental challenge.
+10. Lower-bound direction — can we prove that exits really occur?
+This is the most difficult theoretical question in this round.
+
+The cleanest place to begin is with \(t=1\).
+
+Suppose \(u\) is squarefree with exactly \(j\) prime factors.
+
+Then
+\[
+\tau(u)=2^j,
+\qquad
+g(u)=u+2^{j-1}.
+\]
+If the destination is prime, we have an immediate exit.
+
+Therefore it would suffice to prove
+\[
+\boxed{
+\sum_{j\geq2}
+\#\left\{
+p:
+\begin{array}{l}
+X\leq p-2^{j-1}\leq2X,\\
+p-2^{j-1}\text{ squarefree},\\
+\omega(p-2^{j-1})=j
+\end{array}
+\right\}
+\gg \frac X{\log X}.
+}
+\]
+The shift and the required prime-factor count depend on each other.
+
+That is exactly what makes this a diagonal counting problem.
+10.1 What existing literature provides
+I checked the following primary sources.
+- Kevin Ford's Poisson approximation of prime divisors of shifted primes provides strong approximations for the small-prime factor structure of shifted primes.
+- Heath-Brown and Li's Almost prime triples and Chen's Theorem develops almost-prime sieve constructions relevant to controlling the remaining large factors.
+- Lü, Wang and Wu's recent preprint On the Hardy–Littlewood–Chowla conjecture claims cancellation of Möbius on the shifted primes \(p+2\).
+- Lichtman's Improved bounds for the binary Chowla conjecture states a quantitative improvement for that shifted-prime cancellation problem.
+The last two are especially relevant because parity is no longer something we should automatically declare inaccessible in this setting. I checked the statements and portions of the arguments, without independently validating the full recent preprints.
+
+OPEN — Cancellation of Möbius for one specified shift does not supply the required local distribution of \(\omega(p-2^{j-1})\) at the moving value \(j\).
+
+We need considerably more information than the parity of that count.
+11. A rigorous lower bound for a four-valued relaxation
+There is nevertheless substantial progress available with the classical lower-bound sieve.
+Theorem 4 — A near-exit lower bound
+PROVED. For all sufficiently large \(X\), there exist
+\[
+\gg\frac X{\log X}
+\]
+distinct odd squarefree integers \(u\in[X,2X]\) and primes \(p>u\) such that
+\[
+4\mid\tau(u)
+\]
+and
+\[
+\boxed{
+\frac{\tau(u)/2}{p-u}
+\in\left\{\frac12,1,2,4\right\}.
+}
+\]
+In particular, for at least one of these four multipliers, the corresponding relation occurs for \(\gg X/\log X\) distinct starts.
+
+The desired result is the multiplier \(1\).
+Proof
+Let
+\[
+L=\log\log X.
+\]
+For each integer \(j\) satisfying
+\[
+|j-L|\leq\sqrt L,
+\]
+put
+\[
+h_j=2^{j-1},
+\qquad
+k=j-2.
+\]
+For sufficiently large \(X\), these shifts are positive even integers of polylogarithmic size.
+
+We seek primes \(p\) such that
+\[
+u=p-h_j=dm,
+\]
+where \(d\) consists of exactly \(k\) small distinct odd prime factors and \(m\) has only large prime factors.
+Step 1. Choose the small-prime component
+Take
+\[
+y=X^{1/1000},\qquad z=X^{1/5}.
+\]
+Let \(\mathcal D_j\) consist of squarefree odd \(d\) satisfying
+\[
+\omega(d)=k,\quad P^+(d)\leq y,\quad d\leq X^{1/25}.
+\]
+We claim
+\[
+\boxed{
+\sum_{d\in\mathcal D_j}\frac1{\varphi(d)}
+\gg\frac{\log X}{\sqrt L}.
+}
+\]
+To prove it, restrict further to primes larger than some sufficiently large fixed constant \(P_0\).
+
+Write
+\[
+S=\sum_{P_0<p\leq y}\frac1{p-1}
+=L+O_{P_0}(1).
+\]
+Consider \(k\) independent draws from these primes with probabilities proportional to \(1/(p-1)\).
+
+The probability of any repeated prime is at most
+\[
+\binom{k}{2}
+\frac{\sum_{p>P_0}(p-1)^{-2}}{S^2}.
+\]
+Since \(k/S\to1\), choosing \(P_0\) large makes this less than \(1/4\), uniformly for the indicated \(j\).
+
+The expected logarithm of the product is
+\[
+\frac{k}{S}
+\sum_{P_0<p\leq y}\frac{\log p}{p-1}
+\sim\log y
+=\frac1{1000}\log X.
+\]
+Markov's inequality shows that the probability of a product greater than \(X^{1/25}\) is less than \(1/4\) for sufficiently large \(X\).
+
+Thus a positive proportion of ordered tuples have distinct primes and satisfy the required product bound.
+
+Dividing by \(k!\),
+\[
+\sum_{d\in\mathcal D_j}\frac1{\varphi(d)}
+\gg\frac{S^k}{k!}.
+\]
+Stirling's formula, with \(k=L+O(\sqrt L)\), gives
+\[
+\frac{S^k}{k!}\asymp\frac{e^L}{\sqrt L}
+=\frac{\log X}{\sqrt L}.
+\]
+This proves the claim.
+Step 2. Sieve the remaining factor
+For each \(d\in\mathcal D_j\), consider the primes
+\[
+X+h_j\leq p\leq2X+h_j,
+\qquad
+p\equiv h_j\pmod d.
+\]
+Since \(d\) is odd,
+\[
+(h_j,d)=1.
+\]
+We sieve
+\[
+m=\frac{p-h_j}{d}
+\]
+by odd primes below \(z=X^{1/5}\).
+
+For an odd prime \(\ell\), the local density of \(\ell\mid m\) in the progression is
+\[
+g_d(\ell)=
+\begin{cases}
+1/(\ell-1),&\ell\nmid d,\\
+1/\ell,&\ell\mid d.
+\end{cases}
+\]
+This follows by comparing the progression moduli \(d\) and \(d\ell\).
+
+These densities form a uniform dimension-one sieve, and
+\[
+\prod_{3\leq\ell<z}
+(1-g_d(\ell))
+\gg\frac1{\log z}.
+\]
+Choose sieve level
+\[
+D=X^{43/100}.
+\]
+The sieve parameter is
+\[
+s=\frac{\log D}{\log z}
+=\frac{43}{20}>2.
+\]
+The dimension-one lower-bound linear sieve consequently has a positive main-term constant.
+
+It gives, after summing over \(d\),
+\[
+\gg
+\frac{X}{(\log X)^2}
+\sum_{d\in\mathcal D_j}\frac1{\varphi(d)}
+\]
+candidate primes, subject to the progression error terms.
+Step 3. Control the progression errors
+Every modulus appearing in the sieve satisfies
+\[
+dr\leq X^{1/25+43/100}=X^{47/100}.
+\]
+This lies below the Bombieri–Vinogradov range.
+
+A modulus \(m=dr\) has at most \(\tau(m)\) representations as such a product.
+
+The standard divisor-weighted consequence of Bombieri–Vinogradov therefore bounds the total error by
+\[
+O_A\left(\frac X{(\log X)^A}\right)
+\]
+for arbitrarily large fixed \(A\).
+
+For clarity, this weighted consequence follows by Cauchy–Schwarz from the unweighted Bombieri–Vinogradov estimate and
+\[
+\sum_{m\leq X^{.47}}\tau(m)^2 E(m)
+\ll X(\log X)^{O(1)},
+\]
+where \(E(m)\) is the maximum progression error. The latter follows from the elementary progression counting bound and the standard divisor second moment.
+
+The use of the varying interval endpoints is covered by the maximal version of Bombieri–Vinogradov. The shift \(h_j\) causes no coprimality obstruction because all sieve moduli are odd.
+
+Thus for each central \(j\), the number of successful pairs is
+\[
+\gg\frac{X}{\log X\sqrt L}.
+\]
+Step 4. Determine the possible divisor counts
+Every prime divisor of \(m\) is at least \(z=X^{1/5}\).
+
+Since
+\[
+dm\leq2X
+\]
+and \(d>2\), the factor \(m\) has at most four prime factors counted with multiplicity.
+
+Indeed, five such factors would give
+\[
+m\geq X,
+\]
+contradicting \(dm\leq2X\).
+
+Also \(m>1\), since \(d\leq X^{1/25}\).
+
+Discard any \(m\) divisible by a square of a prime at least \(z\). The number of discarded integers for a fixed \(j\) is at most
+\[
+\sum_{\ell\geq z,\ \ell\leq\sqrt{2X}}
+O(X/\ell^2)
+\ll X^{4/5}.
+\]
+This is negligible compared with the main term.
+
+There is no multiplicity issue here because \(d\) is uniquely determined by the factors of \(u\) below \(z\).
+
+We now have
+\[
+u=dm
+\]
+squarefree, with
+\[
+\omega(u)=j-2+r,
+\qquad r\in\{1,2,3,4\}.
+\]
+Consequently
+\[
+\begin{aligned}
+\frac{\tau(u)}2
+&=2^{j-3+r}\\
+&=2^{r-2}h_j.
+\end{aligned}
+\]
+Since \(p-u=h_j\),
+\[
+\frac{\tau(u)/2}{p-u}
+=2^{r-2}
+\in\left\{\frac12,1,2,4\right\}.
+\]
+Step 5. Sum over the central values of \(j\)
+There are \(\asymp\sqrt L\) admissible values of \(j\).
+
+Each contributes
+\[
+\gg\frac{X}{\log X\sqrt L}
+\]
+pairs.
+
+A fixed \(u\) can be counted for at most four different \(j\), because
+\[
+\omega(u)=j-2+r,\qquad 1\leq r\leq4.
+\]
+Therefore the number of distinct starts is
+\[
+\gg\frac X{\log X}.
+\]
+This proves the theorem. \(\square\)
+11.1 Exactly where the argument stops
+The four possibilities are:
+Number of remaining large prime factors \(r\)	Actual jump	Prime destination?
+1	\(h_j/2\)	Not guaranteed
+2	\(h_j\)	Yes
+3	\(2h_j\)	Not guaranteed
+4	\(4h_j\)	Not guaranteed
+OPEN — The lower-bound sieve counts their union. It does not give a lower bound specifically for the \(r=2\) component.
+
+I cannot use the pigeonhole principle to choose the required component.
+
+Nor can I interpret the other three possibilities as guaranteed exits within a few more steps. Doing that would require additional control of the next divisor counts.
+
+Therefore this is a genuine relaxation at the correct counting scale, but it does not prove
+\[
+\#\{u\in[X,2X]:L(u)\leq t\}
+\gg_t X/\log X.
+\]
+12. The next precise analytic target
+The preceding construction reduces a sufficient lower-bound problem to a specific weighted prime–semiprime correlation.
+
+Let
+\[
+\mathcal J_X=
+\{j:|j-\log\log X|\leq\sqrt{\log\log X}\}.
+\]
+Consider
+\[
+\mathcal S(X)=
+\sum_{j\in\mathcal J_X}
+\sum_{d\in\mathcal D_j}
+\sum_{\substack{X<drs\leq2X\\
+X^{1/5}\leq r<s\\
+r,s\text{ prime}}}
+\mathbf1_{\mathbb P}(drs+2^{j-1}).
+\]
+PROVED — Conditional reduction.
+
+If
+\[
+\boxed{\mathcal S(X)\gg X/\log X,}
+\]
+then
+\[
+\boxed{
+\#\{u\in[X,2X]:L(u)=1\}
+\gg X/\log X.
+}
+\]
+Indeed, \(u=drs\) has exactly \(j\) distinct prime factors. Therefore
+\[
+g(u)=u+2^{j-1}
+\]
+is prime.
+
+The small-prime component \(d\) and the two large factors are uniquely determined, so there is no substantial multiplicity loss.
+
+HEURISTIC — This is the formulation I would now present to a sieve specialist. The averaging over the many possible \(d\)'s is the extra structure that might allow a stronger result than a fixed-shift semiprime problem.
+
+The natural approaches to investigate are:
+- A weighted switching argument in the style of Chen.
+- A bilinear decomposition exploiting the average over \(d\).
+- A local limit theorem for the exact number of prime factors of shifted primes, uniform for these polylogarithmic shifts.
+- Whether recent shifted-prime cancellation techniques extend to weights selecting two large prime factors after a prescribed smooth component.
+None of these extensions has been established here.
+13. What is new in this round?
+Result	Assessment
+Divisor exponent ladder and prime-power Euler products	Established arithmetic tools
+Square-annular and gap-race framework	Existing Li paper
+Finite frontier verification framework	Existing certificates paper and MARKUS repository
+Exact-valuation static hazard theorem	Derived here
+Static forward-bias formula	Derived here
+Conservation-of-flow obstruction to equality of the cell distributions	Derived here
+Complete \(3,5,7\) transition-cell measurements	Computed here
+Refined Euler-chain stationary predictions	Computed here
+Extended 104,001-annulus budget census	Computed here
+Four-valued lower-bound sieve relaxation	Derived here using classical sieve machinery
+Exact one-step lower bound	OPEN
+I checked primary literature relevant to the analytic arguments. I have not established worldwide priority for these formulations or independently audited every recent preprint proof.
+Final assessment
+The strongest new theoretical conclusion is that the orbit cannot sample the static transition distribution.
+
+We have a precise reason:
+\[
+\boxed{
+\Pr_{\rm static}(q\mid g(u))
+-
+\Pr_{\rm static}(q\mid u)
+=
+\frac{R_q\delta_q}{q}+o(1)>0.
+}
+\]
+Long orbit samples must conserve the corresponding flow, up to their endpoints.
+
+The unexpectedly flat exit hazard therefore coexists with a demonstrably biased transition distribution. That makes the compensation problem mathematically substantive.
+
+For H1, the numerical situation is stronger than before:
+\[
+\boxed{
+\max_{100000\leq k\leq200000}
+\frac{\mathcal B_k}{k}
+=0.2454033584\ldots
+}
+\]
+with observed maxima decreasing to approximately 0.030 and 0.0145 in the two larger samples.
+
+For the analytic lower-bound direction, the exact remaining obstacle is now unusually concrete:
+\[
+\boxed{
+\text{Force exactly two large prime factors after the prescribed small-prime component.}
+}
+\]
+The lower-bound sieve already reaches the desired \(X/\log X\) order for the four possible remaining multiplicities. Selecting the correct one is the unresolved step.

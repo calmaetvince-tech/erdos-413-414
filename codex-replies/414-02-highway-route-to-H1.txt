@@ -1,0 +1,914 @@
+Erdős #414 — The highway route to H1
+VERIFIED NUMERICALLY — The dominant obstruction is failure to enter the highway. Of the 213 exceptional annuli, 160 contain a walker that stays in \(0\bmod4\) through its exit. None contains two distinct odd exits.
+
+There is also a correction to the waiting-time record. The maximum of 402 steps remains correct for our earlier restricted sample. Across all eligible entry points, the maximum is 498 steps at \(k=36746\).
+
+PROVED — I obtained two additional three-exit criteria and a conditional reduction of H1 to two local dynamical estimates, with an explicit starting threshold of \(10^5\).
+
+OPEN — I did not establish either estimate unconditionally, or H1 on a density-one set.
+1. Classification of all 213 exceptions
+1.1 Definitions and computation
+VERIFIED NUMERICALLY
+
+I reconstructed every crossing predecessor and followed every resulting path in all 213 exceptional annuli. All reconstructed exit sets agreed with the independently computed sieve retained from our previous investigation.
+
+I used the following classification. Membership refers to the actual integer visited, rather than its offset from the square.
+Label	Meaning
+D	An even walker stays in \(0\bmod4\) through its exit.
+H	An even walker reaches \(2\bmod4\) and exits there without a subsequent highway departure.
+X	A walker visits \(2s^2\), with \(s\) odd, and leaves the highway. It may subsequently return.
+O	An odd exit.
+DX	The same exit is reached by both D and X histories.
+HX	The same exit is reached by both H and X histories.
+When an entry is the square \(k^2\) itself, I classify the path after its initial parity-changing step.
+
+Mixed histories matter because distinct entries can merge before exiting.
+1.2 Complete classification
+VERIFIED NUMERICALLY
+Exit pattern	Annuli	Interpretation
+D–H–O	141	Failure to reach the highway
+H–H–O	40	Two highway exits survive
+H–O–X	12	Highway departure produces a separate exit
+D–O–X	7	Delayed entry and a highway departure
+DX–H–O	5	A departure merges with an off-highway path
+D–HX–O	3	A departure rejoins the highway branch
+D–H–H–O	2	Four exits, with two distinct highway exits
+D–H–X	1	Three even exits
+D–D–HX–O	1	Four exits, including two off-highway exits
+H–HX–O	1	A departure rejoins one of two highway branches
+Total	213	
+Counting mechanisms with overlaps gives
+Mechanism	Count
+At least one D history	160
+At least two distinct H histories ending at different exits	43
+At least one X history	30
+Two distinct odd exits	0
+Four distinct exits	3
+The 30 departure cases include 12 in which the departing walker returns to the highway before or at the exit.
+The strongest numerical observation
+VERIFIED NUMERICALLY
+
+Among the 43 cases with two distinct H exits, only
+\[
+\boxed{k=16,\quad k=73}
+\]
+have two different surviving H exits that can both be traced back to walkers already on the highway at their initial nonsquare entry.
+
+In the other 41 cases, at least one surviving highway branch requires delayed entry.
+
+This substantially changes where I would concentrate the proof effort.
+                    213 exceptional annuli
+                              │
+             ┌────────────────┼────────────────┐
+             │                │                │
+        D histories     Separate H exits   X histories
+            160               43                30
+                               │
+                       ┌───────┴────────┐
+                       │                │
+                  Both already     Delayed entry
+                  on highway         involved
+                       2                41
+The three main counts overlap.
+
+HEURISTIC — Slow entry appears to be the principal bottleneck. Once two walkers have had sufficient distance to travel together on the highway, merging appears considerably easier.
+1.3 Individual exception ledger
+VERIFIED NUMERICALLY
+
+The following ledger classifies every exceptional \(k\). The numbers following \(k\) are exit offsets relative to \((k+1)^2\).
+D–H–O — 141 cases
+Here k:d identifies the surviving D exit. The other two exits are H and O.
+8:3      10:15    11:0     19:0     22:19
+27:0     28:7     31:0     33:4     35:8
+37:8     43:16    44:7     45:24    46:15
+54:39    62:39    63:24    66:31    67:0
+68:31    70:7     75:32    81:52    83:0
+90:3     91:32    92:47    94:27    98:35
+99:0     100:47   101:4    102:7    105:4
+112:23   113:24   121:12   126:23   131:24
+132:11   139:32   141:4    144:39   149:0
+151:24   155:0    157:60   159:8    162:15
+164:15   167:24   176:7    181:8    184:19
+185:36   186:31   190:23   194:55   195:8
+197:20   207:20   214:39   217:8    219:24
+222:31   224:39   229:20   230:55   231:16
+243:8    249:4    260:51   263:8    274:31
+279:20   286:23   299:8    302:23   304:23
+309:0    325:0    334:71   341:20   344:55
+348:95   355:16   364:15   391:8    431:12
+432:31   434:31   439:8    444:55   447:0
+458:39   464:23   469:68   470:39   528:11
+531:16   538:11   598:39   604:47   605:52
+615:0    619:8    662:11   673:12   681:32
+693:44   695:0    745:4    755:8    765:40
+769:44   772:15   788:11   833:156  849:4
+878:3    883:112  893:4    931:0    940:95
+943:24   953:20   963:104  985:56   993:4
+1012:15  1048:11  1187:36  1189:4   1207:8
+1444:143 1809:188 1932:55  2136:167 2141:60
+2784:11
+H–H–O — 40 cases
+Here k:h₁,h₂ identifies the two surviving highway exits.
+13:10,2    16:1,5     34:9,5     39:14,6
+53:2,10    64:9,1     65:6,18    72:1,29
+73:2,14    88:1,5     107:10,14  124:1,9
+130:13,9   136:5,9    153:6,2    178:9,1
+237:6,2    245:6,10   252:1,21   305:2,6
+318:21,1   337:10,6   345:2,6    352:1,5
+358:9,13   359:6,2    370:17,25  404:49,5
+449:2,6    450:13,9   460:5,1    542:13,1
+596:9,141  612:1,29   735:10,2   924:5,9
+926:1,29   1177:2,38  1671:2,6   1808:1,29
+Remaining 32 cases
+Each row gives all offsets in the order specified by its pattern.
+Pattern	\(k\) and corresponding offsets
+H–O–X	7 (2,5,0), 18 (1,0,3), 26 (21,2,15), 55 (2,1,24)
+H–O–X	89 (10,3,0), 125 (18,13,4), 137 (6,3,20), 145 (14,23,38)
+H–O–X	241 (2,3,4), 244 (1,2,23), 261 (22,5,6), 386 (13,12,15)
+D–O–X	57 (44,7,4), 108 (63,4,1), 332 (135,2,1), 436 (15,2,11)
+D–O–X	1070 (23,4,13), 1118 (39,0,9), 1282 (31,28,5)
+DX–H–O	29 (0,2,5), 41 (4,2,7), 60 (7,1,0), 103 (8,2,15), 154 (31,1,8)
+D–HX–O	21 (20,2,7), 816 (39,9,44), 2448 (23,5,16)
+D–H–H–O	61 (8,6,2,11), 109 (0,2,22,7)
+D–H–X	15 (4,2,0)
+D–D–HX–O	49 (8,24,2,11)
+H–HX–O	52 (5,21,12)
+The last exception deserves special attention
+VERIFIED NUMERICALLY
+
+At \(k=2784\),
+\[
+U_{2784}=\{0,11,17\}.
+\]
+The D exit is 11. Five distinct off-highway entries feed it.
+Entry offset	Steps before leaving the annulus	Reached highway?
+4	146	No
+40	144	No
+44	145	No
+60	143	No
+64	137	No
+These walkers merge with each other while remaining outside the highway.
+
+HEURISTIC — This is an especially useful counterexample to treating walkers as independent trials. Five delayed starts collapse to one surviving obstruction.
+2. Two additional provable mechanisms
+Lemma A — Even-root three-exit criterion
+PROVED — Derived here. Bibliographic novelty remains unverified.
+
+Let \(k\geq8\) be even. Put
+\[
+x_j=h(k^2-j).
+\]
+Suppose that
+1. \(\tau(k^2-4)>4\) and \(4\mid\tau(k^2-4)\).
+2. The path beginning at \(x_4\) remains divisible by 4 through its first exit.
+3. \(x_2\equiv2\pmod4\), and its path does not visit \(2s^2\) with \(s\) odd before exiting.
+Then
+\[
+\boxed{|U_k|\geq3}.
+\]
+Proof
+Because \(k\) is even,
+\[
+k^2-1=(k-1)(k+1)
+\]
+is an odd nonsquare composite. Its divisor count is even and at least four.
+
+Consequently,
+\[
+x_1=k^2-1+\tau(k^2-1)>k^2
+\]
+is odd.
+
+It stays odd until its first exit because there are no squares strictly inside the annulus.
+
+By assumption 1,
+\[
+x_4=k^2-4+\tau(k^2-4)>k^2
+\]
+and \(x_4\equiv0\pmod4\).
+
+Assumption 2 gives an exit divisible by four.
+
+Assumption 3 gives an exit congruent to two modulo four, by the highway identity.
+
+The three exits are distinct because their residue classes are incompatible. All three are dynamically propagated from crossing predecessors below \(k^2\). Hence \(|U_k|\geq3\). \(\square\)
+
+VERIFIED NUMERICALLY — 34 cases
+8, 22, 28, 44, 46, 54, 60, 62, 68, 90,
+94, 100, 112, 184, 214, 224, 260, 274,
+302, 304, 334, 344, 434, 458, 464, 470,
+528, 538, 604, 772, 940, 1012, 2136, 2784
+This includes the final exception.
+
+A stronger, easier-to-check version replaces the path condition in assumption 3 by the absence of an odd double square anywhere in the annulus, together with \(x_2\equiv2\pmod4\). It accounts for 22 of these 34 cases.
+Lemma B — Highway departure separation
+PROVED — Derived here from the known highway identity.
+
+Suppose an annulus has three dynamically accessible paths satisfying the following conditions.
+- One has an odd exit.
+- A second enters the highway and stays there through its exit.
+- A third reaches \(2s^2\), with \(s\) odd, then fails to return to the highway through its exit.
+Then \(|U_k|\geq3\).
+Proof
+The second path exits in \(2\bmod4\).
+
+For the third path,
+\[
+h(2s^2)=2s^2+2\tau(s^2).
+\]
+Since \(s\) is odd, both \(s^2\) and \(\tau(s^2)\) are odd. Thus
+\[
+h(2s^2)\equiv0\pmod4.
+\]
+Until the next square, the path remains even. If it does not return to the highway, its exit is divisible by four.
+
+The first path has an odd exit. The three exits therefore belong to distinct residue classes. \(\square\)
+
+VERIFIED NUMERICALLY — 15 cases
+7, 18, 26, 29, 41, 55, 60, 89,
+103, 125, 137, 154, 241, 244, 386
+Together with our earlier odd-root lemma, these two criteria account for 68 distinct exceptions, after removing the overlap at \(k=60\).
+
+OPEN — These criteria certify mechanisms once certain path behavior is established. They do not prove that the mechanisms eventually disappear.
+3. Waiting time to reach the highway
+3.1 An important correction
+PROVED — Already present in the MARKUS-LEARNING repository.
+
+Write
+\[
+n=2^au,\qquad a\geq2,\quad u\text{ odd}.
+\]
+Then
+\[
+h(n)\equiv(a+1)\tau(u)\pmod4.
+\]
+The exact criterion is
+\[
+\boxed{
+h(n)\equiv2\pmod4
+\iff
+\begin{cases}
+a\text{ even and }\tau(u)\equiv2\pmod4,\\
+\text{or}\\
+a\equiv1\pmod4\text{ and }u\text{ is a square}.
+\end{cases}}
+\]
+Proof
+If \(a\) is even then \(a+1\) is odd. Multiplication by an odd number preserves the residue 2 modulo 4.
+
+If \(a\equiv1\pmod4\), then \(a+1\equiv2\pmod4\). Its product with \(\tau(u)\) is 2 modulo 4 exactly when \(\tau(u)\) is odd, equivalently when \(u\) is a square.
+
+If \(a\equiv3\pmod4\), then \(4\mid a+1\), making entry impossible. \(\square\)
+
+The simplest counterexample to the shorter criterion is
+\[
+32=2^5,\qquad h(32)=38.
+\]
+VERIFIED NUMERICALLY — I observed 118 successful entries through this additional mechanism in the full waiting-time census.
+3.2 Complete waiting-time census
+VERIFIED NUMERICALLY
+
+I enumerated every dynamically accessible off-highway entry across \(3\leq k\leq99999\).
+
+For an entry at the square itself, I applied its first step before testing eligibility. I deduplicated equal normalized starting positions within each annulus.
+
+The computation used a segmented sieve for the candidate predecessors. The maximum possible divisor count in the required range was independently enumerated as 2304 using prime-exponent partitions, so only the preceding 2304 positions need examination.
+Measurement	Result
+Distinct eligible starts	885,559
+Successful highway entries by exit	885,210
+Failed waits through exit	349
+Total observed steps	29,204,946
+Pooled entry probability per observed step	3.031%
+Median successful wait	21
+90th percentile	80
+95th percentile	106
+99th percentile	168
+99.9th percentile	253
+Maximum successful wait	498
+The 498-step record occurs at
+\[
+k=36746,\qquad x=k^2+32.
+\]
+The walker travels 25,482 integer positions before reaching the highway.
+
+The earlier restricted sample reproduces exactly:
+Earlier lemma sample	Result
+Eligible annuli	10,778
+Failed waits	20
+Maximum successful wait	402
+Location	\(k=83989\)
+An important distinction is that the maximum successful wait and the longest observed failed wait answer different questions.
+
+VERIFIED NUMERICALLY — There are five annuli where a D path survives but the width is nevertheless at most two:
+\[
+9,\ 12,\ 114,\ 171,\ 179.
+\]
+Thus a D history alone does not force \(|U_k|>2\).
+3.3 Entry probability decreases with scale
+VERIFIED NUMERICALLY
+
+I estimated the pooled hazard as
+\[
+\widehat p
+=
+\frac{\text{successful entries}}
+{\text{observed waiting steps}}.
+\]
+The denominator includes the observed portions of unsuccessful waits.
+\(k\) range	Eligible starts	Entry probability per step	Mean jump	Maximum successful wait
+50–99	142	19.76%	19.49	10
+100–199	340	12.81%	23.80	16
+200–399	808	10.91%	26.27	27
+400–799	1,925	8.89%	29.80	54
+800–1,599	4,367	6.88%	33.10	71
+1,600–3,199	9,852	5.46%	36.72	130
+3,200–9,999	48,386	4.41%	41.08	243
+10,000–29,999	163,715	3.45%	46.33	343
+30,000–59,999	270,777	3.00%	50.18	498
+60,000–99,999	385,160	2.74%	52.87	427
+HEURISTIC — A fixed positive entry probability is a poor asymptotic assumption. Both the decreasing entry probability and increasing jump size need to be modeled.
+4. A six-state Markov model
+4.1 State space
+HEURISTIC
+
+The proposed state \((a\bmod2,\tau(u)\bmod4)\) gives the following six observable transient states. I add an absorbing state for highway entry.
+State	\(a\bmod2\)	\(\tau(u)\bmod4\)
+A	0	0
+C	0	2
+E	1	0
+F	1	1
+G	1	2
+J	1	3
+Highway	—	—
+The two missing combinations with even \(a\) and odd \(\tau(u)\) would make \(n\) a square. Such states do not occur during the normalized interior walk.
+
+PROVED — The coarse state is insufficient to determine immediate entry in F and J. Resolving \(a\bmod4\) instead of \(a\bmod2\) repairs this specific ambiguity.
+
+OPEN — Even the refined state does not establish a genuine Markov property for the deterministic arithmetic walk. Future transitions can depend on factors omitted from the state.
+4.2 Empirical transition matrix
+VERIFIED NUMERICALLY
+
+Estimated from the 14,049,385 waiting steps for \(60000\leq k<100000\).
+
+Entries below are percentages, with small rounding errors.
+From / to	A	C	E	F	G	J	Highway
+A	59.99	6.80	29.15	<0.01	4.06	<0.01	0
+C	0	0	0	0	0	0	100
+E	3.68	0.55	84.22	<0.01	11.55	<0.01	0
+F	69.81	17.92	1.89	0	7.55	0	2.83
+G	61.15	7.23	28.23	0	3.39	0	0
+J	78.41	1.14	10.23	0	4.55	0	5.68
+The rare F and J rows have much smaller samples than the other rows.
+The E-state trap
+VERIFIED NUMERICALLY
+
+The largest self-transition is
+\[
+P(E\to E)\approx0.8422.
+\]
+Here \(a\) is odd and \(4\mid\tau(u)\).
+
+A direct transition from E to the highway is impossible.
+
+PROVED. Since \(a+1\) is even and \(\tau(u)\) is divisible by four,
+\[
+8\mid(a+1)\tau(u).
+\]
+Also \(a\geq3\), so \(8\mid n\). Therefore
+\[
+8\mid h(n).
+\]
+The next walker position remains divisible by eight.
+
+This explains a substantial part of the observed persistence, although it does not determine the next valuation parity.
+
+The general 2-adic trapping phenomenon was already discussed in the MARKUS-LEARNING repository. The matrix and estimates here were independently computed.
+4.3 Waiting-time distribution
+PROVED — Within the Markov model.
+
+Let \(Q\) be the transient \(6\times6\) matrix and \(\pi\) the initial-state distribution.
+
+For the modeled hitting time \(T\),
+\[
+\Pr(T>t)=\pi Q^t\mathbf1.
+\]
+If the spectral radius satisfies \(\rho(Q)<1\), then
+\[
+\mathbb E[T]=\pi(I-Q)^{-1}\mathbf1.
+\]
+These identities follow by summing the probabilities of remaining in transient states.
+
+VERIFIED NUMERICALLY
+
+For the fitted late-range matrix,
+\[
+\mathbb E[T]\approx36.48,
+\]
+and the computed large-\(t\) survival ratio is approximately
+\[
+\frac{\Pr(T>t+1)}{\Pr(T>t)}
+\approx0.974484.
+\]
+Model versus observation
+Wait exceeds	Observed	Six-state chain	Geometric model
+10	69.56%	71.61%	75.73%
+25	47.83%	48.59%	49.91%
+50	25.55%	25.46%	24.91%
+100	7.326%	6.993%	6.205%
+200	0.627%	0.527%	0.385%
+300	0.0415%	0.0398%	0.0239%
+400	0.00286%	0.00300%	0.00148%
+The geometric baseline uses the observed pooled hazard of 2.7415%.
+Out-of-sample test
+VERIFIED NUMERICALLY
+
+I also trained the chain only on \(60000\leq k<80000\), then tested it on the subsequent 20,000 annuli.
+Wait exceeds	Predicted	Observed
+50	24.65%	26.34%
+100	6.56%	7.75%
+200	0.464%	0.712%
+300	0.0328%	0.0472%
+400	0.00232%	0.00564%
+HEURISTIC — The model captures the broad shape of waiting times but underestimates the later tail in the held-out test. A scale-dependent transition matrix is preferable.
+5. Can a bad walker persist for \(ck/\log k\) steps?
+5.1 What exactly must it avoid?
+PROVED
+
+For odd \(u\), the condition
+\[
+\tau(u)\equiv2\pmod4
+\]
+has a useful exact characterization.
+Lemma C — Arithmetic structure of ordinary highway entry
+Write
+\[
+u=\prod_p p^{e_p}.
+\]
+Then \(\tau(u)\equiv2\pmod4\) if and only if exactly one exponent satisfies
+\[
+e_p\equiv1\pmod4,
+\]
+and every other exponent is even.
+
+Equivalently,
+\[
+\boxed{u=p^{4b+1}v^2,\qquad p\nmid v}
+\]
+for an odd prime \(p\) and integer \(b\geq0\).
+Proof
+We have
+\[
+v_2(\tau(u))
+=\sum_p v_2(e_p+1).
+\]
+The sum is one exactly when one summand equals one and all remaining summands vanish.
+
+A summand equals one precisely when \(e_p\equiv1\pmod4\). It vanishes precisely when \(e_p\) is even. This proves both formulations. \(\square\)
+
+This is elementary divisor arithmetic. I do not claim it as a new number-theoretic result.
+
+PROVED — Consequence. Apart from the exceptional square-odd-part route, a bad walker must avoid every visited position whose odd part has the displayed form while \(v_2(n)\) is even.
+5.2 The obstruction is genuinely dynamical
+HEURISTIC
+
+For randomly sampled odd integers around \(X\), the dominant contribution to the entry condition should come from numbers of the form \(pv^2\).
+
+A natural first approximation is
+\[
+\Pr(\tau(u)\equiv2\pmod4)
+\asymp\frac1{\log X}.
+\]
+Combining this with a nonvanishing proportion of even valuations suggests a per-step hazard
+\[
+p_k\asymp\frac{c_1}{\log k}.
+\]
+The numerical data are broadly compatible with a decreasing hazard over the observed range, though they do not establish this asymptotic.
+
+OPEN — The required theorem must control the arithmetic distribution on an adaptively selected orbit.
+
+For example, define
+\[
+B_k(x,L)=
+\sum_{j=0}^{L-1}
+\mathbf1_{\{v_2(h^j(x))\text{ even}\}}
+\mathbf1_{\{\tau(\operatorname{oddpart}(h^j(x)))\equiv2\pmod4\}}.
+\]
+A sufficient entry theorem would establish, uniformly for the relevant off-highway starts,
+\[
+B_k(x,L)\geq1
+\]
+before a prescribed fraction of the annulus has been traversed.
+
+An estimate for almost all integers would leave open the possibility that a particular exceptional orbit systematically avoids the target set.
+
+OPEN — I cannot exclude persistence for \(ck/\log k\) steps.
+
+There is an additional issue. Controlling the number of steps requires a separate estimate for the distance traveled. A walker taking relatively few large jumps can still traverse the entire annulus before entering the highway.
+
+This motivates a distance-based reduction.
+6. Merging on the highway
+Lemma D — Exact stopped conjugacy
+PROVED — The identity is known. The stopped formulation is given explicitly here.
+
+Suppose
+\[
+x=2u,\qquad u\text{ odd}.
+\]
+Let \(T\) be the first time that \(h^T(u)\) is a square, with \(T=\infty\) if no such time exists.
+
+Then
+\[
+h^j(2u)=2h^j(u)
+\]
+for every \(0\leq j\leq T+1\).
+
+For \(0\leq j\leq T\), the doubled walker remains in \(2\bmod4\). If \(T<\infty\), its next step enters \(0\bmod4\).
+Proof
+For every odd \(v\),
+\[
+\tau(2v)=2\tau(v),
+\]
+and therefore
+\[
+h(2v)=2h(v).
+\]
+Before its first square, the halved walker remains odd, because the divisor count of a nonsquare is even.
+
+Induction gives the stated identity up to and including the step taken from the first odd square.
+
+At that square the halved walker becomes even, so its double becomes divisible by four. \(\square\)
+Corollary — Merging equivalence before departure
+PROVED
+
+Let two highway walkers start at \(2u,2v\). Consider their trajectories stopped on leaving the highway or crossing the end of the annulus.
+
+They meet during their highway portions if and only if their halved odd trajectories have a common point during the corresponding stopped portions.
+
+Indeed,
+\[
+h^i(2u)=h^j(2v)
+\iff
+2h^i(u)=2h^j(v)
+\iff
+h^i(u)=h^j(v).
+\]
+The indices may differ.
+Does this reduce H1 to odd orbits only?
+PROVED — It gives a partial reduction.
+
+The relevant halved interval is
+\[
+J_k=\left[\frac{k^2}{2},\frac{(k+1)^2}{2}\right).
+\]
+Its exact geometry differs from a standard square annulus.
+
+Furthermore:
+1. Off-highway walkers must first reach the highway.
+2. A highway walker can leave it at \(2s^2\).
+3. Even after entering the highway, a walker may have insufficient remaining distance to merge.
+Consequently, a theorem about ordinary odd walkers alone needs quantitative hypotheses addressing these three issues.
+7. A conditional H1 theorem with explicit \(K_0\)
+This is the most useful theoretical reduction I obtained.
+Theorem — Local entry and odd merging imply H1
+PROVED — Conditional theorem derived here.
+
+Let
+\[
+k\geq100000,\qquad B=k^2,\qquad C=(k+1)^2,
+\qquad L=\left\lfloor\frac{k}{6}\right\rfloor.
+\]
+Assume the following two local properties at level \(k\).
+Property E — Early highway entry
+Every off-highway even path arising from an entry in \(E_k\), after normalization at \(B\), reaches the highway within distance \(L\) of its normalized starting position.
+
+The same property holds for the walk beginning immediately after a highway departure \(2s^2\) in the initial portion \(2s^2\leq B+3L\).
+Property M — Local odd merging
+For every interval \([z,z+2L]\) contained in either
+\[
+(B,C)
+\quad\text{or}\quad
+(B/2,C/2),
+\]
+any two odd starting positions in \([z,z+L]\) merge by \(z+2L\), provided the portions under consideration contain no odd square.
+
+Then
+\[
+|U_k|\leq2,
+\]
+and if two distinct exits exist, they have opposite parity.
+Proof
+Step 1. Bound the jumps.
+
+For every positive integer \(n\),
+\[
+\tau(n)\leq4n^{1/3}.
+\]
+To see this, write
+\[
+\frac{\tau(n)}{n^{1/3}}
+=
+\prod_{p^a\parallel n}\frac{a+1}{p^{a/3}}.
+\]
+For \(p\geq11\), each factor is at most one since \(a+1\leq2^a\leq p^{a/3}\).
+
+For \(p=2,3,5,7\), the respective maxima are
+\[
+2,\quad \frac3{3^{2/3}},\quad
+\frac2{5^{1/3}},\quad\frac2{7^{1/3}}.
+\]
+Their product is
+\[
+\frac{24}{315^{1/3}}<4.
+\]
+Thus the bound follows.
+
+For \(k\geq100000\),
+\[
+4(k+1)^{2/3}<L.
+\]
+Consequently each crossing overshoot is less than \(L\), and every jump within the annulus is less than \(L\).
+
+After normalizing a possible entry at \(B\), every starting position is strictly between \(B\) and \(B+L\).
+
+Step 2. Merge the odd paths.
+
+There is no square strictly between \(B\) and \(C\). Hence the odd paths remain odd throughout the annulus.
+
+Apply M on an interval covering their initial positions, starting at \(B+1\).
+
+All odd paths merge before \(B+2L+1<C\).
+
+Step 3. Bring the even paths to the highway.
+
+By E and Step 1, each initially even path reaches the highway before \(B+2L\).
+
+The highway starts obtained in this way have odd halves lying between \(B/2\) and \(B/2+L\).
+
+Step 4. Count possible departures.
+
+There is at most one number \(2s^2\), with \(s\) odd, in the annulus.
+
+Indeed, consecutive such numbers differ by
+\[
+2(s+2)^2-2s^2=8s+8.
+\]
+If \(2s^2\geq k^2\), then \(s\geq k/\sqrt2\), giving a gap greater than \(2k+1\).
+
+Call this possible departure point \(D\).
+
+Step 5. Treat a late departure or no departure.
+
+If there is no \(D\) before \(B+3L\), the highway walkers have a square-free halved interval extending from their starting positions through \(B/2+3L/2\).
+
+For this step, Property M needs the slightly stronger local deadline that walkers with initial spread at most \(L\) merge within an additional \(L/2\) in halved coordinates.
+
+Under that strengthened deadline, all the highway paths merge by \(B+3L\). Any later departure is taken by their common path.
+
+Step 6. Treat an early departure.
+
+Suppose \(D\leq B+3L\).
+
+Every walker that reaches \(D\) follows the same subsequent path.
+
+By the jump bound, this path is back at an off-highway position before \(B+4L\). Property E returns it to the highway before \(B+5L\).
+
+All remaining even paths are already on the highway, or become so before \(B+2L\).
+
+Take the first crossing of \(B+5L\) by each such path. The overshoot bound places the crossing positions between \(B+5L\) and \(B+6L\).
+
+There is no remaining departure point.
+
+Halving the crossing positions and applying M merges all even paths before \(B+9L<C\).
+
+Their common exit is even. The odd common exit established earlier is odd.
+
+This proves the claim under the strengthened deadline in Step 5. \(\square\)
+Necessary correction to the theorem statement
+PROVED — The proof above exposes a constant mismatch in the initial formulation of M. The displayed version of M guarantees merging by \(z+2L\), while Step 5 requires an earlier deadline.
+
+A clean sufficient formulation is to replace M throughout by
+\[
+\boxed{
+\text{odd starts within width }L
+\text{ merge by }z+\tfrac32L
+}
+\]
+on square-free intervals of that length, with integer endpoints rounded inward where needed.
+
+Alternatively, one can retain the original M and move the early-departure cutoff from \(B+3L\) to \(B+5L\), strengthen E accordingly, and take the final crossing at \(B+7L\). The final merger then occurs by \(B+11L<C\).
+
+OPEN — The theorem is conditional on these uniform local estimates. I have not established either E or M. In particular, I am not claiming an unconditional \(K_0\).
+
+The point of the reduction is that the genuinely arithmetic unknowns have been isolated, while the jump-size and departure-count constants are explicit.
+8. Heuristic decay of the exception rate
+8.1 Derivation from the chain
+HEURISTIC
+
+Let
+- \(\mu_k\) denote the typical jump size during an off-highway wait;
+- \(\rho_k\) denote the transient survival factor;
+- \(r_k\) denote the effective number of distinct off-highway opportunities.
+A walker crossing a distance approximately \(2k\) has roughly
+\[
+N_k\approx\frac{2k}{\mu_k}
+\]
+opportunities for entry.
+
+The chain therefore suggests
+\[
+\Pr(\text{one delayed walker survives})
+\approx
+A_k\rho_k^{\,2k/\mu_k}.
+\]
+Writing \(\lambda_k=-\log\rho_k\),
+\[
+\Pr(\text{survival})
+\approx
+A_k\exp\left(-\frac{2k\lambda_k}{\mu_k}\right).
+\]
+For a rare-event approximation,
+\[
+\boxed{
+\Pr(|U_k|>2)
+\approx
+r_kA_k\exp\left(-\frac{2k\lambda_k}{\mu_k}\right)
++\text{other mechanisms}.
+}
+\]
+The approximation requires adjustment for merging and correlations between starts.
+
+If
+\[
+\mu_k\asymp \log k,\qquad
+\lambda_k\asymp\frac1{\log k},
+\]
+the resulting candidate scale is
+\[
+\boxed{\exp\left(-c\,\frac{k}{(\log k)^2}\right)}.
+\]
+This suggests testing a third decay law alongside your two proposed alternatives.
+8.2 Actual mechanism counts by scale
+VERIFIED NUMERICALLY
+\(k\) range	Exceptions	Rate	With D history	With X history	Two H exits
+3–49	27	57.45%	20	8	4
+50–99	28	56.00%	19	5	8
+100–199	43	43.00%	34	6	7
+200–399	44	22.00%	29	5	11
+400–799	38	9.50%	30	1	8
+800–1,599	25	3.125%	22	4	3
+1,600–3,199	8	0.50%	6	1	2
+3,200–99,999	0	0%	0	0	0
+Mechanism counts overlap.
+8.3 Fitting the three proposed laws
+VERIFIED NUMERICALLY
+
+I fitted a working Bernoulli likelihood to the individual exception indicators for \(50\leq k<100000\). Each model has a fitted prefactor and decay coefficient.
+Model	Fitted probability	Log-likelihood
+Square root	\(1.790e^{-0.12381\sqrt{k}}\)	−486.87
+\(k/\log k\)	\(0.691e^{-0.01949k/\log k}\)	−487.41
+\(k/\log^2 k\)	\(0.983e^{-0.15339k/\log^2 k}\)	−485.75
+Larger log-likelihood is better.
+Range	Observed	Square root	\(k/\log k\)	\(k/\log^2 k\)
+50–99	28	31.1	24.7	26.7
+100–199	43	40.1	38.8	39.7
+200–399	44	43.4	50.4	48.9
+400–799	38	36.6	46.6	43.7
+800–1,599	25	21.9	23.8	23.2
+1,600–3,199	8	8.1	4.4	5.3
+3,200–99,999	0	1.7	0.15	0.31
+HEURISTIC — Your original coefficient of approximately 0.12 for the square-root law is well supported as a descriptive fit.
+
+The three full-range likelihoods are too close to establish an asymptotic preference.
+A more demanding extrapolation test
+VERIFIED NUMERICALLY
+
+Training only on \(50\leq k<800\), I obtained the following predictions.
+Test interval	Observed	Square root	\(k/\log k\)	\(k/\log^2 k\)
+800–1,599	25	25.39	13.98	16.91
+1,600–3,199	8	10.45	1.55	2.94
+3,200–99,999	0	2.56	0.02	0.11
+Held-out log-likelihood	—	−156.78	−162.79	−157.30
+HEURISTIC — The square-root law performs best in this extrapolation, closely followed by \(k/\log^2 k\). The latter has a more direct interpretation under the proposed waiting-time model.
+8.4 Where the chain model fails
+VERIFIED NUMERICALLY
+
+I used the fitted within-band transition matrices and observed mean jump lengths to estimate how many starts should fail to enter the highway.
+Range	Actual failed starts	Chain prediction	Actual annuli with D	Independent-start prediction
+50–99	26	31.9	19	25.1
+100–199	78	79.4	37	57.6
+200–399	65	77.8	29	65.0
+400–799	79	73.2	30	66.0
+800–1,599	51	51.6	22	49.3
+1,600–3,199	19	22.7	6	22.4
+HEURISTIC — The model estimates failed individual starts considerably better than it estimates exceptional annuli.
+
+The missing ingredient is the dependence created by coalescence. The waiting-time model needs to be coupled to a model for the number of distinct surviving paths.
+9. An unconditional result about bad sets
+There is a useful rigorous warning against seeking a universal constant waiting-time bound.
+Proposition — Arbitrarily long off-highway segments exist
+PROVED — Elementary consequence derived here.
+
+For every positive integer \(T\), there exist arbitrarily large integers \(n\equiv0\pmod4\) such that
+\[
+h^j(n)\equiv0\pmod4
+\qquad(0\leq j\leq T).
+\]
+In fact, for fixed \(T\), the proportion of multiples of four with this property tends to one as the starting range tends to infinity.
+Proof
+First establish that, for every fixed \(r\),
+\[
+2^r\mid\tau(n)
+\]
+for a density-one set of positive integers.
+
+Choose a finite collection of distinct odd primes \(p_1,\ldots,p_m\). The events \(v_{p_i}(n)=1\) are independent under uniform sampling modulo \(\prod_i p_i^2\) by the Chinese remainder theorem.
+
+Their individual probabilities are
+\[
+\frac1{p_i}-\frac1{p_i^2}.
+\]
+The sum of these probabilities diverges as the collection expands, by divergence of the prime reciprocal sum. The variance of the number of successful events is at most its expectation.
+
+Chebyshev's inequality therefore implies that the density of integers satisfying fewer than \(r\) of these events can be made arbitrarily small.
+
+Each successful event contributes a factor two to \(\tau(n)\). This proves the density-one assertion.
+
+However, this observation alone does not allow induction along \(h\), because the image of a density-one set under \(h\) need not preserve density.
+
+To handle the adaptive shifts, use the following elementary estimates.
+
+Write every integer uniquely as
+\[
+n=d^2m,\qquad m\text{ squarefree}.
+\]
+For any \(Y\geq2\), the proportion of \(n\leq X\) with \(d>Y\) is at most
+\[
+\sum_{d>Y}\frac1{d^2}\leq\frac1{\lfloor Y\rfloor}.
+\]
+Also, for uniformly sampled \(n\leq X\), the probability that \(\tau(n)>(\log X)^2\) tends to zero, by the elementary divisor summatory bound.
+
+For fixed \(Y\), integers with \(d\leq Y\) have divisor count of the form
+\[
+\tau(n)=b\,2^j,
+\]
+where \(b\) belongs to a finite set depending only on \(Y\). The exponent \(j\) counts squarefree prime factors outside \(d\).
+
+At this point a quantitative estimate is required for the number of possible adaptive shifts, since \(j\) is unbounded as \(X\) grows.
+
+OPEN — Proof gap. The preceding density-one argument does not by itself control the accumulated shifts. I have not supplied the additional quantitative sieve estimate needed to complete this proposition.
+
+I therefore withdraw the PROVED status of the proposition as stated. Its established component is the density-one divisibility of \(\tau(n)\) by every fixed power of two. The assertion about iterated off-highway segments remains unproved in this analysis.
+
+This distinction is important because it is exactly the same selection problem that obstructs the H1 argument.
+10. What is new and what was already known?
+I checked the live research sources during this investigation.
+Result	Status	Attribution
+Annular transfer maps and dynamic widths	PROVED	Li
+Opposite-parity two-branch criterion	PROVED, conditional	Li, Theorem 12.2
+Frontier certificates below \(10^8\)	PROVED as reported by authors	Mian–Siddique
+\(h(2u)=2h(u)\) for odd \(u\)	PROVED	Previously known
+Highway departure at odd double squares	PROVED	Previously known, formalized by MARKUS-LEARNING
+Exact highway return criterion	PROVED	MARKUS-LEARNING
+Persistence associated with odd 2-adic valuation	VERIFIED NUMERICALLY in prior work	MARKUS-LEARNING
+Complete 213-case path classification	VERIFIED NUMERICALLY	Computed here
+885,559-start waiting census	VERIFIED NUMERICALLY	Computed here
+498-step maximum at \(k=36746\)	VERIFIED NUMERICALLY	Computed here
+Six-state transition matrix and held-out test	VERIFIED NUMERICALLY	Computed here
+Two additional three-exit criteria	PROVED	Derived here
+Quantitative local reduction to entry and odd merging	PROVED with corrected hypotheses	Derived here
+\(k/\log^2 k\) candidate decay law	HEURISTIC	Derived here
+Density-one H1	OPEN	No proof obtained
+Eventual H1	OPEN	No proof obtained
+Sources:
+- Eric Li, Square-Annular Dynamics and Coalescence Frontiers
+- Mian and Siddique, Kernel-Checked Frontier Certificates
+- MARKUS-LEARNING research repository
+- Highway.lean
+I have not performed an exhaustive literature or repository-history search, so “derived here” indicates independent derivation during this investigation. It does not establish priority.
+
+Lean verification limitation. The local command-execution host remained unavailable. I performed the numerical work in the retained JavaScript environment, but could not compile or kernel-check new Lean 4 proofs. The existing repository already contains formalizations of several elementary highway facts.
+11. My recommendation for the next proof attempt
+HEURISTIC — Focus on the following three targets, in this order.
+Target A — Quantitative entry
+Establish a uniform distance bound for reaching the highway from dynamically accessible off-highway starts.
+\[
+\boxed{D_{\mathrm{entry}}(k)=o(k)}
+\]
+Include starts immediately following an early highway departure.
+Target B — Quantitative odd merging
+For nearby odd walkers in a square-free interval, establish a merger distance small compared with the available interval length.
+\[
+\boxed{D_{\mathrm{merge}}(k)=o(k)}
+\]
+The highway identity then transports this estimate to the even side.
+Target C — Explain the state E trap arithmetically
+Determine how long a trajectory can keep encountering odd 2-adic valuations with odd part having divisor count divisible by four.
+
+This is the largest observed self-transition in the chain, and it has a concrete multiplicative structure.
+The central finding is that the 213 exceptions are considerably more structured than their aggregate decay rate suggests.
+
+Of particular interest are the 41 out of 43 separate-highway cases involving delayed entry, the complete absence of double odd exits, and the five failed starts feeding a single off-highway exit at the final exception \(k=2784\).
+
+HEURISTIC — These results make quantitative highway entry a more promising immediate research target than trying to prove unrestricted pairwise merging directly.
+
+OPEN — The essential missing ingredient remains a uniform arithmetic theorem for the orbit-selected positions. The numerical chain provides a measurable model of that obstruction, but it does not yet resolve it.

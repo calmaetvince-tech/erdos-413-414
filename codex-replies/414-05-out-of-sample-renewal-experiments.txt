@@ -1,0 +1,1150 @@
+Erdős #414 — Out-of-sample renewal experiments
+The most important result is a counterexample to our previous formulation of Property E. I also found that Model C captures genuine arithmetic structure, but its original predictive accuracy does not survive unrestricted extrapolation.
+Executive summary
+Finding	Status
+Property E with the \(k/6\) deadline fails at \(k=100345\) and \(101617\)	VERIFIED NUMERICALLY
+Both exceptional annuli still have exactly two exits of opposite parity	VERIFIED NUMERICALLY
+Frozen Model C substantially underpredicts merge distances at larger scales	VERIFIED NUMERICALLY
+Correcting only the mean jump is insufficient	VERIFIED NUMERICALLY
+Prime 3 contributes the largest improvement after 2	VERIFIED NUMERICALLY
+The valuation-three exit-density constant among odd integers is \(\pi^2/4\)	PROVED
+A concrete synchronizing pattern occurs nine times with the required incoming-crossing condition	VERIFIED NUMERICALLY
+Exponential-tail extrapolation predicts finitely many failures of the \(k/6\) proxy, but the expected count is appreciable	HEURISTIC
+H1 itself remains unresolved	OPEN
+I performed the calculations in JavaScript using independent segmented divisor sieves, empirical jump libraries, shared-arrow simulations, bootstrap resampling and separate trial-division verification of the two Property E counterexamples. No software was installed.
+0. First, the counterexamples to Property E
+This changes our research direction sufficiently that I want to address it before the statistical results.
+
+Recall the proposed requirement
+\[
+E(k):\quad
+\text{every eligible even entry reaches }2\bmod4
+\text{ within distance }k/6.
+\]
+I enumerated the actual square-crossing entries for all 4,000 roots
+\[
+100000\leq k<104000.
+\]
+I then followed the entries divisible by four until their first highway visit.
+0.1 Two actual failures
+VERIFIED NUMERICALLY
+\(k\)	Predecessor offset	Entry offset	First highway offset	Distance	\(k/6\)
+100345	−21	3	24,545	24,542	16,724.2
+101617	−13	35	17,945	17,910	16,936.2
+These are genuine annular entries, rather than arbitrary starting positions inside the experimental window.
+Counterexample 1
+VERIFIED NUMERICALLY
+\[
+k=100345,\qquad k^2=10069119025.
+\]
+The predecessor satisfies
+\[
+k^2-21=2^2\cdot7\cdot521\cdot690233.
+\]
+Therefore
+\[
+\tau(k^2-21)=24,
+\]
+and
+\[
+h(k^2-21)=k^2+3.
+\]
+The walker then follows the offsets
+\[
+3\to15\to71\to103\to\cdots
+\]
+and finishes its off-highway excursion with
+\[
+23987\to24059\to24491\to24545.
+\]
+It requires 446 jumps, of which 344 originate at positions with \(v_2=3\).
+
+The first highway point occurs at distance
+\[
+24545-3=24542.
+\]
+Counterexample 2
+VERIFIED NUMERICALLY
+\[
+k=101617,\qquad k^2=10326014689.
+\]
+Here
+\[
+k^2-13=2^2\cdot3^3\cdot17\cdot5624191.
+\]
+Thus
+\[
+\tau(k^2-13)=48
+\]
+and its entry offset is 35.
+
+The walker takes 313 jumps, including 227 originating at valuation three.
+
+I independently trial-divided every visited integer on both exceptional paths.
+0.2 Does H1 fail?
+VERIFIED NUMERICALLY — No, for these two annuli.
+
+The exact exit-offset sets are
+\[
+\boxed{U_{100345}=\{6,21\}}
+\]
+and
+\[
+\boxed{U_{101617}=\{7,166\}.}
+\]
+Both satisfy H1.
+
+The entry enumeration used a backward search of 9,000 positions, sufficient here by the previous divisor bound \(\tau(n)\leq4n^{1/3}\).
+
+PROVED — Logical correction. Property E with the prescribed deadline was a sufficient ingredient in our conditional argument. It was never established as necessary for H1.
+
+I withdraw the expectation that the original \(k/6\) version of Property E holds for every \(k\geq10^5\).
+
+The conditional implication itself survives. Its premise needs revision.
+1. Out-of-sample experiments across scales
+1.1 Experimental protocol
+VERIFIED NUMERICALLY
+
+I froze the training library using 200 annuli at
+\[
+k=10000,10002,\ldots,10398,
+\]
+with 18,000 positions per annulus, totaling 3.6 million training integers.
+
+The test sets were disjoint from training.
+Test scale	Number of distinct roots	Approximate \(n\)
+\(10^5\)	1,000	\(10^{10}\)
+\(10^6\)	400	\(10^{12}\)
+\(3\cdot10^6\)	300	\(9\cdot10^{12}\)
+Each test used the original 5,000-start experiment and the strict-crossing convention.
+
+I detected duplicate roots in an initial version of the first test sample, replaced it with a stratified sample of 1,000 distinct roots and reran the affected comparisons.
+
+The simulation uses one random outgoing arrow per integer. Once two walkers meet, they share every subsequent arrow.
+Model F — Frozen
+The original Model C state is
+\[
+S(n)=\bigl(v_2(n),\gcd(n,315)\bigr).
+\]
+Sample jumps from the corresponding training distribution without changing it.
+Model R — Mean-rescaled
+Let
+\[
+r=\frac{\log k}{\log10200}.
+\]
+Draw \(J\) from the frozen library and set
+\[
+J'=
+\begin{cases}
+2J&\text{with probability }r-1,\\
+J&\text{with probability }2-r.
+\end{cases}
+\]
+For our tested scales, \(1<r<2\).
+
+PROVED — Model calculation.
+\[
+\mathbb E[J'\mid S]=r\mathbb E[J\mid S].
+\]
+This preserves the trained local mean factors and the divisibility of the original jump.
+Model R2 — A second rescaling rule
+After seeing the limitations of R, I tested a second rule motivated by the valuation-three exit density derived below.
+
+Use a multiplier \(Z\) satisfying
+\[
+\Pr(Z=1)=\frac1r.
+\]
+Conditional on \(Z>1\), choose
+\[
+Z=
+\begin{cases}
+4&\text{with probability }(r-1)/2,\\
+2&\text{otherwise}.
+\end{cases}
+\]
+Then set \(J'=ZJ\).
+
+PROVED — Model calculation.
+\[
+\mathbb E Z
+=
+\frac1r+
+\left(1-\frac1r\right)(1+r)
+=r.
+\]
+The two corrected models have the same theoretical mean multiplier.
+
+Model R2 additionally preserves a proportion \(1/r\) of the jumps having a specified minimal 2-adic valuation.
+
+For R2 I randomized the training-library entries once per target scale using the central scale ratio. This introduces some additional Monte Carlo variation.
+
+HEURISTIC — R2 is an exploratory correction following the first test, so its predictive results deserve a further independent holdout.
+1.2 Mean merge distance predictions
+VERIFIED NUMERICALLY
+Odd walkers
+\(k\) scale	Arithmetic	Frozen F	Rescaled R	Rescaled R2
+\(10^5\)	207.5	123.3	205.6	216.4
+\(10^6\)	320.2	112.7	345.3	333.5
+\(3\cdot10^6\)	382.2	119.1	473.4	371.8
+Even walkers
+\(k\) scale	Arithmetic	Frozen F	Rescaled R	Rescaled R2
+\(10^5\)	3,492.5	1,863.2	3,439.5	3,264.0
+\(10^6\)	5,385.5	1,947.8	7,282.5	4,653.7
+\(3\cdot10^6\)	6,703.8	1,861.1	10,127.1	5,522.3
+The frozen model barely changes across three orders of magnitude in \(n\).
+
+The real process does.
+1.3 Bootstrap confidence intervals
+I used 1,500 paired annulus-level bootstrap replicates, resampling the arithmetic and simulated measurements at the same root together.
+
+The reported error is
+\[
+100\left(\frac{\overline D_{\rm model}}
+{\overline D_{\rm arithmetic}}-1\right).
+\]
+VERIFIED NUMERICALLY — Odd relative error, with 95% bootstrap intervals
+Scale	Frozen F	Rescaled R	Rescaled R2
+\(10^5\)	−40.6% [−44.2, −36.9]	−0.9% [−6.8, 5.2]	+4.3% [−1.7, 11.0]
+\(10^6\)	−64.8% [−67.9, −61.4]	+7.8% [−1.5, 18.4]	+4.2% [−6.3, 15.6]
+\(3\cdot10^6\)	−68.8% [−71.9, −65.4]	+23.9% [11.5, 37.5]	−2.7% [−12.5, 8.0]
+VERIFIED NUMERICALLY — Even relative error, with 95% bootstrap intervals
+Scale	Frozen F	Rescaled R	Rescaled R2
+\(10^5\)	−46.7% [−49.6, −43.6]	−1.5% [−7.4, 4.4]	−6.5% [−12.0, −0.7]
+\(10^6\)	−63.8% [−67.3, −60.1]	+35.2% [21.8, 49.9]	−13.6% [−22.3, −3.9]
+\(3\cdot10^6\)	−72.2% [−75.0, −69.1]	+51.1% [34.1, 69.3]	−17.6% [−25.9, −8.4]
+These intervals measure variation among the sampled annuli and their simulated counterparts. They condition on the trained library and do not account for all training uncertainty or possible correlations between nearby annuli.
+1.4 Survivor curves at the largest scale
+VERIFIED NUMERICALLY — \(k\approx3\cdot10^6\)
+Odd
+\(d\)	Arithmetic	Frozen	R	R2
+0	6.633	4.167	6.857	7.043
+40	4.237	2.353	4.453	4.613
+160	2.247	1.257	2.453	2.327
+640	1.113	1.000	1.213	1.133
+1,280	1.013	1.000	1.030	1.020
+2,560	1.000	1.000	1.000	1.000
+Even
+\(d\)	Arithmetic	Frozen	R	R2
+0	19.007	11.577	18.780	19.127
+40	15.513	8.273	15.407	15.627
+160	10.173	4.723	9.890	10.347
+640	4.590	2.243	4.593	4.713
+1,280	2.877	1.617	2.873	2.780
+2,560	1.970	1.250	2.003	1.947
+3,840	1.710	1.053	1.807	1.657
+5,120	1.527	1.020	1.673	1.417
+7,680	1.303	1.000	1.493	1.203
+10,240	1.173	1.000	1.370	1.100
+The early agreement is impressive. The discrepancies appear predominantly in the late tail.
+Late-stage comparison across all scales
+VERIFIED NUMERICALLY — Excess even survivor count \(C(d)-1\)
+Scale	\(d\)	Arithmetic	Frozen	R	R2
+\(10^5\)	2,560	0.554	0.223	0.556	0.505
+	5,120	0.201	0.027	0.184	0.162
+	10,240	0.022	0	0.027	0.017
+\(10^6\)	2,560	0.803	0.233	0.880	0.750
+	5,120	0.395	0.040	0.583	0.315
+	10,240	0.100	0	0.230	0.075
+\(3\cdot10^6\)	2,560	0.970	0.250	1.003	0.947
+	5,120	0.527	0.020	0.673	0.417
+	10,240	0.173	0	0.370	0.100
+For example, at the largest scale and \(d=10240\), the absolute survivor-count errors were:
+- R: \(+0.197\), bootstrap interval \([0.127,0.260]\).
+- R2: \(-0.073\), bootstrap interval \([-0.123,-0.020]\).
+Interpretation
+HEURISTIC — The most important lesson is that the mean of the jump distribution does not determine the merging process.
+
+The relative frequencies of different 2-adic jump valuations appear essential.
+
+Two rules having the same expected multiplier produced even merge distances of 10,127 and 5,522, against an observed 6,704.
+
+I would retain Model C as a useful structural approximation. I would withdraw any suggestion that its previous 1.7% agreement represents a scale-independent law.
+2. Ladder of local arithmetic states
+I compared exact prime valuations successively, using the training library near \(10^8\), the R correction and the same 1,000 held-out roots around \(10^5\).
+
+When a particular joint state was absent from training, the simulator backed off to a shorter prefix of its valuation vector.
+
+For comparable late rates, I used
+\[
+\lambda_{2560,5120}=
+\frac1{2560}
+\log\frac{C(2560)-1}{C(5120)-1}.
+\]
+This is an effective exponential rate over a prescribed range.
+2.1 Results
+VERIFIED NUMERICALLY
+Conditioned primes	Mean \(D_{\rm even}\)	Error	Excess at 2,560	Excess at 5,120	\(10^6\lambda\)
+Arithmetic	3,492.5	—	0.554	0.201	396
+2	2,633.2	−24.6%	0.378	0.093	548
+2, 3	3,223.9	−7.7%	0.516	0.160	457
+2, 3, 5	3,401.5	−2.6%	0.524	0.169	442
+2, 3, 5, 7	3,321.3	−4.9%	0.539	0.168	455
+2, 3, 5, 7, 11	3,444.5	−1.4%	0.546	0.189	414
+2, 3, 5, 7, 11, 13	3,321.7	−4.9%	0.520	0.179	417
+VERIFIED NUMERICALLY — Bootstrap intervals for the mean relative errors
+Largest included prime	Error	95% interval
+2	−24.6%	[−29.2%, −19.8%]
+3	−7.7%	[−13.1%, −2.1%]
+5	−2.6%	[−9.1%, 3.7%]
+7	−4.9%	[−10.3%, 0.6%]
+11	−1.4%	[−6.9%, 4.7%]
+13	−4.9%	[−10.1%, 0.7%]
+OPEN — There is no demonstrated convergence to zero. The sequence of errors is nonmonotone.
+
+The additional conditioning also has a statistical cost. The number of observed training states grew from 21 with valuation two alone to 4,884 with all six primes.
+2.2 Which individual prime matters most?
+I also isolated the effect of adding each prime individually to \(v_2\), on a matched sample of 600 roots.
+
+VERIFIED NUMERICALLY
+Local state	Mean even \(D\)	Change from \(v_2\) alone
+\(v_2\)	2,639	—
+\(v_2,v_3\)	3,286	+24.5%
+\(v_2,v_5\)	2,781	+5.4%
+\(v_2,v_7\)	2,596	−1.6%
+\(v_2,v_{11}\)	2,724	+3.2%
+\(v_2,v_{13}\)	2,619	−0.8%
+Only the individual addition of 3 had a clearly resolved positive change at this sample size. Its bootstrap interval was \([14.8\%,34.9\%]\).
+2.3 Why 3?
+PROVED — The divisor ladder.
+
+For
+\[
+n=\prod_p p^{a_p}
+\]
+and a prime \(q\),
+\[
+q\mid\tau(n)
+\iff
+\exists p:\quad a_p\equiv q-1\pmod q.
+\]
+This follows immediately from
+\[
+\tau(n)=\prod_p(a_p+1).
+\]
+Consequently:
+Prime \(q\)	Smallest exponent producing \(q\mid\tau(n)\)
+2	1
+3	2
+5	4
+7	6
+11	10
+13	12
+For uniformly sampled integers, the limiting probability that a particular prime \(p\) contributes a factor \(q\) to \(\tau(n)\) is
+\[
+\begin{aligned}
+\Pr(v_p(n)\equiv q-1\pmod q)
+&=\sum_{j\geq1}
+\left(1-\frac1p\right)p^{-(qj-1)}\\
+&=\boxed{\frac{p-1}{p^q-1}}.
+\end{aligned}
+\]
+For example, the contribution from \(p=2\) is
+\[
+\frac17,\quad\frac1{31},\quad\frac1{127}
+\]
+for \(q=3,5,7\), respectively.
+
+PROVED — Whenever \(q\mid\tau(n)\),
+\[
+h(n)\equiv n\pmod q.
+\]
+Thus jump divisibility creates persistence in the walker's residue class.
+
+HEURISTIC — Prime 3 is particularly important because multiplication by three in the divisor count is common enough to interact repeatedly with the walker's modulo-three position.
+
+There is a second effect. An odd part divisible by three is less likely to be a large prime, which changes the availability of valuation-three exits.
+
+The ladder explains why 3 is a natural candidate. It does not by itself prove the measured 24.5% contribution.
+3. What dependence is left?
+3.1 Consecutive-jump correlation
+For each root I followed 12 walkers starting at valuation three, distributed across the initial 5,000-position window, until their first highway entrance.
+
+I measured the Pearson correlation
+\[
+\rho=
+\operatorname{Corr}\bigl(\tau(n_i),\tau(n_{i+1})\bigr).
+\]
+VERIFIED NUMERICALLY
+Scale	Arithmetic	R2	Model minus arithmetic, 95% interval
+\(10^5\)	−0.0007	0.0055	[−0.0029, 0.0158]
+\(10^6\)	−0.0023	0.0161	[0.0014, 0.0351]
+\(3\cdot10^6\)	0.0074	0.0088	[−0.0160, 0.0185]
+For the best-performing ladder state at \(10^5\), including primes through 11, the correlation was 0.0033.
+
+The arrows along different trajectories can be shared. I therefore resampled whole annuli for these intervals.
+
+HEURISTIC — Ordinary lag-one correlation is too crude to explain the residual tail. The raw jump sizes are nearly uncorrelated in these measurements, even though the waiting-time distributions differ significantly.
+
+The next statistic I would prioritize is a conditional escape hazard,
+\[
+\Pr\left(
+\tau(u_{i+1})\equiv2\pmod4
+\mid
+4\mid\tau(u_i),\,
+S(u_i),\,
+\text{current run length}
+\right).
+\]
+That directly tests whether long-lived walkers acquire an additional survival bias.
+3.2 The tied-valuation discrepancy
+Let
+\[
+a=v_2(n),\qquad b=v_2(\tau(n)).
+\]
+When \(a=b\), write
+\[
+n=2^au,\qquad \tau(n)=2^aw,
+\]
+with \(u,w\) odd.
+
+PROVED —
+\[
+v_2(h(n))=a+v_2(u+w).
+\]
+Under the auxiliary model where \(u\) is uniformly odd modulo arbitrarily large powers of two, independently of \(w\),
+\[
+\Pr(v_2(u+w)=j)=2^{-j},\qquad j\geq1.
+\]
+Consequently the probability that the valuation retains its parity is
+\[
+\sum_{j\geq1}2^{-2j}=\frac13.
+\]
+Remeasurement
+VERIFIED NUMERICALLY
+Scale	Arithmetic, same valuation parity after a tie	R2
+\(10^5\)	33.92%	34.39%
+\(10^6\)	33.28%	34.34%
+\(3\cdot10^6\)	33.28%	33.39%
+Restricting to ties specifically at valuation three gave 33.89%, 33.07% and 34.42% in the arithmetic sample.
+
+Withdrawal. I could not reproduce the earlier 27.4% figure under this explicit tied-valuation observable. I do not have a verified matching definition of the earlier subsample that produced it.
+
+I therefore withdraw the claim that a persistent 27.4% versus 33.3% discrepancy has been established.
+3.3 Is the record \(D=22061\) an outlier?
+VERIFIED NUMERICALLY — I reran the complete 4,000-root census at the original scale.
+Threshold \(d\)	Number with \(D_{\rm even}>d\)
+2,560	2,186
+5,120	758
+7,680	248
+10,240	83
+15,360	7
+20,000	2
+22,060	1
+The record occurs at
+\[
+k=100877.
+\]
+The four roots exceeding their own \(k/6\) merge-distance threshold are
+\(k\)	\(D_{\rm even}\)
+100345	19,621
+100472	16,770
+100877	22,061
+102619	21,853
+Exponential-tail prediction
+Fit
+\[
+\Pr(D>d)\approx Ae^{-\lambda d}
+\]
+using the observed survival probabilities at 5,120 and 10,240.
+
+VERIFIED NUMERICALLY — Fitted parameters
+\[
+A=1.731,\qquad
+\lambda=0.0004320.
+\]
+HEURISTIC — This gives
+\[
+4000\Pr(D>22060)\approx0.503.
+\]
+Using the R2 model's fitted tail instead gives approximately 0.373 expected exceedances.
+
+Under an additional independent rare-event approximation, these correspond to probabilities of at least one such record of about 40% and 31%.
+
+The record is entirely plausible under either fitted tail.
+What remains unexplained?
+VERIFIED NUMERICALLY — At the largest scale, \(d=10240\):
+\[
+\Pr_{\rm arithmetic}(D>d)=\frac{52}{300}=17.33\%,
+\]
+whereas R2 gives
+\[
+\Pr_{\rm R2}(D>d)=\frac{30}{300}=10\%.
+\]
+Thus R2 misses approximately
+\[
+\frac{52-30}{52}=42.3\%
+\]
+of the observed survival probability at that threshold.
+
+At \(d=22060\), the counts were 5 and 1, respectively. Those samples are too small for a precise tail ratio.
+
+HEURISTIC — The original-scale record does not require an exotic mechanism. The systematic underprediction of the larger-scale tail is a more significant problem.
+4. The valuation-three subsystem
+This is where we obtain the cleanest new arithmetic result.
+
+For an odd integer \(u\), consider
+\[
+n=8u.
+\]
+Then
+\[
+h(8u)=8u+4\tau(u).
+\]
+If \(4\mid\tau(u)\), the next position is again of valuation three, with odd part
+\[
+\boxed{g(u)=u+\frac{\tau(u)}2.}
+\]
+4.1 Exact classification of exits
+PROVED — Theorem 1. The valuation-three subsystem exits at an odd integer \(u\) precisely when either
+1. \(u\) is a square, or
+2. \(u=p^{4b+1}v^2\), where \(p\) is an odd prime, \(b\geq0\), \(v\) is odd and \(p\nmid v\).
+Proof
+Factor
+\[
+u=\prod_p p^{a_p}.
+\]
+Then
+\[
+v_2(\tau(u))=\sum_p v_2(a_p+1).
+\]
+If this sum is zero, every exponent is even, so \(u\) is a square.
+
+If this sum is one, exactly one exponent satisfies
+\[
+v_2(a_p+1)=1.
+\]
+Equivalently,
+\[
+a_p\equiv1\pmod4.
+\]
+Every other exponent is even.
+
+Thus
+\[
+u=p^{4b+1}v^2,\qquad p\nmid v.
+\]
+Conversely, such a factorization gives exactly one factor of two in \(\tau(u)\).
+
+All remaining cases satisfy \(4\mid\tau(u)\) and remain in the subsystem. \(\square\)
+
+The two types of exits behave differently.
+
+PROVED —
+\[
+\begin{array}{ll}
+u\text{ square}&\implies v_2(h(8u))=2,\\[1mm]
+\tau(u)\equiv2\pmod4&\implies v_2(h(8u))\geq4.
+\end{array}
+\]
+Neither type enters the highway directly.
+4.2 Exact asymptotic exit-density constant
+PROVED — Theorem 2. Let
+\[
+A(X)=\#\{u\leq X:u\text{ odd},\ \tau(u)\equiv2\pmod4\}.
+\]
+Then
+\[
+\boxed{
+A(X)\sim\frac{\pi^2}{8}\frac{X}{\log X}.
+}
+\]
+Consequently, among odd integers the conditional density is
+\[
+\boxed{
+\Pr(\tau(u)\equiv2\pmod4\mid u\text{ odd})
+\sim\frac{\pi^2}{4\log X}.
+}
+\]
+In particular,
+\[
+\boxed{c=\frac{\pi^2}{4}=2.467401100\ldots}
+\]
+Proof
+By Theorem 1, the leading contribution comes from
+\[
+u=pv^2,
+\]
+with \(p\) odd, \(v\) odd and \(p\nmid v\).
+
+First bound the contribution from higher exponents \(4b+1\geq5\).
+
+The number is at most
+\[
+\sum_{p}\sum_{b\geq1}
+\sqrt{\frac{X}{p^{4b+1}}}
+\ll\sqrt X,
+\]
+since the corresponding prime series converges.
+
+The excluded case \(p\mid v\) in \(pv^2\) likewise contributes at most
+\[
+\sqrt X\sum_p p^{-3/2}
+=O(\sqrt X).
+\]
+The contribution from \(p=2\) is also \(O(\sqrt X)\).
+
+Therefore,
+\[
+A(X)
+=
+\sum_{\substack{v\leq\sqrt X\\v\text{ odd}}}
+\pi(X/v^2)
++O(\sqrt X).
+\]
+For \(v>X^{1/4}\), use the trivial bound \(\pi(y)\leq y\), giving
+\[
+\sum_{v>X^{1/4}}\pi(X/v^2)
+\ll X^{3/4}.
+\]
+For \(v\leq X^{1/4}\), the prime number theorem applies with argument at least \(X^{1/2}\).
+
+For each fixed \(v\),
+\[
+\frac{\pi(X/v^2)}{X/\log X}
+\longrightarrow\frac1{v^2}.
+\]
+Moreover the normalized summands are bounded by \(C/v^2\) uniformly in this range.
+
+Dominated convergence now gives
+\[
+A(X)\sim
+\frac X{\log X}
+\sum_{v\text{ odd}}\frac1{v^2}.
+\]
+Finally,
+\[
+\sum_{v\text{ odd}}\frac1{v^2}
+=
+\left(1-\frac14\right)\zeta(2)
+=\frac{\pi^2}{8}.
+\]
+Dividing by the number of odd integers up to \(X\), asymptotic to \(X/2\), gives the claimed conditional density. \(\square\)
+
+The same leading constant holds in fixed-ratio intervals \([X,(1+\delta)X]\) by subtraction of the corresponding asymptotics. This argument does not provide the result in individual short annuli.
+4.3 Numerical test of the constant
+I sampled odd parts corresponding to valuation-three positions at four scales.
+
+For this subsystem,
+\[
+X\approx\frac{k^2}{8}.
+\]
+VERIFIED NUMERICALLY
+\(k\) scale	Odd parts examined	Observed exit density, excluding squares	Predicted \(\pi^2/(4\log X)\)
+\(10^4\)	95,002	16.13%	15.06%
+\(10^5\)	250,000	12.24%	11.76%
+\(10^6\)	250,000	9.89%	9.64%
+\(3\cdot10^6\)	250,000	9.18%	8.88%
+The asymptotic formula already works reasonably well at these scales.
+4.4 Run-length distribution
+I defined \(L\) as the number of consecutive valuation-three-preserving steps starting from a uniformly sampled eligible state satisfying \(4\mid\tau(u)\).
+
+This samples starting positions inside the subsystem. It does not restrict to first entrances from other valuations.
+
+I measured the runs by backward dynamic programming on the actual divisor table, leaving sufficient additional room beyond the starting sample. No tested run was censored.
+
+VERIFIED NUMERICALLY
+Scale	Mean \(L\)	Median	90th pct.	99th pct.	Maximum
+\(10^4\)	6.33	5	14	28	53
+\(10^5\)	8.58	6	19	37	83
+\(10^6\)	10.58	8	24	46	95
+\(3\cdot10^6\)	11.39	8	25	50	112
+Survival probabilities
+VERIFIED NUMERICALLY
+Scale	\(L\geq5\)	\(L\geq10\)	\(L\geq20\)	\(L\geq40\)
+\(10^4\)	50.31%	21.16%	3.70%	0.13%
+\(10^5\)	61.17%	33.13%	9.43%	0.71%
+\(10^6\)	67.60%	41.24%	15.11%	1.94%
+\(3\cdot10^6\)	69.60%	44.17%	17.45%	2.54%
+4.5 Predicted mean run length
+HEURISTIC — Independent resampling model.
+
+Using the proven static exit probability,
+\[
+p_X\sim\frac{\pi^2}{4\log X},
+\]
+the geometric model gives
+\[
+\mathbb E L\sim\frac1{p_X}
+=\boxed{\frac4{\pi^2}\log X}.
+\]
+Scale	Predicted mean	Observed mean
+\(10^4\)	6.64	6.33
+\(10^5\)	8.51	8.58
+\(10^6\)	10.37	10.58
+\(3\cdot10^6\)	11.26	11.39
+This is one of the strongest agreements in the entire experiment.
+
+OPEN — The static density theorem does not prove a geometric law along \(g\)-orbits.
+4.6 Is the highway waiting time logarithmic or logarithm-squared?
+We need to distinguish three quantities.
+A. Number of steps in one valuation-three run
+HEURISTIC
+\[
+\mathbb E L\asymp\log k.
+\]
+This follows from the static density together with the independence approximation.
+B. Spatial distance traveled in one run
+For a uniform odd integer \(u\), the mean divisor count has leading term
+\[
+\mathbb E\tau(u)\sim\frac12\log X.
+\]
+PROVED — This follows from the odd-divisor hyperbola count
+\[
+\sum_{\substack{u\leq X\\u\text{ odd}}}\tau(u)
+=
+\sum_{\substack{ab\leq X\\a,b\text{ odd}}}1
+=\frac X4\log X+O(X).
+\]
+For \(n=8u\),
+\[
+\tau(n)=4\tau(u).
+\]
+Thus the mean jump has leading term \(2\log X\).
+
+HEURISTIC — If the orbit samples the corresponding jump statistics sufficiently well,
+\[
+\mathbb E[\text{distance in one run}]
+\approx
+\frac4{\pi^2}\log X\cdot2\log X.
+\]
+Hence
+\[
+\boxed{
+\mathbb E[\text{run distance}]
+\approx
+\frac8{\pi^2}(\log X)^2.
+}
+\]
+C. Complete waiting time to the highway
+VERIFIED NUMERICALLY — For the 12 valuation-three starting positions per tested annulus:
+Scale	Mean jumps to highway	Mean spatial distance	Distance / jumps
+\(10^5\)	45.39	2,443	53.84
+\(10^6\)	62.55	3,989	63.77
+\(3\cdot10^6\)	72.52	5,011	69.10
+These complete excursions are much longer than an individual valuation-three run.
+
+HEURISTIC — A single run has logarithmic step count and approximately logarithm-squared spatial length. The complete highway waiting time includes repeated returns to the trap.
+
+OPEN — I cannot justify a bounded expected number of returns uniformly in \(k\). Additional slowly growing factors, including powers of \(\log\log k\), remain plausible. The current data do not establish an exact asymptotic for the full highway waiting time.
+5. Consequences for H1 and expected exceptions
+5.1 We must distinguish three failure events
+PROVED — Logical distinction.
+
+These are different events:
+\[
+D_{\rm even}(k)>k/6
+\]
+for the 5,000-start experiment,
+\[
+E(k)\text{ fails}
+\]
+for actual eligible annular entries, and
+\[
+|U_k|>2
+\]
+for H1's cardinality condition.
+
+The first two do not imply the third.
+
+Our newly discovered counterexamples demonstrate this concretely.
+5.2 Fitting the survival probability
+For this calculation I used the probability of nonmerger directly,
+\[
+P_k(d)=\Pr(D_{\rm merge}>d).
+\]
+This avoids confusing expected excess survivor counts with failure probabilities.
+
+I fitted an exponential
+\[
+P_k(d)\approx A_ke^{-\lambda_k d}
+\]
+at \(d=5120,10240\) for even walkers, and \(d=320,640\) for odd walkers.
+
+VERIFIED NUMERICALLY
+Scale	Even \(A_k\)	Even \(\lambda_k\)	Odd \(\lambda_k\)
+\(10^5\)	1.731	0.0004320	0.007129
+\(10^6\)	1.560	0.0002683	0.005270
+\(3\cdot10^6\)	1.580	0.0002158	0.004974
+The fitted dependence
+\[
+\lambda_k\propto(\log k)^{-\beta}
+\]
+gives
+\[
+\beta_{\rm even}\approx2.67,\qquad
+\beta_{\rm odd}\approx1.44.
+\]
+These are empirical effective exponents, especially uncertain for the odd tail.
+5.3 Summing the predicted failures
+Take the baseline even model
+\[
+P_k(k/6)\approx
+1.731\exp\left[
+-\frac{0.0004320\,k}{6}
+\left(\frac{\log102000}{\log k}\right)^{2.67}
+\right].
+\]
+For the pessimistic scenario, I reduced the fitted rate by 25% and used exponent 3.
+
+HEURISTIC — Numerical extrapolation
+Event or proxy	Baseline expected count for \(k\geq10^5\)	Pessimistic
+Odd 5,000-start merge deadline	\(3.3\cdot10^{-49}\)	\(3.5\cdot10^{-36}\)
+Even 5,000-start merge deadline	23.3	199
+Actual initial-entry E deadline, fitted from the 4,000-root census	13.1	130
+The independently rescaled R2 renewal model gives approximately 16.3 expected even proxy failures under its fitted baseline tail.
+
+For the initial-entry E row, I measured the entry-specific survival curve at \(10^5\) and borrowed the even scale exponent. I did not fit a separate high-scale E exponent or include all possible highway re-entry events.
+
+I numerically summed through \(2\cdot10^6\), after which the remaining contribution under these formulas is negligible at the displayed precision.
+5.4 Is the sum finite?
+PROVED — Conditional analytic fact.
+
+For any fixed \(A,c,\beta>0\),
+\[
+\sum_{k\geq K}
+A\exp\left(-\frac{ck}{(\log k)^\beta}\right)
+<\infty.
+\]
+Indeed, for sufficiently large \(k\),
+\[
+(\log k)^\beta\leq\sqrt k,
+\]
+so
+\[
+\exp\left(-\frac{ck}{(\log k)^\beta}\right)
+\leq e^{-c\sqrt k}.
+\]
+The latter is summable by grouping integers between consecutive squares.
+
+Under a genuine probability model with these upper bounds, the first Borel–Cantelli lemma gives almost surely finitely many failures. Independence is unnecessary for that implication.
+
+OPEN — There is no such established probability bound for the deterministic divisor map.
+
+HEURISTIC — Conclusion. The data support a finite expected number of failures under this model. They do not support the stronger prediction that the number is tiny beginning at \(10^5\).
+
+We have already observed four failures of the even proxy and two genuine initial-entry E failures in the first 4,000 roots alone.
+
+The tiny odd proxy estimate also deserves caution. Property M quantifies over substantially more starting configurations than this fixed-window experiment, so I would not interpret \(10^{-49}\) as a probability estimate for the actual theorem.
+6. Toward a theorem — an arithmetically possible synchronizing pattern
+Our previous random synchronization proof used long runs of compressed unit jumps. That mechanism is impossible for consecutive odd integers beyond very short lengths.
+
+Here is a replacement.
+6.1 A four-arrow synchronizing block
+PROVED — Theorem 3.
+
+Suppose \(x\) is odd and
+\[
+\boxed{
+\bigl(\tau(x),\tau(x+2),\tau(x+4),\tau(x+6)\bigr)
+=(8,4,4,2).
+}
+\]
+Then every walker whose first position at or beyond \(x\) lies in
+\[
+\{x,x+2,x+4,x+6,x+8\}
+\]
+visits \(x+8\).
+Proof
+The outgoing arrows are
+\[
+\begin{aligned}
+x&\longrightarrow x+8,\\
+x+2&\longrightarrow x+6,\\
+x+4&\longrightarrow x+8,\\
+x+6&\longrightarrow x+8.
+\end{aligned}
+\]
+The point \(x+8\) is already the common destination.
+
+Thus all five possible entry positions merge within two jumps. \(\square\)
+
+Visually,
+x     ────────────────────────────┐
+                                  │
+x+2   ───────────────► x+6 ───────┤
+                                  ▼
+x+4   ─────────────────────────► x+8
+This pattern contains only one required prime, at \(x+6\).
+
+For typical large arguments, its other conditions can arise from
+\[
+\begin{aligned}
+x&=pqr,\\
+x+2&=ab,\\
+x+4&=cd,\\
+x+6&=\ell,
+\end{aligned}
+\]
+with the factors in each product prime and distinct within that product.
+
+The divisor-count conditions also allow other exponent patterns.
+6.2 The overshoot obstruction
+PROVED — The block alone does not force every approaching walker to merge. A walker may have already scheduled a jump over \(x+8\).
+
+For a starting region beginning at \(A<x\), define
+\[
+B_A(x)=
+\max_{\substack{A\leq y<x\\y\text{ odd}}}
+\bigl(y+\tau(y)-x\bigr).
+\]
+Suppose the region contains no squares capable of changing the walkers' parity.
+
+If
+\[
+B_A(x)\leq8,
+\]
+then every odd walker starting in \([A,x]\) must enter the required five-position set.
+
+Combining this with Theorem 3 gives a genuine synchronization certificate.
+
+The important distinction is:
+- A pattern guarantees merging for walkers landing inside its basin.
+- A clean pattern, with the overshoot condition, captures every relevant incoming walker.
+6.3 Search near \(10^{10}\)
+I searched the divisor tables of 200 annuli beginning at \(k=100000\), testing odd candidate sites approximately 10,000–40,000 positions beyond each square.
+
+VERIFIED NUMERICALLY
+Event	Count	Frequency
+Odd candidate sites	2,999,200	—
+Exact \((8,4,4,2)\) pattern	1,627	1 per 1,843
+Incoming overshoot at most 8	53,778	1 per 55.8
+Both conditions	9	1 per 333,244
+The nine clean examples were:
+\(x\)	Maximum incoming overshoot
+10,002,427,265	8
+10,008,040,765	8
+10,008,430,537	8
+10,013,243,615	6
+10,013,637,367	6
+10,015,040,791	8
+10,020,427,715	4
+10,032,055,165	8
+10,039,670,347	2
+The backward scan begins immediately after the corresponding square. It is sufficient for starts in that annulus before the block.
+6.4 Local sieve heuristic
+For a numerical local-divisibility approximation, I estimated
+\[
+p_r(t)=\Pr(\tau(n)=t\mid n\equiv r\pmod{105},\ n\text{ odd}),
+\]
+and used independent arrows conditional on those residues.
+
+The predicted pattern probability is
+\[
+\frac1{105}\sum_{r=0}^{104}
+p_r(8)p_{r+2}(4)p_{r+4}(4)p_{r+6}(2).
+\]
+The incoming safety probability under the same conditional-independence approximation is
+\[
+Q_r=
+\prod_{j=2,4,\ldots}
+\Pr(\tau(x-j)\leq j+8
+\mid x\equiv r\pmod{105}).
+\]
+I evaluated this product over the observed jump support.
+
+HEURISTIC — Compared with the actual census
+Event	Local independent estimate	Actual
+Pattern	1,809	1,627
+Safe incoming frontier	85,603	53,778
+Clean pattern	38.2	9
+The local model overpredicts clean synchronization blocks by a factor of about 4.2.
+
+This is an empirical local sieve heuristic using measured residue-conditioned frequencies. It is not a rigorous application of a sieve theorem for simultaneous almost-primes.
+
+HEURISTIC — This discrepancy is potentially more informative than the original 1.7% mean-distance agreement. Rare compatible configurations are substantially harder to predict.
+7. The weakest useful pseudo-randomness hypothesis
+I would now move away from requiring full conditional independence of \(\tau\) given its local state.
+
+We can ask for considerably less.
+7.1 Why a fixed absolute error is insufficient
+Suppose an arithmetic block has predicted synchronization probability \(q_M(X)\), and a proposed pseudo-randomness hypothesis gives the estimate
+\[
+\left|
+\Pr_{\rm arithmetic}(\text{success}\mid\text{history})
+-q_M(X)
+\right|\leq\varepsilon(M).
+\]
+PROVED — If \(q_M(X)\to0\) while \(\varepsilon(M)>0\) remains fixed, this provides no positive lower bound for sufficiently large \(X\).
+
+The necessary error scale must account for the rarity of the event being tested.
+
+A sufficient one-sided estimate is
+\[
+\boxed{
+\Pr_{\rm arithmetic}(\text{success}\mid\text{survival})
+\geq
+(1-\eta)q_M(X),
+\qquad \eta<1.
+}
+\]
+However, conditioning on a fully specified deterministic orbit would make many such probabilities degenerate. We must define the underlying ensemble explicitly.
+7.2 A survival-averaged hypothesis
+Take a finite ensemble \(\mathcal A_K\) of eligible starting configurations in a dyadic region \(K\leq k<2K\), equipped with uniform counting measure.
+
+For M, use adjacent odd pairs, including the halved intervals needed for highway merging.
+
+For E, use eligible actual entry and return configurations.
+
+Divide the available spatial interval into consecutive blocks of length \(W(K)\).
+
+Let
+\[
+F_j=\{\text{configuration survives through the first }j
+\text{ blocks}\}.
+\]
+Let \(G_j\) be an event observable in block \(j+1\) which guarantees merger or highway entrance for the surviving configuration.
+
+For odd merging, \(G_j\) could be a successful instance of the synchronizing pattern above with a compatible incoming frontier.
+
+For E, \(G_j\) could be a visit to a position satisfying the exact highway-entry criterion.
+Hypothesis SB
+OPEN — Proposed one-sided synchronization hypothesis.
+
+There exists \(q(K)>0\) such that, whenever \(F_j\) is nonempty,
+\[
+\boxed{
+\frac{\#(F_j\cap G_j)}{\#F_j}\geq q(K).
+}
+\]
+The potential arithmetic content lies in deriving \(q(K)\) from local divisor statistics and controlling the selection bias of the surviving configurations.
+
+This hypothesis only requests a lower bound for one successful event. It does not specify the full conditional jump distribution.
+7.3 Conditional exponential-tail theorem
+PROVED — Theorem 4. Under Hypothesis SB,
+\[
+\boxed{
+\frac{\#F_m}{\#\mathcal A_K}
+\leq(1-q(K))^m
+\leq e^{-mq(K)}.
+}
+\]
+Proof
+A configuration in \(F_j\cap G_j\) cannot belong to \(F_{j+1}\), by the definition of a successful event.
+
+Therefore
+\[
+\begin{aligned}
+\#F_{j+1}
+&\leq\#F_j-\#(F_j\cap G_j)\\
+&\leq(1-q(K))\#F_j.
+\end{aligned}
+\]
+Iterating from \(F_0=\mathcal A_K\) gives the first inequality.
+
+The second follows from \(1-q\leq e^{-q}\). \(\square\)
+7.4 How strong would the arithmetic input have to be?
+Suppose
+\[
+\#\mathcal A_K\leq CK^A.
+\]
+Suppose the available distance is \(cK\), so that
+\[
+m=\left\lfloor\frac{cK}{W(K)}\right\rfloor.
+\]
+Then
+\[
+\#F_m
+\leq CK^A
+\exp\left(
+-q(K)\left\lfloor\frac{cK}{W(K)}\right\rfloor
+\right).
+\]
+PROVED — Corollary. If eventually
+\[
+q(K)\left\lfloor\frac{cK}{W(K)}\right\rfloor
+>A\log K+\log C,
+\]
+then \(F_m\) is empty.
+
+Indeed, its cardinality is a nonnegative integer strictly less than one.
+
+In particular, the sufficient asymptotic condition
+\[
+\boxed{
+\frac{W(K)}{q(K)}
+=o\left(\frac K{\log K}\right)
+}
+\]
+would establish eventual success for every configuration.
+
+Polylogarithmic block lengths and inverse-polylogarithmic success probabilities would be more than sufficient.
+Important limitation
+OPEN — Hypothesis SB is close to an averaged reformulation of the desired exponential bound. It is useful for identifying the exact required direction of the estimate, but it does not yet solve the orbit-selection problem.
+
+The single \((8,4,4,2)\) block also occurs too infrequently in its clean form to account for the observed rapid merging at present scales.
+
+Furthermore, the all-incoming safety requirement may become increasingly expensive as typical divisor jumps grow. A successful theorem would probably need a family of synchronization patterns, or a criterion involving only the few surviving incoming positions.
+8. What I would change in the H1 program
+8.1 Replace the rigid E deadline
+HEURISTIC — Recommendation. Introduce
+\[
+E_\alpha(k):
+\quad\text{all eligible initial entries reach the highway
+within distance }\alpha k.
+\]
+Test multiple values of \(\alpha\), including
+\[
+\frac16,\quad\frac14,\quad\frac13,\quad\frac12.
+\]
+The worst initial-entry example I found satisfies
+\[
+\frac{24542}{100345}\approx0.24458.
+\]
+Thus it fits just inside \(k/4\).
+
+I would resist choosing \(1/4\) solely because it clears this particular sample. The proof should allocate the available spatial budget flexibly between entry, highway merging and possible subsequent departure.
+8.2 A better quantity than a fixed E deadline
+PROVED — A slow highway entrance does not prevent H1 if there is sufficient remaining space to coalesce.
+
+This suggests examining
+\[
+T_{\rm entry}
++
+T_{\rm subsequent\ merge}
+\]
+at the level of actual annular entries, keeping track of departures at \(2s^2\).
+
+HEURISTIC — The two Property E counterexamples are especially useful test cases for developing such a combined criterion. Any proposed H1 certificate ought to explain why they still merge successfully.
+8.3 Focus the stochastic model on rare events
+The next-stage local model should preserve at least the conditional distribution of
+\[
+\left(
+v_2(\tau(n)),
+\frac{\tau(n)}{2^{v_2(\tau(n))}}
+\right),
+\]
+with explicit scale dependence in the first coordinate.
+
+The current R2 correction is only a first approximation to that requirement.
+
+A more promising approach is to derive the probabilities of individual divisor valuations from the factorization statistics of the odd part and then separately model the distribution of the remaining odd multiplier.
+9. What appears new and what is inherited
+Result	Assessment
+Square-annular formulation and lower-runner race	PROVED, inherited from Li
+Computational frontier certification	Existing work by Mian and Siddique
+Divisor exponent classification	PROVED, standard multiplicative arithmetic
+Static constant \(\pi^2/4\) for the odd-part exit density	PROVED, derived here from standard prime-counting arguments
+Cross-scale failure of frozen Model C	VERIFIED NUMERICALLY, new experiment here
+Opposite tail errors from equal-mean corrections	VERIFIED NUMERICALLY, new experiment here
+Prime-by-prime ablation through 13	VERIFIED NUMERICALLY, new experiment here
+Two counterexamples to the proposed Property E deadline	VERIFIED NUMERICALLY, found here
+\((8,4,4,2)\) synchronization certificate and its census	PROVED certificate and VERIFIED NUMERICALLY occurrences, derived here
+Survival-averaged synchronization criterion	PROVED conditional implication, proposed here
+I have not performed a fresh exhaustive literature or repository-priority audit in this round. The inherited attribution follows the sources checked previously, including Li, the certificates paper and the MARKUS-LEARNING repository. I make no worldwide novelty claim.
+Final assessment
+The experiments point to three conclusions.
+
+PROVED — The valuation-three exit set has a precise arithmetic description and an asymptotic density constant
+\[
+\boxed{\frac{\pi^2}{4}}.
+\]
+This gives a quantitative foundation for understanding one important source of slow coalescence.
+
+VERIFIED NUMERICALLY — The local arithmetic model captures substantial structure, particularly the effect of prime 3. Its out-of-sample errors concentrate in the long-lived tail. The previous \(k/6\) Property E formulation already has two concrete counterexamples.
+
+OPEN — The main challenge is to control the arithmetic distribution of surviving walkers, including their incoming overshoots and repeated visits to valuation three.
+
+My current priority would be the following question:
+Can one establish a quantitative lower bound for the escape probability of valuation-three walkers, averaged over the walkers that have survived a long excursion?
+
+That question is substantially more specific than general orbit equidistribution. It has a proven static reference density, a measurable dynamical discrepancy and concrete exceptional trajectories against which every proposed explanation can be tested.

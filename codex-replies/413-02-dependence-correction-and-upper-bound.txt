@@ -1,0 +1,811 @@
+The dependence correction works substantially better than I expected. The most interesting result, however, is that the asymptotic heuristic leads to an unconditional upper bound with the same leading constant in the exponent.
+Result	Status
+Your four survival tables and all twelve \(R_{34}\) values agree with my independent computation	VERIFIED
+Corrected survival at \(10^9\) is 33.8374%, against 33.8181%	HEURISTIC, numerically evaluated
+Predicted count in the decade ending at \(10^{10}\) is 7,364,995, against 7,364,958	HEURISTIC
+Predicted count in the decade ending at \(10^{11}\) is 51,405,126, against 51,388,572	HEURISTIC
+First candidate killed at \(k=7\) is \(16,828,638,834\)	VERIFIED
+\(B(X)\le X\exp\{-(\tfrac14+o(1))(\log\log X)^2\}\)	PROVED
+Matching asymptotic for the barrier count	OPEN
+I would now propose a precise logarithmic asymptotic conjecture for #413. I would still be cautious about proposing an exact multiplicative asymptotic.
+A. Independent reproduction
+A1. Your measurements
+VERIFIED. I wrote a fresh odd-only sieve for \(\omega\), covering every integer needed through \(10^9\). The calculation used the identity
+\[
+\omega(2^a u)=1+\omega(u),\qquad u\text{ odd},\quad a\ge1.
+\]
+I enumerated every even candidate satisfying your first two inequalities and accumulated the individual and joint event frequencies separately at each classification level.
+
+Here are my results, with additional precision.
+Decade ending	Pairs	True survival	Global independence	Level 1	Level 2
+\(10^6\)	7,850	60.573248%	61.546818%	60.786936%	60.584926%
+\(10^7\)	55,860	48.211600%	49.799924%	48.528431%	48.315416%
+\(10^8\)	416,143	40.211177%	42.086166%	40.585450%	40.362269%
+\(10^9\)	3,218,367	33.818144%	35.919113%	34.270648%	34.016597%
+VERIFIED. No mismatches at your reported precision.
+
+The exact survivor counts are respectively
+\[
+4755,\quad26931,\quad167336,\quad1088392.
+\]
+Your four marginal probabilities at \(10^9\) also reproduce.
+Event	Independent count	Independent probability	Your probability
+\(E_3\)	1,461,496	45.411104%	45.411%
+\(E_4\)	2,572,672	79.937186%	79.937%
+\(E_5\)	3,206,566	99.633323%	99.633%
+\(E_6\)	3,196,286	99.313907%	99.314%
+A2. Pair and triple dependence
+VERIFIED. I used the following definition for a collection of shifts \(J\) and a classification \(\mathcal C\).
+\[
+R_J(\mathcal C)=
+\frac{\displaystyle\sum_{c\in\mathcal C}N_c
+P\left(\bigcap_{j\in J}E_j\mid c\right)}
+{\displaystyle\sum_{c\in\mathcal C}N_c
+\prod_{j\in J}P(E_j\mid c)}.
+\]
+This is the ratio of the two aggregated quantities. Averaging the class-specific ratios would give a different statistic.
+Decade	Level	\(R_{34}\)	\(R_{35}\)	\(R_{36}\)	\(R_{45}\)	\(R_{345}\)
+\(10^6\)	Global	0.984182	1	1	1	0.984182
+	L1	0.996485	1	1	1	0.996485
+	L2	0.999807	1	1	1	0.999807
+\(10^7\)	Global	0.968466	0.999834	0.999884	0.999969	0.968241
+	L1	0.993625	0.999935	0.999937	0.999991	0.993534
+	L2	0.997918	0.999981	0.999950	1	0.997895
+\(10^8\)	Global	0.957350	0.999341	0.999419	0.999803	0.956356
+	L1	0.991543	0.999824	0.999687	0.999957	0.991272
+	L2	0.996574	0.999919	0.999871	0.999988	0.996467
+\(10^9\)	Global	0.947221	0.998216	0.998261	0.999367	0.944335
+	L1	0.989337	0.999469	0.999023	0.999852	0.988439
+	L2	0.995422	0.999736	0.999504	0.999938	0.994987
+All twelve of your \(R_{34}\) values agree after rounding.
+
+VERIFIED. The dependence between shifts 3 and 4 dominates the measured effect. At \(10^9\), the global deficit in \(R_{34}\) is 5.278%, whereas the individual deficits in the other three measured pair ratios are below 0.18%.
+A3. Two qualifications to your interpretation
+Small classes create artificial agreement
+VERIFIED.
+Decade	Occupied L1 classes	Occupied L2 classes	Mean candidates per occupied L2 class
+\(10^6\)	91	4,409	1.78
+\(10^7\)	88	7,293	7.66
+\(10^8\)	87	7,442	55.92
+\(10^9\)	87	7,442	432.46
+PROVED. In a singleton class, the product of empirical marginal indicators equals their intersection identically.
+
+More generally, for a class containing \(m\) independent observations of two events with true probabilities \(p,q\) and joint probability \(r\),
+\[
+\mathbb E[\widehat p\widehat q]
+=pq+\frac{r-pq}{m}.
+\]
+Indeed, expand the product of the two sample means and separate equal and unequal observation indices.
+
+Consequently,
+\[
+\mathbb E[\widehat r-\widehat p\widehat q]
+=\left(1-\frac1m\right)(r-pq).
+\]
+HEURISTIC. Part of your apparent growth in residual dependence with \(X\) is therefore likely an estimation effect. The \(10^6\) level-2 result is especially susceptible.
+The original marginals are very close, but imperfect
+VERIFIED. I recomputed the previous one-variable model at \(10^9\).
+Event	Model	Arithmetic	Error in percentage points
+\(E_3\)	45.435660%	45.411104%	+0.024556
+\(E_4\)	79.900835%	79.937186%	−0.036351
+\(E_5\)	99.631054%	99.633323%	−0.002269
+\(E_6\)	99.304293%	99.313907%	−0.009614
+HEURISTIC. Your interpretation is quantitatively convincing. Cross-shift dependence accounts for most of the discrepancy. I would withdraw the stronger assertion that it accounts for the entire discrepancy.
+B. The joint local law
+B1. Exact local generating functions
+PROVED within the specified local probability model.
+
+Consider the main candidate family
+\[
+n-1=p,\qquad n-2=2^a q,
+\]
+with \(p,q\) odd primes larger than the local cutoff.
+
+For an odd prime \(\ell\), define
+\[
+\mathcal A_\ell=(\mathbb Z/\ell\mathbb Z)\setminus\{1,2\}.
+\]
+Take \(n\bmod\ell\) uniformly from \(\mathcal A_\ell\).
+
+For \(k=3,\dots,9\), put
+\[
+I_{\ell,k}=\mathbf1_{\ell\mid n-k}.
+\]
+The joint generating polynomial at \(\ell\) is exactly
+\[
+\boxed{
+G_\ell(\mathbf z)
+=
+\frac1{\ell-2}
+\sum_{r\in\mathcal A_\ell}
+\prod_{\substack{3\le k\le9\\k\equiv r\pmod\ell}}z_k.
+}
+\]
+This follows by enumerating the allowed residue classes. Each residue determines the entire indicator vector.
+
+The small primes give particularly informative expressions.
+Prime 2
+PROVED. Since \(n\) is even,
+\[
+G_2=z_4z_6z_8.
+\]
+The exponent \(a\) influences higher 2-adic valuations, which matter to the finite-size distribution of the remaining factors.
+Prime 3
+PROVED. The only allowed residue is zero.
+\[
+G_3=z_3z_6z_9.
+\]
+Thus \(n-3,n-6,n-9\) all have a forced factor 3.
+Prime 5
+PROVED. The allowed residues are \(0,3,4\).
+\[
+G_5=\frac{z_5+z_3z_8+z_4z_9}{3}.
+\]
+Prime 7
+PROVED. The allowed residues are \(0,3,4,5,6\).
+\[
+G_7=\frac{z_7+z_3+z_4+z_5+z_6}{5}.
+\]
+Primes \(\ell\ge11\)
+PROVED. All seven shifts occupy distinct allowed residue classes.
+\[
+\boxed{
+G_\ell
+=1+\frac1{\ell-2}\sum_{k=3}^9(z_k-1).
+}
+\]
+In particular,
+\[
+P(I_{\ell,i}=1)=\frac1{\ell-2},
+\]
+but for distinct shifts \(i,j\),
+\[
+P(I_{\ell,i}=I_{\ell,j}=1)=0.
+\]
+Therefore,
+\[
+\boxed{
+\operatorname{Cov}(I_{\ell,i},I_{\ell,j})
+=-\frac1{(\ell-2)^2}.
+}
+\]
+This is the elementary source of the negative dependence.
+B2. Joint distribution through a cutoff
+PROVED within the model. Define
+\[
+\omega_y(m)=\sum_{\ell\le y}\mathbf1_{\ell\mid m}.
+\]
+Under independent allowed residue choices across different primes, the Chinese remainder theorem gives
+\[
+\boxed{
+G_{\le y}(\mathbf z)
+=
+\prod_{\ell\le y}G_\ell(\mathbf z).
+}
+\]
+For any nonnegative integers \(b_3,\ldots,b_9\),
+\[
+P\bigl(\omega_y(n-k)=b_k\ \forall k\bigr)
+=
+[z_3^{b_3}\cdots z_9^{b_9}]G_{\le y}.
+\]
+The truncated survival probability is obtained by summing coefficients with \(b_k\le k\).
+
+OPEN. Transferring this exact model to actual prime-pair candidates with a growing cutoff requires additional arithmetic information. Also, the model excludes exceptional candidates involving prime powers or \(q\le y\).
+B3. Why a simple Poisson tail is dangerous here
+HEURISTIC. One possible completion is to assign independent Poisson variables of mean
+\[
+\lambda_{>y}(X)\approx
+\log\log X-\log\log y
+\]
+to represent the remaining factors.
+
+I would avoid this completion for our finite-scale predictions.
+
+For instance, an integer near \(10^9\) which already contains several small primes has a much smaller remaining cofactor. Its chance of acquiring additional distinct prime factors depends strongly on the product of the factors already present.
+
+A Poisson completion loses that information.
+
+Instead, I used the actual one-variable divisor distributions, measured independently of barriers, and imposed the joint local exclusion law as a correction.
+C. A parameter-free dependence correction
+C1. Construction
+HEURISTIC. Retain the previous local state
+\[
+s(m)=
+\left(
+\min(v_2(m),5),
+\mathbf1_{3\mid m},
+\mathbf1_{5\mid m},
+\mathbf1_{7\mid m}
+\right).
+\]
+For each state, estimate the distribution of \(\omega(m)\) from ordinary consecutive integers, with weights
+\[
+W(m)=
+\prod_{\substack{\ell\mid m\\\ell>7}}
+\frac{\ell-1}{\ell-3}.
+\]
+PROVED within the local model. This weight is the appropriate odds adjustment because
+\[
+\frac{\frac1{\ell-2}}{1-\frac1{\ell-2}}
+\bigg/
+\frac{\frac1\ell}{1-\frac1\ell}
+=
+\frac{\ell-1}{\ell-3}.
+\]
+For a fixed base residue class, write
+\[
+f_k=P(E_k\mid s(n-k))
+\]
+and measure independently
+\[
+f_{k,\ell}^{+}
+=P(E_k\mid s(n-k),\ell\mid n-k)
+\]
+using these weighted one-variable samples.
+
+Set
+\[
+r_\ell=\frac1{\ell-2}.
+\]
+The corresponding conditional probability when \(\ell\nmid n-k\) is reconstructed as
+\[
+f_{k,\ell}^{-}
+=
+\frac{f_k-r_\ell f_{k,\ell}^{+}}{1-r_\ell}.
+\]
+This preserves the original marginal.
+C2. The single-prime correction
+PROVED within the conditional model. For one prime \(\ell>7\), exactly one of the following occurs.
+- No shift is divisible by \(\ell\), with probability \(1-7r_\ell\).
+- A specified shift \(j\) is divisible by \(\ell\), with probability \(r_\ell\).
+Assuming conditional independence of the remaining factors gives
+\[
+J_\ell=
+(1-7r_\ell)\prod_{k=3}^9 f_{k,\ell}^{-}
++
+r_\ell\sum_{j=3}^9
+f_{j,\ell}^{+}
+\prod_{\substack{k=3\\k\ne j}}^9f_{k,\ell}^{-}.
+\]
+The baseline is
+\[
+J_0=\prod_{k=3}^9f_k.
+\]
+Thus the contribution of the prime is
+\[
+\Delta_\ell=J_\ell-J_0.
+\]
+HEURISTIC. My numerical implementation uses the first-order expansion across primes
+\[
+\boxed{
+S_y=J_0+\sum_{7<\ell\le y}\Delta_\ell.
+}
+\]
+I then average over the base residue classes and exponent \(a\), with the same Bateman–Horn weights as before.
+
+This distinction is important. I evaluated the exact exclusion correction separately for each prime. I did not evaluate the full multilinear interaction between every pair of correcting primes.
+
+No regression coefficients or measured barrier survival probabilities enter this construction.
+Numerical protocol
+VERIFIED. I used:
+- Ten equal-width subintervals per decade.
+- Up to one million consecutive ordinary integers per subinterval for the marginal library.
+- Complete base residue averaging modulo \(3360=32\cdot3\cdot5\cdot7\).
+- Bateman–Horn quadrature for each \(a\).
+- Prime corrections through 997.
+I found and corrected a coding error during the experiment. A conditional probability equal to zero was initially treated as missing data. The tables below use the corrected implementation.
+C3. Results across cutoffs
+VERIFIED numerical evaluation of the HEURISTIC model.
+
+All entries are survival percentages.
+Decade	\(y=7\)	\(13\)	\(31\)	\(97\)	\(251\)	\(997\)	Arithmetic
+\(10^6\)	59.6572	59.5271	59.4589	59.4430	59.4415	59.4416	60.5732
+\(10^7\)	48.8763	48.6904	48.5870	48.5570	48.5518	48.5509	48.2116
+\(10^8\)	40.6359	40.4151	40.2891	40.2499	40.2419	40.2399	40.2112
+\(10^9\)	34.2873	34.0386	33.8960	33.8501	33.8402	33.8374	33.8181
+The result at \(10^9\) is particularly informative.
+Cutoff	Absolute error, percentage points
+7	0.469141
+13	0.220462
+31	0.077873
+97	0.031997
+251	0.022075
+997	0.019243
+VERIFIED. The corrected model removes approximately 95.9% of the original discrepancy at \(10^9\).
+
+The improvement factor is approximately \(24.4\).
+
+At \(10^6\), the correction actually makes the prediction worse. I would retain that failure in any presentation of the model.
+C4. Does the correction converge?
+PROVED for the formal first-order correction, assuming valid bounded conditional probabilities.
+
+Write
+\[
+d_k=r_\ell(f_{k,\ell}^{+}-f_{k,\ell}^{-}).
+\]
+Then
+\[
+f_{k,\ell}^{-}=f_k-d_k,
+\qquad |d_k|\le r_\ell.
+\]
+Expanding \(J_\ell\) in the \(d_k\), the constant term is \(J_0\), and every linear term cancels because the marginals are preserved.
+
+Consequently,
+\[
+|\Delta_\ell|\le C_7r_\ell^2
+\]
+for an absolute constant depending only on the seven shifts.
+
+Since
+\[
+\sum_{\ell>7}\frac1{(\ell-2)^2}<\infty,
+\]
+the correction series converges absolutely.
+
+Using the prime number theorem, the residual is bounded in order by
+\[
+O\left(\frac1{y\log y}\right).
+\]
+OPEN. This proves convergence of the specified correction series. It does not prove that the resulting limit equals the true arithmetic survival probability. The finite-sample estimates of the conditional probabilities also become unreliable for very large cutoffs.
+D. Out-of-sample comparison
+I calculated the new model outputs before comparing them numerically with the published decade totals. The reference totals were already present in your message and our earlier discussion, so this is a no-refitting comparison rather than a genuinely blind experiment.
+D1. Predictions
+HEURISTIC, with numerical evaluation independently executed.
+Decade ending	BH pair count	Baseline survival	Corrected survival	Predicted barriers
+\(10^{10}\)	25,645,132	29.205024%	28.718882%	7,364,995
+\(10^{11}\)	209,166,644	25.082018%	24.576159%	51,405,126
+D2. Comparison
+VERIFIED. I checked the reference totals against the live backlands420 computation repository. I have not independently enumerated all barriers through \(10^{11}\).
+Decade	Published	Original model error	Corrected model error	Relative error
+\(10^{10}\)	7,364,958	+124,709	+37	+0.000508%
+\(10^{11}\)	51,388,572	+1,074,642	+16,554	+0.032214%
+The full comparison, including the smaller decades, is:
+Decade	Actual	Corrected prediction	Relative error
+\(10^6\)	4,755	4,702	−1.1234%
+\(10^7\)	26,931	27,129	+0.7362%
+\(10^8\)	167,336	167,401	+0.0386%
+\(10^9\)	1,088,392	1,089,057	+0.0611%
+\(10^{10}\)	7,364,958	7,364,995	+0.0005%
+\(10^{11}\)	51,388,572	51,405,126	+0.0322%
+Attempt to break the result
+VERIFIED. I repeated the last three predictions with twice as many ordinary integers per marginal sample, extending the sampling windows.
+Decade	Original sampling	Doubled sampling	Actual
+\(10^9\)	1,089,057	1,088,944	1,088,392
+\(10^{10}\)	7,364,995	7,363,674	7,364,958
+\(10^{11}\)	51,405,126	51,413,803	51,388,572
+The near-perfect agreement at \(10^{10}\) does not survive this perturbation.
+
+The doubled-sample errors at \(10^{10}\) and \(10^{11}\) are approximately −0.0174% and +0.0491%.
+
+HEURISTIC. A defensible description of the current accuracy is roughly \(0.05\%\)–\(0.1\%\) at the larger tested scales. The extraordinary \(0.0005\%\) agreement at one scale is partly accidental.
+D3. What remains unexplained?
+HEURISTIC. My ranking of the remaining mechanisms is:
+1. Interactions between two or more correcting primes.
+2. Finite-size errors in the weighted marginal distributions.
+3. Bateman–Horn errors in the pair counts.
+4. Conditional correlations arising from the actual sizes of the remaining cofactors.
+5. Exceptional prime-power candidates and increasingly relevant higher shifts.
+There is currently insufficient evidence that the relative error continues to grow systematically with \(X\).
+E. Asymptotics
+E1. The proposed growth law
+HEURISTIC. Let
+\[
+L=\log\log X.
+\]
+The natural scale of \(\omega(m)\) for ordinary integers near \(X\) is \(L\). The main cost of becoming a barrier therefore comes from shifts \(k\lesssim L\).
+
+Approximate the number of prime factors at a shift by a Poisson variable \(Z_L\) of mean \(L\).
+
+For \(0<t<1\), the Poisson lower-tail large-deviation rate is
+\[
+\log P(Z_L\le tL)
+=
+-LI(t)+O(\log L),
+\]
+where
+\[
+I(t)=1-t+t\log t.
+\]
+The accumulated logarithmic survival probability is consequently predicted to satisfy
+\[
+\begin{aligned}
+\log P(\text{barrier})
+&\approx-\sum_{k\le L}L I(k/L)\\
+&\sim-L^2\int_0^1I(t)\,dt.
+\end{aligned}
+\]
+The integral is
+\[
+\int_0^1(1-t+t\log t)\,dt
+=1-\frac12-\frac14
+=\frac14.
+\]
+This gives the conjecture
+\[
+\boxed{
+B(X)=X\exp\left[
+-\left(\frac14+o(1)\right)(\log\log X)^2
+\right].
+}
+\]
+Equivalently,
+\[
+\boxed{
+B(X)=
+\frac{X}{(\log X)^{(\frac14+o(1))\log\log X}}.
+}
+\]
+HEURISTIC. The constant you asked for is therefore
+\[
+\boxed{c=\frac14.}
+\]
+The first two prime-pair conditions introduce a contribution of order \(L\) to the logarithm of the density. They do not change this leading \(L^2\) term.
+E2. Why local dependence should preserve the constant
+HEURISTIC. For \(K\asymp L\) shifts, primes exceeding \(K\) cannot divide two different shifts simultaneously.
+
+Their aggregate pairwise interaction has scale
+\[
+K^2\sum_{\ell>K}\frac1{\ell^2}
+\asymp\frac{K}{\log K}.
+\]
+This is smaller than \(L^2\).
+
+Small primes impose much stronger residue restrictions, but their total expected contribution across the shifts has approximate scale
+\[
+K\sum_{\ell\le K}\frac1\ell
+=O(K\log\log K).
+\]
+That is also smaller than \(L^2\).
+
+These calculations support the stability of the leading constant. Establishing a matching arithmetic lower bound is considerably harder.
+E3. Which shifts matter?
+HEURISTIC.
+Shift range	Expected role
+Fixed \(k\)	Strong individual restrictions
+\(k=tL,\ 0<t<1\)	Main contribution to the logarithmic density
+\(k=L+O(\sqrt L)\)	Transition region
+\(k>(1+\epsilon)L\)	Increasingly unlikely violations
+The range \(k\sim\log\log X\) is the correct first-order scale.
+
+At our computational scales, this asymptotic description is still very crude. For example,
+\[
+\log\log 10^{11}\approx3.23.
+\]
+The arithmetic constraints on the first few shifts remain disproportionately important.
+E4. First violation at distance seven
+This part produced a concrete result.
+The first example
+VERIFIED.
+\[
+\boxed{n=16\,828\,638\,834.}
+\]
+Its preceding seven integers factor as follows.
+\(k\)	Factorization of \(n-k\)	\(\omega(n-k)\)	Test
+1	\(16\,828\,638\,833\) prime	1	Pass
+2	\(2^4\cdot1\,051\,789\,927\)	2	Pass
+3	\(3^2\cdot1\,869\,848\,759\)	2	Pass
+4	\(2\cdot5\cdot1\,682\,863\,883\)	3	Pass
+5	\(103\cdot163\cdot1\,002\,361\)	3	Pass
+6	\(2^2\cdot3\cdot1\,402\,386\,569\)	3	Pass
+7	\(7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot31\cdot73\)	8	Fail
+All displayed prime factors were checked independently by trial division.
+How minimality was checked
+PROVED. For an even candidate first violated at \(k=7\), the odd integer \(n-7\) must have at least eight distinct odd prime factors. Thus it is an odd multiple of some product of eight distinct odd primes.
+
+For an odd candidate satisfying the first condition, \(n-1\) is necessarily a power of 2.
+
+These two observations give an exhaustive finite search.
+
+VERIFIED. I ran two searches.
+- An optimized enumeration using the residue restrictions from the earlier work.
+- A separate enumeration allowing all eight-prime odd products, including those containing 3 or 5, plus the odd candidates \(2^a+1\).
+The second search tested 143,812 generated multiples through the claimed first example. Its only success was \(16,828,638,834\).
+
+The optimized search found 66 first violations at distance seven through \(10^{11}\).
+Why the first example occurs around \(10^{10}\)
+PROVED for the main candidate family. If the two primes \(p,q\) exceed 5, then \(n\equiv0\pmod3\) and \(n\not\equiv1,2\pmod5\).
+
+It follows that
+\[
+3\nmid n-7,\qquad 5\nmid n-7.
+\]
+Since \(n-7\) is odd, its smallest possible eight-prime radical is
+\[
+7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29\cdot31
+=
+6\,685\,349\,671.
+\]
+This already explains the absence of ordinary examples below \(10^9\).
+A separate rare-event heuristic
+HEURISTIC, evaluated after finding the first example.
+
+I enumerated the potential \(n-7\) products, imposed the allowed base residues and assigned three increasingly complete weights.
+Rare-event model	\(X\) where expected count reaches 1	Expected count through \(10^{11}\)
+BH pair weight and base survival	\(2.798\times10^{10}\)	22.27
+Also condition the pair on the forced prime divisors of \(n-7\)	\(2.174\times10^{10}\)	44.85
+Also correct survival of the earlier shifts	\(1.865\times10^{10}\)	66.58
+Actual	\(1.683\times10^{10}\)	66
+The mechanism is especially clear here. If \(\ell>7\) divides \(n-7\), then it automatically cannot divide any of \(n-1,\ldots,n-6\).
+
+That makes the earlier six tests easier to satisfy.
+
+The pair probability receives a local factor
+\[
+\frac{\ell}{\ell-2}.
+\]
+For the earlier survival tests, I used the corresponding first-order conditional increase
+\[
+f_k\longmapsto
+f_k+\sum_{\substack{\ell\mid n-7\\7<\ell\le997}}
+\frac{f_k-f_{k,\ell}^{+}}{\ell-3},
+\]
+capped at 1, using a fixed marginal sample near \(2\times10^{10}\).
+
+HEURISTIC. This is a particularly useful confirmation of the exclusion mechanism, although it is a retrospective test with only 66 observed events.
+F. An unconditional upper bound
+Here is the strongest rigorous contribution from this round.
+Theorem
+PROVED. Let
+\[
+B(X)=\#\{n\le X:\omega(n-k)\le k
+\text{ for every }1\le k<n\}.
+\]
+Then
+\[
+\boxed{
+B(X)\le
+X\exp\left(
+-\frac14(\log\log X)^2
++O\bigl((\log\log X)\log\log\log X\bigr)
+\right).
+}
+\]
+In particular, for every fixed \(A>0\),
+\[
+\boxed{B(X)\ll_A\frac{X}{(\log X)^A}.}
+\]
+The proof uses an elementary weighted sieve and a finite Bonferroni truncation. It requires no prime-tuples conjecture.
+
+I am making no priority claim for this bound. I checked the live Erdős #413 page, which describes Lau's weaker existence result and the original open problem, but have not established whether the following upper bound occurs elsewhere in the literature.
+Proof
+Throughout the proof let
+\[
+L=\log\log X,\qquad K=\lfloor L\rfloor.
+\]
+We may assume \(X\) is sufficiently large, and discard \(n\le K\) at a cost of \(O(K)\).
+Step 1. Keep only a restricted set of prime divisors
+Choose an even integer
+\[
+R=2\lceil10L^2\rceil
+\]
+and put
+\[
+z=X^{1/(4R)}.
+\]
+For each \(1\le k\le K\), define
+\[
+W_k(n)=\sum_{K<p\le z}\mathbf1_{p\mid n-k}.
+\]
+Every barrier satisfies
+\[
+W_k(n)\le\omega(n-k)\le k.
+\]
+For arbitrary \(0<t_k\le1\),
+\[
+\mathbf1_{\{W_k(n)\le k\ \forall k\}}
+\le\prod_{k=1}^K t_k^{W_k(n)-k}.
+\]
+Indeed, if all the inequalities hold, every factor on the right is at least 1. Otherwise the left side vanishes.
+
+Consequently,
+\[
+B(X)\le K+
+\left(\prod_{k=1}^Kt_k^{-k}\right)
+\sum_{n\le X}\prod_{k=1}^Kt_k^{W_k(n)}.
+\]
+The extension of the last sum to all positive \(n\le X\) is harmless, with \(W_k\) defined by its divisibility indicators.
+Step 2. Exploit the exclusion between shifts
+For each prime \(K<p\le z\), define
+\[
+u_p(n)=\sum_{k=1}^K
+(1-t_k)\mathbf1_{p\mid n-k}.
+\]
+Because \(p>K\), at most one of the shifts is divisible by \(p\). Hence
+\[
+0\le u_p(n)\le1
+\]
+and
+\[
+\prod_{k=1}^Kt_k^{W_k(n)}
+=
+\prod_{K<p\le z}(1-u_p(n)).
+\]
+Write
+\[
+A=\sum_{k=1}^K(1-t_k),
+\qquad
+\mu=\sum_{K<p\le z}\frac1p.
+\]
+For distinct primes \(p_1,\ldots,p_j\), the Chinese remainder theorem gives
+\[
+\sum_{n\le X}\prod_{i=1}^ju_{p_i}(n)
+=
+X\prod_{i=1}^j\frac A{p_i}
++O(A^j).
+\]
+To see this explicitly, expand the product over all choices of shifts \(k_1,\ldots,k_j\). Each choice determines exactly one residue class modulo \(p_1\cdots p_j\), containing
+\[
+\frac{X}{p_1\cdots p_j}+O(1)
+\]
+integers in the interval. The sum of the coefficients is \(A^j\).
+Step 3. Apply Bonferroni
+Since \(R\) is even, the Bonferroni inequality yields
+\[
+\prod_p(1-u_p(n))
+\le
+\sum_{j=0}^R(-1)^j
+\sum_{p_1<\cdots<p_j}
+\prod_{i=1}^ju_{p_i}(n).
+\]
+Summing over \(n\le X\) and applying Step 2 gives
+\[
+\begin{aligned}
+\sum_{n\le X}\prod_p(1-u_p(n))
+&\le
+X\sum_{j=0}^R(-1)^j
+\sum_{p_1<\cdots<p_j}
+\frac{A^j}{p_1\cdots p_j}\\
+&\quad+
+O\left(\sum_{j=0}^R(Az)^j\right).
+\end{aligned}
+\]
+The error is at most \(X^{1/3}\) for sufficiently large \(X\), since
+\[
+R\log z=\frac14\log X,
+\qquad
+R\log(K+1)=o(\log X).
+\]
+The truncated main term differs from the full Euler product by at most
+\[
+\sum_{j>R}\frac{(A\mu)^j}{j!}.
+\]
+By Mertens' estimate for reciprocal primes,
+\[
+\mu
+=
+\log\log z-\log\log K+O(1)
+=
+L+O(\log L).
+\]
+In particular, \(A\mu\le2L^2\) for sufficiently large \(X\).
+
+Since \(R\ge20L^2\), the factorial bound \(j!\ge(j/e)^j\) shows that the omitted tail is
+\[
+O(e^{-10L^2}).
+\]
+The full Euler product satisfies
+\[
+\prod_{K<p\le z}\left(1-\frac A p\right)
+\le e^{-A\mu}.
+\]
+We therefore obtain
+\[
+\sum_{n\le X}\prod_{k=1}^Kt_k^{W_k(n)}
+\le
+Xe^{-A\mu}
++O(Xe^{-10L^2}+X^{1/3}).
+\]
+Step 4. Optimize the weights
+Choose
+\[
+\boxed{t_k=\frac{k}{L}.}
+\]
+These weights belong to \((0,1]\).
+
+We have
+\[
+A=\sum_{k=1}^K\left(1-\frac{k}{L}\right)
+=\frac L2+O(1).
+\]
+Consequently,
+\[
+-A\mu=-\frac12L^2+O(L\log L).
+\]
+The logarithm of the prefactor from Step 1 is
+\[
+\begin{aligned}
+\log\prod_{k=1}^Kt_k^{-k}
+&=\sum_{k=1}^K k\log\frac Lk\\
+&=L^2\int_0^1x\log(1/x)\,dx
++O(L\log L)\\
+&=\frac14L^2+O(L\log L).
+\end{aligned}
+\]
+Combining these estimates gives
+\[
+\begin{aligned}
+B(X)
+&\le
+X\exp\left(
+-\frac12L^2+\frac14L^2+O(L\log L)
+\right)\\
+&\quad+
+O\left(
+e^{L^2/4+O(L\log L)}
+(Xe^{-10L^2}+X^{1/3})
++K\right).
+\end{aligned}
+\]
+The last error is negligible compared with the first term.
+
+Thus
+\[
+\boxed{
+B(X)\le
+X\exp\left(-\frac14L^2+O(L\log L)\right).
+}
+\]
+This proves the theorem. \(\square\)
+F1. Why I think this theorem matters
+PROVED. This bound is stronger asymptotically than an upper bound obtained by applying only the first two or three barrier conditions.
+
+It uses a growing number of shifts, and the same prime-exclusion structure that explains the numerical correction is what allows the weighted sieve to factor.
+
+HEURISTIC. The striking point is that the constant \(1/4\) emerges independently from two approaches.
+Approach	Leading exponent
+Poisson lower-tail heuristic	\(-L^2/4\)
+Unconditional weighted-sieve upper bound	\(-L^2/4\)
+OPEN. The missing direction is a lower bound of comparable logarithmic order. The proof deliberately ignores large prime factors, which is safe for an upper bound. Reintroducing those factors while guaranteeing every inequality is the difficult part.
+G. Is the formula ready to become a conjecture?
+I would separate two statements.
+Conjecture 1 — logarithmic asymptotic
+HEURISTIC / OPEN.
+\[
+\boxed{
+\lim_{X\to\infty}
+\frac{\log(X/B(X))}{(\log\log X)^2}
+=\frac14.
+}
+\]
+PROVED. The theorem above establishes
+\[
+\liminf_{X\to\infty}
+\frac{\log(X/B(X))}{(\log\log X)^2}
+\ge\frac14.
+\]
+OPEN. The reverse inequality would in particular establish infinitely many barriers, solving Erdős #413.
+
+I consider this a well-motivated precise conjecture.
+Conjecture 2 — multiplicative asymptotic for the finite-scale model
+OPEN. I would not yet assert
+\[
+B(X)\sim B_{\mathrm{corrected}}(X).
+\]
+The finite-scale implementation uses a first-order expansion, empirically sampled one-variable distributions, a fixed number of shifts and numerical cutoffs. Those choices require further development before defining a canonical asymptotic equivalent.
+Final assessment
+Classification	Findings
+PROVED	Exact local generating functions, negative prime-level covariance, convergence of the bounded first-order correction, finite-class estimation bias, unconditional upper bound with constant \(1/4\).
+VERIFIED	Your complete table through \(10^9\), all \(R_{34}\), additional pair and triple ratios, corrected numerical predictions, sensitivity to sampling, first distance-seven violation and 66 such violations through \(10^{11}\).
+HEURISTIC	The dependence-corrected barrier formula, approximately 0.05% accuracy at the larger tested scales, rare-event prediction, matching logarithmic growth law.
+OPEN	A matching lower bound, a multiplicative asymptotic, and the infinitude of barriers.
+The single most useful next experiment
+HEURISTIC recommendation. Compute the second-order prime-interaction correction, starting with pairs of primes in \(11\le p<q\le97\).
+
+For each pair define
+\[
+\Delta_{p,q}=J_{p,q}-J_p-J_q+J_0,
+\]
+where \(J_{p,q}\) imposes both prime-exclusion laws simultaneously and uses independently measured one-variable distributions conditioned on divisibility by \(p\) and \(q\).
+
+Then evaluate
+\[
+S^{(2)}
+=
+J_0+\sum_p\Delta_p+\sum_{p<q}\Delta_{p,q}.
+\]
+Freeze the entire procedure before computing the next decade.
+
+The critical test is whether the second-order correction explains a reproducible part of the remaining \(0.03\%\)–\(0.05\%\) discrepancy.
+
+If it does, we would have evidence for a systematically improvable arithmetic expansion. The unconditional upper bound already gives that expansion a particularly interesting asymptotic target.
