@@ -1,0 +1,699 @@
+Erdős #413 — Round 5
+PROVED, conditional on Dirichlet GRH — The Chen head and a graded barrier tail can be obtained on the same integers.
+
+I obtain two explicit profiles, each with the requested leading counting exponent.
+Shift \(k\)	Profile A	Profile B
+1	\(n-1\) prime	\(n-1\) prime
+2	\(\omega(n-2)\le3\)	\(\omega(n-2)\le3\)
+\(3\le k\le26\)	\(k+20\)	\(k+21\)
+27	\(k+20\)	\(k\)
+\(k\ge28\)	\(k\)	\(k\)
+Certified positive margin	0.00590841	0.00789152
+Both profiles give at least
+\[
+\boxed{X\exp\left(-\left(\frac14+o(1)\right)
+(\log\log X)^2\right)}
+\]
+integers up to \(X\).
+
+The two existence assertions are separate. I have not proved that the same population satisfies both profiles simultaneously.
+
+VERIFIED. I executed the exact-arithmetic certificate twice successfully, including the final version.
+- Complete Round 5 mathematical proof (`round5-proof.md`)
+- Standalone exact-arithmetic certificate — round5.py (`round5.py`)
+The proof is ready for adversarial review. It has not yet been independently reviewed or formally verified.
+
+There is also an important correction to Round 4. An unconditional exponential-saving distribution theorem for primes does exist. I discuss its precise relevance in Section 6.
+1. Status of the November 2026 GRH announcement
+VERIFIED — Source inspection, without independently replaying the formal proof.
+
+I opened the following sources.
+- Levent Alpöge's original announcement, dated 20 November 2026, describes the claimed proof and formalisation.
+- Michael Rubinstein's University of Waterloo page records the original announcement, the subsequent shorter Lean development and the available expository material.
+- Rubinstein's independent Lean verification report reports successful compilation, axiom checks, kernel replay of 175,187 modules and an independent typechecker verification of the relevant declarations.
+OPEN — My independent verification. I have not replayed those developments, checked their mathematical definitions against every convention used here, or independently reconstructed the claimed proof. I cannot certify the wider mathematical community's final assessment.
+
+Throughout this answer, GRH remains an explicit assumption. None of the mathematical conclusions below depends on accepting that announcement.
+2. Conditional theorem
+Theorem R″ — Chen head with a graded tail
+PROVED, conditional on GRH.
+
+Let
+\[
+L=\log\log X.
+\]
+For either choice
+\[
+(C,K_0)=(20,28)\quad\text{or}\quad(21,27),
+\]
+there are at least
+\[
+X\exp\left(-\left(\frac14+o(1)\right)L^2\right)
+\]
+integers \(X/2<n\le X\) satisfying simultaneously
+\[
+\begin{aligned}
+n-1&=p\text{ prime},\\
+\Omega((p-1)/2)&\le2,\\
+\omega(n-k)&\le k+C &&(3\le k<K_0),\\
+\omega(n-k)&\le k &&(K_0\le k<n).
+\end{aligned}
+\]
+The construction additionally satisfies
+\[
+n\equiv(0,0,0,5)\pmod{(4,3,5,7)}.
+\]
+In particular,
+\[
+\omega(n-2)=\omega(p-1)\le3.
+\]
+The count is a lower bound with the indicated leading exponent. I am not claiming an asymptotic equivalent.
+What changed from Round 4?
+PROVED, conditional on GRH. Three changes make the intersection possible.
+1. GRH supplies sufficiently strong distribution estimates for the prime sequence and the switched triple-product sequence.
+2. A preliminary block sieve handles all growing-dimension conditions at a very small total modulus exponent.
+3. The remaining large-prime sieve has dimension one. This avoids the hypothesis caveat identified in the Round 4 adversarial review.
+The resulting architecture is
+Prime variable p = n − 1
+        │
+        ├── Fixed small-prime progression
+        ├── Prescribed factors at shifts 3,...,H
+        ├── Growing-dimensional Brun blocks
+        │
+        └── One-dimensional linear sieve on (p−1)/2
+                     │
+                     ├── Chen subtraction
+                     ├── Switched triple upper bound
+                     └── Tail violation subtraction
+                                  │
+                             Positive mass
+Every subtraction refers to the same underlying population.
+3. The six obstacles
+3(a). Distribution error versus population size
+PROVED, conditional on GRH — Resolved.
+
+Write
+\[
+Q=X^{1/2-\eta}
+\]
+for fixed \(\eta>0\).
+
+Under Dirichlet GRH, a reduced progression modulo \(q\le X\) has prime-counting error
+\[
+O\left(\sqrt X\log^{O(1)}X\right).
+\]
+A standard account of the GRH distribution estimate is given in Kedlaya's notes on Bombieri–Vinogradov.
+
+Suppose that, after expansion of the sieve, each modulus has multiplicity at most \(X^{o(1)}\). Then the total distribution error is at most
+\[
+X^{1/2+o(1)}Q
+=X^{1-\eta+o(1)}.
+\]
+Since
+\[
+\exp(-L^2/4)=X^{-o(1)},
+\]
+we have
+\[
+X^{1-\eta+o(1)}
+=o\left(X\exp(-(1/4+o(1))L^2)\right).
+\]
+Thus your proposed mechanism for overcoming the size discrepancy is correct.
+
+The substantive work is establishing the corresponding result for the switched sequence and proving the multiplicity bound.
+3(b). The switched triple-product sum
+PROVED, conditional on GRH — Resolved.
+
+This was the main analytic question.
+
+Consider ordered products
+\[
+s=ruv,\qquad
+X^{0.105}\le r\le X^{1/3}<u,v,
+\]
+where \(r,u,v\) are primes and \(2s+1\) lies in the original prime-counting interval.
+
+The required estimate is an equidistribution bound for these products in reduced residue classes.
+
+A naive application of GRH to one prime at a time loses too much. Summing a square-root error over the other two prime variables is insufficient.
+
+The useful observation is that GRH also controls twisted prime sums, which permits separation of the product cutoff.
+Conditional distribution lemma
+For a nonprincipal Dirichlet character \(\chi\bmod q\), with \(q\le X\), one has
+\[
+\sum_{\substack{r,u,v\ \mathrm{in\ the\ stated\ ranges}\\
+ruv\le Y}}
+\chi(ruv)
+\ll \sqrt X\log^{O(1)}X
+\]
+uniformly for \(Y\asymp X\).
+Proof
+Under GRH, for
+\[
+\sigma\ge\frac12+\frac1{\log X},
+\qquad |t|\le3X^5,
+\]
+the logarithmic derivative satisfies
+\[
+\frac{L'}{L}(\sigma+it,\chi)
+\ll\log^{O(1)}X.
+\]
+A direct derivation uses the zero-free half-plane under GRH, Borel–Carathéodory applied to \(\log L\), and Cauchy's derivative estimate. The details are in Section 1 of the linked proof.
+
+Apply truncated Perron's formula to
+\[
+-\frac{L'}{L}(z+i\tau,\chi).
+\]
+Moving the contour gives, uniformly for \(U\le X\) and \(|\tau|\le X^4\),
+\[
+\sum_{m\le U}\Lambda(m)\chi(m)m^{-i\tau}
+\ll\sqrt U\log^{O(1)}X.
+\]
+Remove prime powers and apply partial summation. For every prime interval \(\mathcal I\subseteq[2,X]\),
+\[
+\sum_{\ell\in\mathcal I}
+\frac{\chi(\ell)}{\ell^{1/2+it}}
+\ll\log^{O(1)}X.
+\]
+Now form three finite Dirichlet polynomials, one for each prime interval.
+
+Their product on the line \(\Re z=1/2\) is bounded by a fixed power of \(\log X\). A second application of Perron's formula enforces \(ruv\le Y\). Moving to that line gives the required square-root estimate.
+
+The sharp cutoff error is controlled using a half-integer endpoint and the fact that an integer has at most six ordered representations as a product of three primes.
+
+Finally, character orthogonality yields the corresponding progression estimate.
+
+The principal character requires one additional correction. A triple lost through non-coprimality with \(q\) contains a prime divisor of \(q\) of size at least \(X^{0.105}\). Its contribution is therefore bounded by
+\[
+O\left(\frac{\omega(q)X^{0.895}}{\phi(q)}\right).
+\]
+Summing this over the moduli gives
+\[
+O(X^{0.895}\log^{O(1)}X),
+\]
+which is negligible. ∎
+
+PROVED, conditional on GRH. This argument requires GRH for Dirichlet \(L\)-functions only. It does not require an additional hypothesis for higher-degree automorphic \(L\)-functions or a separate conjecture about Type II sums.
+3(c). Growing divisor-function weights
+PROVED — Resolved by counting the actual multiplicities.
+
+A blanket estimate of the form
+\[
+\tau(q)^{O(H)},\qquad H\asymp L,
+\]
+would be dangerous. The maximal-order estimate for \(\tau(q)\) does not automatically make this \(X^{o(1)}\).
+
+Instead, count how a fixed modulus can arise in the expansion.
+
+The components are:
+- the fixed progression;
+- prescribed prime factors;
+- block-sieve divisors;
+- one linear-sieve divisor;
+- one additional forced divisor.
+Each prime dividing the modulus has only a bounded number of choices concerning which of these components contain it.
+
+The primes needing a shift label are precisely those in the prescribed-factor and block-sieve expansions. There are only \(O(HL)\) of these.
+
+Consequently, a fixed modulus has multiplicity at most
+\[
+\exp\left(
+O(\omega(q))+O(HL\log H)
+\right).
+\]
+Since
+\[
+\omega(q)=O\left(\frac{\log X}{L}\right)
+\]
+and \(H=O(L)\), this becomes
+\[
+\boxed{X^{o(1)}}.
+\]
+The extra choices of violation shift and telescoping polynomial contribute only subpower factors.
+
+This argument is important because it avoids assuming uniformity in an unbounded exponent of a published divisor-weighted distribution theorem.
+3(d). Growing-dimensional sieve on the prime variable
+PROVED, conditional on GRH — Resolved with a separate preliminary sieve.
+
+Use
+\[
+H=\lceil10L\rceil,\qquad
+w=L^{3/2},\qquad
+z=X^{L^{-5}},
+\]
+and
+\[
+W=2\prod_{\ell\le w}\ell.
+\]
+Impose \(n\equiv0\) at all small primes except
+\[
+n\equiv5\pmod7,
+\]
+with \(n\equiv0\pmod4\).
+
+For \(3\le k\le H\), the forced small-prime count is
+\[
+s_k=\omega(k)-\mathbf1_{7\mid k}
++\mathbf1_{k\equiv5\pmod7}.
+\]
+The prescribed-count and reserve parameters are
+\[
+T_k=k+C\mathbf1_{k<K_0},
+\]
+\[
+h_k=
+\min\left(T_k+1-s_k,\ 40+\lfloor\sqrt k\rfloor\right),
+\]
+\[
+a_k=
+\min\left(\lfloor L\rfloor,\ T_k+1-s_k-h_k\right).
+\]
+Assign exactly \(a_k\) distinct prime factors in \((w,z]\) to shift \(k\), with disjoint prime sets.
+
+On the unassigned primes of this interval forbid the residues corresponding to shifts \(2,\ldots,H\).
+
+The relevant local probability is
+\[
+\frac1{\ell-1},
+\]
+because we are sieving the prime variable.
+
+On the switched variable \(s=(p-1)/2\), the forbidden tail residues are
+\[
+s\equiv\frac{k-2}{2}\pmod\ell.
+\]
+The head residue changes from avoiding \(s=0\) to avoiding \(2s+1=0\).
+
+For \(\ell>w>H\) all these roots are distinct reduced residues, with identical local avoidance products in the two applications.
+Counting exponent
+PROVED, conditional on GRH. The replacement of \(1/\ell\) by \(1/(\ell-1)\) preserves the leading exponent.
+
+For an assigned prime the relative weight is exactly
+\[
+\frac1{\ell-H}.
+\]
+Its sum over \((w,z]\) is \(L+O(\log L)\).
+
+Even after deleting \(O(L^2)\) already selected primes, the available total weight remains \(L+o(L)\), because each prime contributes \(O(1/w)\).
+
+Thus the common normalising mass satisfies
+\[
+\log(M/X)
+=-(H-1)L+
+\sum_{k=3}^{H}
+\left(a_k\log L-\log(a_k!)\right)
++o(L^2).
+\]
+From the reserve definition,
+\[
+\frac{a_k}{L}
+=\min(k/L,1)+o(1)
+\]
+uniformly in the window.
+
+Stirling's formula and a Riemann sum yield
+\[
+\begin{aligned}
+\log(M/X)
+&=-L^2\int_0^1(1-u+u\log u)\,du+o(L^2)\\
+&=-\frac14L^2+o(L^2).
+\end{aligned}
+\]
+Hence the Chen construction retains the desired leading exponent.
+A subtlety for shifts beyond \(H\)
+PROVED, conditional on GRH. A prescribed prime at an earlier shift \(j\) can also divide \(n-k\) when \(k>H\), whenever
+\[
+k\equiv j\pmod\ell.
+\]
+Simply treating this as a fresh independent divisibility event would leave a gap.
+
+The linked proof handles this by summing over assignments. At a required prescribed prime \(\ell\), the earlier label \(j\) is uniquely determined because \(\ell>H\). Replacing that prime by an unused prime of the same shift label bounds its relative inclusion weight by
+\[
+\frac{a_j}{L-o(L)}
+\frac1{\ell-H}
+\le\frac{1+o(1)}{\ell-H}.
+\]
+The replacement argument can be iterated while preserving previous inclusions.
+
+This leads to a uniform upper weight of
+\[
+\prod_{\ell\mid d}\frac{1.1}{\ell-1-H}
+\]
+for forced large-shift divisors, after the assignment sum. No approximation of the whole product by \(1+o(1)\) is needed.
+3(e). The modulus budget
+PROVED, conditional on GRH — Resolved by redesigning the schedule.
+
+The old \(0.987\) schedule cannot simply be retained. Halving its roughness exponents is also insufficient as a justification, because we need to preserve the positive Chen margin.
+
+I used the following replacement schedule.
+\[
+y_b=X^{1/(11500\cdot2^b)},
+\]
+\[
+m_b=\min\left(H,\lfloor7(3/2)^b\rfloor\right),
+\]
+\[
+R_b=4m_b+6.
+\]
+On \((w,z]\), use
+\[
+R_*=2\lceil100HL\rceil.
+\]
+For the remaining linear sieve and forced divisors use
+\[
+D=0.4889,\qquad \rho=0.48.
+\]
+The block budget is
+\[
+\begin{aligned}
+\beta
+&\le\sum_{b\ge0}
+\frac{28(3/2)^b+6}{11500\cdot2^b}\\
+&=\frac{124}{11500}.
+\end{aligned}
+\]
+Therefore
+\[
+\boxed{D+\beta<0.4997<\frac12.}
+\]
+The prescribed factors, fixed progression and preliminary \((w,z]\) block contribute only \(o(1)\) to the exponent.
+Component	Modulus exponent
+Fixed progression	\(o(1)\)
+Prescribed prime factors	\(o(1)\)
+Initial Brun block	\(o(1)\)
+Remaining Brun blocks	\(\le0.010782609\)
+Linear sieve and forced divisor combined	\(\le0.4889\)
+Total	\(<0.4997+o(1)\)
+VERIFIED. The exact rational certificate checks the strict budget inequality.
+Block loss
+PROVED. For a block, write \(Z_b\) for the number of violated local conditions and use the even Bonferroni polynomial
+\[
+U_b=\sum_{j=0}^{R_b}(-1)^j\binom{Z_b}{j}.
+\]
+The upper-minus-true error is bounded by
+\[
+D_b=\binom{Z_b}{R_b}.
+\]
+With \(V_b\) the exact local avoidance probability and \(\lambda_b\) the sum of excluded local probabilities,
+\[
+\frac{\mathbb E D_b}{V_b}
+\le V_b^{-1}\frac{\lambda_b^{R_b}}{R_b!}.
+\]
+Uniformly for the larger blocks,
+\[
+\lambda_b\le0.7m_b,\qquad V_b^{-1}\le3^{m_b}.
+\]
+Using \(R!\ge(R/e)^R\),
+\[
+\frac{\mathbb E D_b}{V_b}
+\le\frac1{64}\left(\frac3{16}\right)^{m_b}.
+\]
+Summation, together with the vanishing first-block loss, gives eventually
+\[
+\Delta<10^{-4}.
+\]
+I use the upper multiplier \(E=1.001\).
+Avoiding the Round 4 vector-sieve caveat
+PROVED. The preliminary blocks stop at \(y_0\). Above \(y_0\) only the head coordinate remains to be sieved.
+
+The required external sieve theorem is therefore the ordinary one-dimensional Rosser–Iwaniec linear sieve in Heath-Brown–Li, Section 3.1, equations (7)–(9).
+
+Its stated density range includes zero.
+
+The large-prime linear sieve and preliminary blocks have disjoint prime supports. Their polynomial bounds can be combined by telescoping. This removes the need to invoke Proposition 1 with a density on the boundary of its printed hypotheses.
+3(f). Parity
+PROVED. The conclusion is
+\[
+\Omega((p-1)/2)\le2.
+\]
+It allows
+\[
+p-1=2qr
+\]
+with distinct odd primes \(q,r\).
+
+Such a value has
+\[
+\omega(p-1)=3.
+\]
+Therefore the construction leaves tolerance 1 at shift 2.
+
+OPEN. Nothing in this argument proves \(\omega(n-2)\le2\). The prime-pair difficulty identified in Round 4 remains.
+4. The decisive numerical certificate
+4.1. Chen margin
+PROVED, conditional on GRH.
+
+Let \(F,f\) be the standard linear-sieve functions and put
+\[
+A(u)=\frac{uF(u)}{2e^\gamma},
+\qquad
+B(u)=\frac{uf(u)}{2e^\gamma}.
+\]
+Use \(a=0.105\).
+
+The Chen inequality is the same combinatorial inequality as in Round 4,
+\[
+S-\frac12\sum_\ell S_\ell-\frac12N-O(X^{1-a}).
+\]
+The switched count is now performed inside the preliminary graded population.
+
+The two integrals are
+\[
+J=\int_a^{1/3}
+\frac{A((D-t)/a)}{t(D-t)}\,dt,
+\]
+and
+\[
+I=\int_a^{1/3}
+\frac{\log(2-3t)}{t(1-t)}\,dt.
+\]
+With the common normalisation specified in the proof, the surviving Chen mass is at least
+\[
+G=
+\frac{B(D/a)-\Delta A(D/a)}{D}
+-\frac E2\left(J+\frac ID\right).
+\]
+VERIFIED. The exact numerical enclosures are
+Quantity	Certified bound
+\(B(D/a)/D\)	\(\ge2.66210215\)
+\(A(D/a)\)	\(\le1.31280672\)
+\(J\)	\(\le4.25326347\)
+\(I\)	\(\le0.46257894\)
+Chen margin before preliminary-block losses	\(\ge0.06238907\)
+Chen margin after preliminary-block losses	\(\ge0.05952084\)
+The factor of two in switching is included. The switched variable has half the underlying interval length, and the change from \(W\) to \(W/2\) doubles the progression density. These factors cancel.
+4.2. Tail violation costs
+PROVED, conditional on GRH.
+
+For a violation requiring \(h\) distinct prime factors above the shift cutoff, choose \(r<\rho h\) and apply
+\[
+\sum_{\substack{d\mid n-k\\
+\omega(d)=r\\
+d\ \mathrm{squarefree}}}
+(\rho-\log_Xd)_+
+\ge
+\binom hr(\rho-r/h),
+\]
+with the primes of \(d\) required to exceed the cutoff.
+
+For a forced divisor \(d=X^t\), reduce the remaining linear-sieve level to \(X^{D-t}\).
+
+The normalised linear-sieve upper multiplier is bounded by
+\[
+(E+o(1))
+\frac{A(\max(1,(D-t)/a))}{D-t}.
+\]
+The useful cancellation is
+\[
+\frac{\rho-t}{D-t}\le1.
+\]
+Consequently the violation cost is bounded by
+\[
+\boxed{
+Q_k
+=
+2.76
+\min_{0\le r<0.48h_k}
+\frac{\mu_k^r}
+{(h_k)_r(1-r/(0.48h_k))}
+}
+\]
+where
+\[
+\mu_k=8.62+0.694b(k),
+\]
+and
+\[
+b(k)=\min\{b\ge0:7(3/2)^b\ge k\}.
+\]
+The constant 2.76 is certified from
+\[
+\frac{EA(D/a)}{\rho}<2.76.
+\]
+This is the replacement for the old cost table. It incorporates the smaller distribution budget and the linear-sieve cost of retaining the Chen head.
+4.3. Infinite tail
+PROVED, conditional on GRH.
+
+For \(2500\le k\le H\), the reserve is
+\[
+h_k=40+\lfloor\sqrt k\rfloor.
+\]
+The elementary inequalities in the certificate establish
+\[
+\mu_k\le h_k/4.
+\]
+Taking \(r=\lfloor h_k/3\rfloor\) gives
+\[
+Q_k\le10(3/8)^{\lfloor h_k/3\rfloor}.
+\]
+Grouping by \(\lfloor\sqrt k\rfloor\) gives
+\[
+\sum_{2500\le k\le H}Q_k<10^{-8}.
+\]
+For \(k>H\), a violation requires at least \(\lfloor k/2\rfloor\) primes above \(w\). The large-shift multiplicity argument gives
+\[
+\mu_k\le1.2L
+\]
+eventually. Since \(k>10L\), the same geometric bound applies, and these charges sum to \(o(1)\).
+
+This handles all shifts, including those outside the prescribed window.
+4.4. Final subtraction
+VERIFIED. The exact-arithmetic output gives the following.
+Quantity	Profile A	Profile B
+\(C\)	20	21
+\(K_0\)	28	27
+Chen margin lower bound	0.05952084	0.05952084
+Finite violation cost upper bound	0.05361243	0.05162932
+Intermediate tail upper bound	\(10^{-8}\)	\(10^{-8}\)
+Certified net lower bound	0.00590841	0.00789152
+PROVED, conditional on GRH. In both cases the number of survivors is at least
+\[
+(0.005+o(1))M.
+\]
+Since the normalising mass satisfies
+\[
+M=X\exp(-(1/4+o(1))L^2),
+\]
+this completes the conditional theorem.
+
+OPEN. I have not established optimality of either profile. In particular, the Round 4 cap-12, exact-from-6 profile has not been recovered with the prime head.
+5. Which code I executed
+VERIFIED. I ran the following scripts during this round.
+Script	Purpose	Arithmetic
+explore5.py	Preliminary tolerance search	Floating point
+test5.py	Alternative weighted violation costs	Floating point
+test5b.py	Improved block schedule search	Floating point
+head5.py	Preliminary Chen integral enclosures	Exact
+round5.py (`round5.py`)	Final certificate, executed twice successfully	Exact
+Only the final certificate is needed to reproduce the certified inequalities.
+
+Run from the outputs directory:
+python round5.py
+The final output was
+f 266210215 266210216 units 1e-8
+A 131280671 131280672 units 1e-8
+J 425326346 425326347 units 1e-8
+I 46257893 46257894 units 1e-8
+bare 6238907 6238908 units 1e-8
+head 5952084 5952085 units 1e-8
+20 28 finite upper 5361243 net lower 590841 units 1e-8
+21 27 finite upper 5162932 net lower 789152 units 1e-8
+The script uses:
+- integer enclosures on a mesh of \(1/50000\) for the delay differential equations;
+- 4,000 rational integration intervals;
+- a convergent logarithm series with an explicit remainder;
+- rational upper bounds for all charges through shift 2,499;
+- a geometric-series certificate for the remaining intermediate tail.
+No additional Python packages are required.
+
+OPEN. The certificate establishes the finite inequalities. It does not certify the analytic proof, the GRH assumption or the external sieve theorem.
+6. Unconditional sanity check
+A correction to my Round 4 assessment
+PROVED — Published unconditional result.
+
+The statement that available unconditional distribution estimates necessarily save only a fixed power of \(\log X\) is too broad.
+
+Ford, Green, Konyagin, Maynard and Tao's Long gaps between primes, Section 7, especially Lemma 7.2 and equations (7.2)–(7.3) contains a significantly stronger estimate after excluding one possible exceptional prime.
+
+For fixed \(\epsilon>0\), their argument yields a choice of \(B\), either 1 or a prime, such that
+\[
+\sum_{\substack{q<X^{1/2-\epsilon}\\(q,B)=1}}
+\max_{(a,q)=1}
+\max_{y\le X}
+\left|
+\pi(y;q,a)-\frac{\pi(y)}{\phi(q)}
+\right|
+\ll X\exp(-c\sqrt{\log X})
+\]
+with an appropriate positive constant \(c\).
+
+The possible exceptional prime arises from the Landau–Page exceptional-character mechanism.
+
+This is strong enough in absolute size because
+\[
+\sqrt{\log X}\gg(\log\log X)^2.
+\]
+Can it absorb the growing multiplicities?
+PROVED — For the prime distribution error, subject to excluding the exceptional prime.
+
+The multiplicity argument above can be sharpened to
+\[
+m(q)\le
+\exp(O(HL\log H))\,\tau(q)^{O(1)}.
+\]
+The first factor has logarithm \(O(L^2\log L)\), which remains much smaller than \(\sqrt{\log X}\).
+
+For the remaining fixed divisor power, write \(E(q)\) for the maximal progression error. Cauchy–Schwarz gives
+\[
+\sum_q\tau(q)^A E(q)
+\le
+\left(\sum_q E(q)\right)^{1/2}
+\left(\sum_q\tau(q)^{2A}E(q)\right)^{1/2}.
+\]
+The second sum is bounded by \(X\log^{O_A(1)}X\) using the trivial progression bound and standard divisor sums.
+
+Therefore the weighted error retains an exponential saving of the form
+\[
+X\exp(-c'\sqrt{\log X}).
+\]
+This remains negligible relative to the graded population.
+What remains unresolved unconditionally?
+OPEN. There are two separate issues.
+
+First, the switched product sequence. The unconditional result just cited concerns primes. One needs an analogous estimate for the ordered three-prime products in the switched count, with the appropriate exceptional-conductor treatment.
+
+The usual published Heath-Brown–Li Lemma 2 gives arbitrary fixed logarithmic savings. Those are insufficient for this population as written. Heath-Brown–Li, Section 3.5.
+
+Second, the exceptional prime. The population currently puts every small prime into \(W\) and uses every prime in the preliminary sieve ranges. If the exceptional prime occurs there, the displayed exponential-saving estimate cannot simply be invoked for the resulting moduli.
+
+Removing or separately controlling that prime must be compatible with:
+- the prescribed-factor count;
+- the requirement that \((p-1)/2\) is a \(P_2\);
+- the switched upper bound;
+- the exact tail conditions.
+HEURISTIC. The effect of one exceptional prime on the tail may be absorbable by an additional unit of reserve. Its effect on the Chen head requires more care, because allowing an extra factor there could destroy the \((0,1)\) profile.
+Other distribution results
+Source	Relevant contribution	Sufficient directly?
+Ordinary Bombieri–Vinogradov	Fixed logarithmic savings	No
+Ford–Green–Konyagin–Maynard–Tao, §7	Exponential saving with an exceptional-prime exclusion	Yes for the prime error alone
+Sedunova, Proposition 1	Explicit conductor-dependent Vaughan inequality	Useful for reconstructing stronger estimates
+Maynard, well-factorable estimates	Distribution beyond \(1/2\) for structured weights	No direct application established
+Heath-Brown–Li, Lemma 2	Weighted distribution for products of primes	Published logarithmic error is insufficient
+OPEN. I did not establish an unconditional version of Theorem R″. The literature check does, however, materially change the assessment of what an unconditional attempt would require.
+7. Final assessment
+Claim	Status	Weakest step or qualification
+November 2026 GRH announcement and public Lean verification reports exist	VERIFIED — sources	No independent kernel replay by me
+GRH controls the full prime distribution error	PROVED under GRH	Complete argument
+GRH controls the switched triple-product error	PROVED under GRH	Twisted prime sums and Perron separation
+Growing shift-label multiplicities are \(X^{o(1)}\)	PROVED	Complete counting argument
+Preliminary growing-dimensional sieve fits below level \(1/2\)	PROVED under GRH	Exact budget checked
+Round 4 vector-sieve hypothesis caveat is avoided	PROVED	Uses only one-dimensional linear sieve
+Profile \((0,1,20,\ldots,20,0,\ldots)\), exact from 28	PROVED under GRH	Written proof and exact certificate, awaiting review
+Profile \((0,1,21,\ldots,21,0,\ldots)\), exact from 27	PROVED under GRH	Written proof and exact certificate, awaiting review
+Leading counting exponent \(1/4\) for the lower bound	PROVED under GRH	Prescribed-factor mass calculation
+Same construction with \(\omega(n-2)\le2\)	OPEN	Parity obstruction
+Exponential-saving unconditional distribution for primes	PROVED — published	Possible exceptional prime
+Unconditional Chen head plus graded tail	OPEN	Switched exponential-saving estimate and exceptional prime
+My recommended next step is an adversarial review of the conditional proof, followed by an unconditional distribution experiment. The three highest-priority checks are the twisted-prime Perron argument, the weighted reassignment bound for \(k>H\), and the combined linear-sieve/Brun lower polynomial.
+
+If these survive review, the next mathematical question is whether the Landau–Page exceptional-prime approach can be extended to the switched three-prime sequence while preserving the Chen head. That would address the remaining distribution problem without appealing to the announced GRH proo

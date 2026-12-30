@@ -111,3 +111,13 @@ $ python3 erdos-413/certificates/round4/total4.py     # exit 0
 $ ./mem 300000000                                     # memory ratios 0.9863 0.9823 0.9886 0.9994 0.9993
 ```
 The residue-constrained numbers of round 4 were also re-derived with separate code from the round-2 table (identical). One review agent refereed the Chen-type theorem: `review-round4-chen.md`.
+
+## Round 5 (31 December 2026)
+
+```
+$ python3 erdos-413/certificates/round5/round5.py
+head 5952084 5952085 units 1e-8
+20 28 finite upper 5361243 net lower 590841 units 1e-8
+21 27 finite upper 5162932 net lower 789152 units 1e-8
+```
+Exit 0. Both review agents re-ran the script unmodified and recomputed its numbers independently (finite costs 0.0536124254 and 0.0516293167 in exact fractions; head margin 0.0603 in floating point against the certified 0.0595).

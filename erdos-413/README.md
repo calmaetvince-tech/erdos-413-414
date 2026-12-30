@@ -124,6 +124,21 @@ Reading the shift $k$ as time, the fraction of integers that still satisfy all c
 
 `code/first8.c` enumerates every $m\le X$ with $\omega(m)\ge K+1$ and tests whether $n=m+K$ passes shifts $1,\dots,K-1$. For $K=7$, $X=10^{11}$ it reproduces the known 66 integers (first: 16,828,638,834). For $K=8$, $X=10^{12}$ it finds 1,234 integers, the first being $n=55{,}445{,}348{,}538$ with $n-8=2\cdot5\cdot11\cdot13\cdot17\cdot29\cdot31\cdot43\cdot59$ (factorisations of $n-1,\dots,n-8$ checked directly). jartox11's level tables to $10^{11}$ presumably already contain the start of this; no novelty is claimed.
 
+## 3e. Round 5: head and tail on the same integers, conditional on GRH
+
+Source: `../codex-replies/413-10-conditional-chen-head-with-graded-tail.txt`; proof with the reviewers' corrections listed at the top: [`CONDITIONAL-CHEN-HEAD-GRADED-TAIL.md`](CONDITIONAL-CHEN-HEAD-GRADED-TAIL.md); script in `certificates/round5/`; reviews `../verification/review-round5-analytic.md` and `review-round5-sieve.md`.
+
+**Theorem R″ (assuming GRH for Dirichlet L-functions).** For $(C,K_0)=(20,28)$ and for $(21,27)$ there are at least $X\exp(-(\tfrac14+o(1))L^2)$ integers $X/2<n\le X$ with
+
+$$n-1=p\ \text{prime},\qquad\Omega((p-1)/2)\le2,\qquad\omega(n-k)\le k+C\ (3\le k<K_0),\qquad\omega(n-k)\le k\ (K_0\le k<n).$$
+
+In particular $\omega(n-2)\le3$. The tolerance profile is $(0,1,C,\dots,C,0,0,\dots)$.
+
+- Why GRH: the obstruction of round 4 was that Bombieri–Vinogradov saves only powers of $\log X$, less than the density $\exp(-\tfrac14L^2)$ of the population. Under GRH each progression has error $O(\sqrt X\log^{O(1)}X)$, and the same is proved for the switched sequence of products of three primes (twisted prime sums plus Perron). All moduli stay below $X^{0.4997}$.
+- Architecture: a growing-dimensional block Brun sieve with tiny total level ($X^{124/11500}$), then a one-dimensional linear sieve on $(p-1)/2$, Chen's weights, and the weighted-subset bounds for violations.
+- Not claimed: $\omega(n-2)\le2$ (the parity problem), or any unconditional version. Codex notes that an unconditional distribution estimate with exponential saving exists for primes (Ford–Green–Konyagin–Maynard–Tao, with a possible exceptional prime), but the corresponding estimate for the switched sequence, and the treatment of the exceptional prime, are open.
+- GRH itself: a proof was announced in November 2026 with public formal-verification reports; neither Codex nor Claude verified it, and nothing here depends on its status beyond the stated assumption.
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.
