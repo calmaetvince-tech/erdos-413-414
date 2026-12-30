@@ -1,0 +1,532 @@
+Erdős #413 — Round 4
+PROVED — The proposed Chen-plus-one-rough-shift test encounters a local obstruction at the prime 3. It reduces to a simultaneous-primality problem before the sieve budget becomes relevant.
+
+PROVED — A modified test does work. By removing the forced factor of 3 from the third shift, I obtain the tolerance profile
+\[
+\boxed{(c_1,c_2,c_3)=(0,1,12)}
+\]
+with a lower bound of order \(X/\log^3 X\). I give the argument and an exact-arithmetic certificate below. This is a new derivation in this investigation. I make no priority claim, and the proof has not yet undergone independent adversarial review.
+
+VERIFIED — The constrained residue optimisation loses one exact shift. Requiring no forced small prime factor on \(n-1\) moves the earliest exact shift from 5 to 6 in the existing cost table.
+1. The truncated problem
+1.1. Exactness at shifts 1 and 2
+PROVED. Apart from the trivial initial cases, the first two conditions are equivalent to
+\[
+n-1=r^e,\qquad \omega(r^e-1)\le2,
+\]
+where \(r\) is prime and \(e\ge1\).
+
+In the particularly important case \(e=1\), writing \(p=n-1\), this becomes
+\[
+p-1=2^a q^b
+\]
+with \(q\) an odd prime, allowing \(b=0\).
+
+The following are distinct subfamilies.
+Restriction	Problem
+\(a=b=1\)	Sophie Germain primes \(q,2q+1\)
+Fixed \(a\), \(b=1\)	Prime pair \(q,2^a q+1\)
+\(q=3\)	Primes of Pierpont type
+\(b=0\)	Fermat primes
+General \(a,b,q\)	The prime branch of the exact two-shift problem
+OPEN. I found no unconditional infinitude theorem for the unrestricted two-shift problem. I also found no established equivalence between it and the Sophie Germain conjecture.
+
+There is an important logical distinction here. Infinitely many Sophie Germain primes would solve the two-shift problem. The reverse implication has not been established.
+
+PROVED. Prime powers with exponent \(e\ge2\) contribute at most \(O(\sqrt X\log X)\) candidates up to \(X\). The same elementary estimate, with an additional logarithmic factor if desired, applies to the \(b\ge2\) exceptions in the prime branch.
+
+Consequently, a lower bound
+\[
+\#\{\text{exact two-shift candidates}\}
+\gg \frac X{\log^2 X}
+\]
+would require a substantial contribution from prime pairs of the form \(q,2^a q+1\).
+
+This counting observation does not allow us to discard prime powers when asking only for infinitude.
+1.2. What is known for \(K=2,3,4\)?
+PROVED. The relevant generalised form of Chen's theorem gives infinitely many primes \(p\) for which
+\[
+\Omega((p-1)/2)\le2.
+\]
+Thus
+\[
+\omega(p)=1,\qquad \omega(p-1)\le3.
+\]
+This gives profile \((0,1)\). See the generalised Chen theorem stated as Theorem 6 in [Primitive Root Bias for Twin Primes II](https://arxiv.org/pdf/1906.05927).
+
+PROVED. Maynard's simultaneous almost-prime results control the total number of prime factors of a product of admissible linear forms. Relevant results include the bound of seven for three forms and eleven for four forms. They do not specify which form receives which share of that total. See [Three primes with few prime factors](https://arxiv.org/pdf/1205.5021) and [Almost-prime \(k\)-tuples, Theorem 2.1](https://arxiv.org/pdf/1205.4610).
+
+PROVED. Dickson's conjecture would settle all four truncated conditions simultaneously. Take \(n=72m\) and consider
+\[
+72m-1,\quad36m-1,\quad24m-1,\quad18m-1.
+\]
+These forms are admissible. For every prime \(\ell\), taking \(m\equiv0\pmod\ell\) avoids all four roots.
+
+If all four forms are prime, then
+\[
+\begin{aligned}
+n-1&=p_1,\\
+n-2&=2p_2,\\
+n-3&=3p_3,\\
+n-4&=4p_4.
+\end{aligned}
+\]
+Their distinct-prime-factor counts are at most \(1,2,2,2\), respectively.
+Window	Exact infinitude	Unconditional substitute
+\(K=2\)	OPEN	PROVED — \((0,1)\)
+\(K=3\)	OPEN	PROVED — \((0,1,12)\), below
+\(K=4\)	OPEN	PROVED — aggregate almost-prime bounds for divided forms
+OPEN. I would not describe the first-two-shift problem as an established classical named conjecture. It contains classical simultaneous-primality problems and appears to encounter their central difficulty.
+
+I would also withdraw the stronger conclusion that the entire difficulty of #413 lies in the head. Even a solution of the exact two-shift problem would leave the intersection with the remaining infinitely many conditions unresolved.
+2. Chen plus one rough shift
+2.1. The original test fails for a very specific reason
+The requested set is
+\[
+\mathcal C_\delta(X)=
+\left\{p\le X:
+p\text{ prime},
+\ \Omega((p-1)/2)\le2,
+\ P^-(p-2)>X^\delta
+\right\}.
+\]
+Here \(P^-(m)\) denotes the least prime factor.
+
+PROVED — Local obstruction lemma. For every fixed \(\delta>0\), once \(X^\delta>5\), all sufficiently large members of this set have the form
+\[
+\boxed{p=6q+1,\qquad q\text{ prime},\qquad
+P^-(6q-1)>X^\delta.}
+\]
+Proof.
+
+Since \(p>3\), its residue modulo 3 is either 1 or 2.
+
+The second possibility makes \(3\mid p-2\), contradicting roughness.
+
+Therefore
+\[
+p\equiv1\pmod3.
+\]
+Since \(p\) is odd, it follows that
+\[
+p\equiv1\pmod6,\qquad
+\frac{p-1}{2}=3q.
+\]
+The condition \(\Omega((p-1)/2)\le2\) forces \(q=1\) or \(q\) prime.
+
+The case \(q=1\) gives \(p=7\), excluded once \(X^\delta>5\).
+
+Conversely, every prime \(q\) satisfying the displayed conditions gives a qualifying \(p\). ∎
+
+OPEN. Even after dropping the roughness condition on \(6q-1\), infinitude of primes \(q,6q+1\) is an unresolved prime-pair problem.
+
+This explains exactly where the proposed argument stops. A stronger ordinary sieve level alone does not remove this difficulty.
+2.2. How much roughness would have been sufficient?
+PROVED. If \(m\le X\) and
+\[
+P^-(m)>X^{1/4},
+\]
+then \(\Omega(m)\le3\), since four such factors would have product exceeding \(X\).
+
+Thus \(\delta=1/4\) would suffice for exactness at shift 3. It is not necessary for exactness.
+
+At \(\delta=1/2\), the original test would require simultaneous primality of
+\[
+q,\quad6q+1,\quad6q-1.
+\]
+These three forms are admissible, but their simultaneous infinitude remains open.
+
+PROVED. There is an even sharper incompatibility with the exact second shift. If \(p\) is prime, \(\omega(p-1)\le2\), and \(P^-(p-2)>3\), then
+\[
+p-1=2^a3^b.
+\]
+There are only \(O((\log X)^2)\) such possibilities up to \(X\).
+
+Consequently, the exact second shift together with undivided roughness at shift 3 cannot possibly have a lower bound of order \(X/\log^3 X\).
+2.3. Closest literature
+PROVED — Published results.
+
+The most relevant paper I found is Heath-Brown and Xiannan Li, [Almost-prime triples and Chen's theorem](https://arxiv.org/pdf/1504.00533).
+
+Its Theorem 1 establishes a lower bound of order \(X/\log^3 X\) for a triple of the form
+\[
+p,\quad p+2=P_2,\quad p+6=P_{76}.
+\]
+Its Proposition 1 supplies the vector-sieve bounds, and Lemma 2 supplies a divisor-weighted Bombieri–Vinogradov theorem for products of primes.
+
+A subsequent improvement by Yingchun Cai obtains the corresponding \(P_{14}\) condition on the third form. See [On Chen's theorem and almost-prime triples, Theorem 1](https://www.impan.pl/shop/publication/transaction/download/product/92206).
+
+I also checked the related work of Runbo Li, [arXiv:2401.01348](https://arxiv.org/abs/2401.01348).
+
+OPEN. I did not locate a published theorem giving your exact triple or the divided triple below. The published \(p,p+2,p+6\) conclusions cannot simply be transferred by relabelling the shifts.
+
+I could not verify the full text of every relevant chapter of Friedlander–Iwaniec or the complete live Erdős Problems discussion. I therefore make no exhaustive literature or novelty claim.
+3. A modified theorem that closes
+The appropriate replacement is to allow the factor 3 to occur in \(p-2\), then sieve the quotient.
+Theorem — Chen with a divided third shift
+PROVED — Complete argument supplied in the linked proof.
+
+For all sufficiently large \(X\), there are
+\[
+\gg\frac X{\log^3 X}
+\]
+primes \(p\le X\) in the union of the two residue classes
+\[
+p\equiv23,35\pmod{36}
+\]
+such that, writing
+\[
+s=\frac{p-1}{2},\qquad v=\frac{p-2}{3},
+\]
+we have
+\[
+\begin{aligned}
+P^-(s)&\ge X^{0.105},&
+\Omega(s)&\le2,\\
+P^-(v)&>X^{0.002},&
+\Omega(v)&\le14.
+\end{aligned}
+\]
+Consequently, for \(n=p+1\),
+\[
+\boxed{
+\omega(n-1)=1,\quad
+\omega(n-2)\le3,\quad
+\omega(n-3)\le15.
+}
+\]
+The tolerance profile is therefore
+\[
+\boxed{(0,1,12).}
+\]
+Files
+- Complete mathematical proof (`chen-divided-proof.md`)
+- Exact-arithmetic certificate — chen4.py (`chen4.py`)
+3.1. Why the congruence choice works
+PROVED. In the two selected classes,
+\[
+s\equiv11,17\pmod{18},
+\]
+and both \(s\) and \(v\) are coprime to 6.
+
+For every prime \(\ell\ge5\), divisibility of \(s\) and \(v\) corresponds to the two distinct reduced residues
+\[
+p\equiv1,\ 2\pmod\ell.
+\]
+The local densities on the prime variable are therefore
+\[
+h(\ell,1)=h(1,\ell)=\frac1{\ell-1},
+\qquad h(\ell,\ell)=0.
+\]
+The switched variable is \(s\), on which we sieve
+\[
+2s+1,\qquad\frac{2s-1}{3}.
+\]
+Their forbidden roots are again distinct nonzero residues.
+
+This preservation of the local densities is what makes the switching argument possible.
+3.2. The Chen inequality
+PROVED. Put
+\[
+a=0.105,\qquad b=\frac13,\qquad
+\delta=0.002.
+\]
+Let \(S\) count the primes satisfying the progression and both roughness conditions.
+
+Let \(S_\ell\) additionally require \(\ell\mid s\), where
+\[
+X^a\le\ell\le X^b.
+\]
+Let \(N\) count the exceptional products
+\[
+s=r u w,\qquad X^a\le r\le X^b<u<w
+\]
+with prime factors.
+
+After removing square divisors, the number with \(\Omega(s)\le2\) is bounded below by
+\[
+S-\frac12\sum_\ell S_\ell-\frac12N-O(X^{1-\delta}).
+\]
+Indeed, a squarefree \(s\) with three or more prime factors has at least one factor at most \(X^{1/3}\). If it has two such factors, the weighted subtraction already removes it. If it has exactly one, it must be one of the switched triples.
+3.3. The distribution budget
+PROVED. The parameters used in the certificate are
+\[
+D=0.4889,\qquad V=5.5,\qquad \epsilon=0.0001.
+\]
+For a forced divisor \(d=X^t\), the two sieve levels are
+\[
+X^{D-t},\qquad X^{\delta V}.
+\]
+The combined exponent, including the enlargement in Heath-Brown–Li Proposition 1, is at most
+\[
+t+(D-t+\delta V)(1+\epsilon)
+\le0.49994999<\frac12.
+\]
+This leaves a fixed positive saving below the Bombieri–Vinogradov boundary.
+
+The switched count is handled using the version of Bombieri–Vinogradov for ordered products of three primes in Heath-Brown–Li Lemma 2. The complete proof tracks the progression factors, coprimality corrections and multiplicities of the moduli.
+3.4. The decisive numerical inequalities
+PROVED. Write
+\[
+A(u)=\frac{uF(u)}{2e^\gamma},\qquad
+B(u)=\frac{uf(u)}{2e^\gamma}
+\]
+for the normalised linear-sieve functions.
+
+With the common positive normalisation \(M\asymp X/\log^3X\) specified in the proof, the Chen part has lower bound
+\[
+\frac{\#\{\text{Chen candidates}\}}M
+\ge f_0-\frac J2-\frac I{2D}+o(1),
+\]
+where
+\[
+f_0=
+\frac{B(D/a)-A(D/a)(1-B(V)/A(V))}{D},
+\]
+\[
+J=\int_a^{1/3}
+\frac{A((D-t)/a)}{t(D-t)}\,dt,
+\]
+and
+\[
+I=\int_a^{1/3}
+\frac{\log(2-3t)}{t(1-t)}\,dt.
+\]
+The last integral is the switched triple contribution.
+
+To exclude \(\Omega(v)\ge15\), use the weighted six-subset inequality with \(\rho=0.48\). For any fifteen selected prime factors of \(v\), the sum of their logarithmic exponents is at most one. Hence
+\[
+\sum_{\substack{d\mid v\\\omega(d)=6}}
+(\rho-\log_Xd)_+
+\ge
+\binom{15}{6}\left(\rho-\frac6{15}\right).
+\]
+This gives the normalised exclusion cost
+\[
+C=
+\frac{1}{(15)_6(\rho-6/15)}
+\int_{\substack{u_i\ge\delta\\t=\sum u_i\le\rho}}
+\frac{(\rho-t)A(\max(1,(D-t)/a))}
+{D-t}
+\prod_{i=1}^{6}\frac{du_i}{u_i}.
+\]
+Here \((15)_6\) denotes the falling factorial.
+
+VERIFIED — I executed chen4.py using integer and rational arithmetic.
+Quantity	Certified direction	Value
+\(f_0\)	Lower	2.65968626
+\(J\)	Upper	4.25326347
+\(I\)	Upper	0.46257894
+Chen margin	Lower	0.05997318
+Cost of excluding \(\Omega(v)\ge15\)	Upper	0.04228305
+Remaining margin	Lower	0.01769014
+The script uses directed rounding, rational logarithm bounds, monotone enclosures of the sieve differential equations and an integer convolution for the six-dimensional integral.
+
+PROVED. The positive remaining margin proves the claimed lower bound, subject to the cited sieve theorems.
+
+OPEN. I have not determined the optimal third-shift tolerance. In particular, I am not claiming that 12 is the limit of this method.
+4. Growing the window
+There are two different questions depending on whether forced small factors are removed.
+4.1. Undivided rough shifts
+PROVED. The original test runs into the simultaneous-primality obstruction at the first extra shift.
+
+At the next extra shift the situation is even simpler. For every odd prime \(p\),
+\[
+2\mid p-3.
+\]
+Therefore
+\[
+P^-(p-3)>X^\delta
+\]
+is impossible for sufficiently large \(X\).
+
+Thus the literal undivided-roughness formulation cannot be extended to four consecutive shifts.
+4.2. Fixed numbers of divided shifts
+HEURISTIC — Proof strategy, not a certified extension.
+
+For a fixed number of additional shifts, choose a fixed progression that removes the local obstructions, divide out their fixed small prime powers and apply an auxiliary multidimensional sieve at a sufficiently small exponent.
+
+The expected structure is
+\[
+\#\left\{
+\begin{array}{l}
+p\le X\text{ prime},\\
+\Omega((p-1)/2)\le2,\\
+P^-(L_j(p))>X^{\eta_K}
+\quad(3\le j\le K)
+\end{array}
+\right\}
+\gg_K\frac X{(\log X)^K},
+\]
+for suitably divided forms \(L_j\).
+
+The reason to expect this is that a fixed-dimensional preliminary sieve can be made arbitrarily accurate by taking \(\eta_K\) sufficiently small.
+
+A possible block construction uses
+\[
+y_j=X^{\eta_K/2^j},
+\qquad R_j=2(C_K+j).
+\]
+Its total modulus exponent is bounded by
+\[
+\eta_K\sum_{j\ge0}\frac{2(C_K+j)}{2^j}
+=\eta_K(4C_K+4).
+\]
+This can be made smaller than any fixed positive reserve in the level budget.
+
+OPEN. I have not completed the uniform lower- and upper-bound comparison through the switched Chen terms for these additional coordinates. The three-shift proof above is the result I am prepared to state with a numerical certificate.
+4.3. A growing window \(K\asymp10\log\log X\)
+PROVED — Obstruction to the present error analysis.
+
+Let \(L=\log\log X\). A population of size
+\[
+X\exp\left(-\frac14L^2+o(L^2)\right)
+\]
+is smaller than
+\[
+\frac X{(\log X)^A}
+\]
+for every fixed \(A\), once \(X\) is sufficiently large.
+
+Indeed,
+\[
+\frac{X(\log X)^{-A}}
+{X\exp(-L^2/4+o(L^2))}
+=
+\exp\left(\frac14L^2-AL+o(L^2)\right)
+\longrightarrow\infty.
+\]
+The standard divisor-weighted Bombieri–Vinogradov remainder used above therefore cannot be shown negligible relative to the Round 2 population merely by choosing a larger fixed \(A\).
+
+There is an additional difficulty. The number of ways of distributing prime divisors among a growing number of coordinates leads to divisor weights whose exponent can grow with \(K\). The cited theorem allows fixed exponents.
+
+OPEN. A growing-window extension would need a stronger distribution result, a method that retains the preliminary sieve density inside the error estimates, or a different population construction.
+
+I see no justified numerical value of a first fixed \(K\) where every divided-shift version must break. The transition from fixed dimension to growing dimension is the demonstrable obstruction in this reasoning.
+5. Redesigning the Round 2 population
+I used the existing certified cost matrix and recomputed the assignments under the new constraints.
+
+Important distinction. This section verifies the finite optimisation relative to the existing matrix. I did not independently regenerate the analytic upper bounds underlying every entry of that matrix.
+5.1. Constraints
+PROVED. For a residue tuple
+\[
+r=(r_2,r_3,r_5,r_7)
+\]
+define
+\[
+s_k(r)=
+\omega(k)+
+\sum_{\ell\in\{2,3,5,7\}}
+\left(
+\mathbf1_{k\equiv r_\ell\pmod\ell}
+-\mathbf1_{k\equiv0\pmod\ell}
+\right).
+\]
+This is the forced small-prime count in the existing construction, retaining the zero residue at the other small primes.
+
+I tested these classes.
+Constraint	Number of residue tuples
+Unrestricted	210
+\(s_1=0\)	48
+\(s_1=0,\ s_2=1\)	15
+\(s_1+s_2=1\)	30
+\(s_1=1,\ s_2=0\)	15
+PROVED. Since \(n-1,n-2\) are consecutive, the smallest possible total forced small-prime count is one. When \(s_1=0\), \(n\) must be even and hence \(2\mid n-2\).
+5.2. Earliest exact shift
+VERIFIED. The following table gives the smallest \(K_0\) for which the cost is below one under a common tolerance cap \(C\) before \(K_0\) and zero thereafter.
+Cap \(C\)	Unrestricted	\(s_1=0\)	\(s_1=0,s_2=1\)	\(s_1+s_2=1\)
+4	12	12	12	12
+5	9	9	9	9
+6	8	8	8	8
+7	7	7	7	7
+8	6	6	7	7
+9	6	6	7	6
+10	6	6	6	6
+11	6	6	6	6
+12	5	6	6	6
+The most useful individual certificates are as follows.
+Constraint	Tolerance before \(K_0\)	Exact from	Residues modulo \(2,3,5,7\)	Cost
+Unrestricted	12	5	\((0,1,4,3)\)	0.917700668897
+\(s_1=0\)	8	6	\((0,2,0,2)\)	0.992102087246
+\(s_1=0\)	12	6	\((0,2,0,4)\)	0.524813203421
+\(s_1=0,s_2=1\)	10	6	\((0,0,0,5)\)	0.876863812850
+\(s_1=0,s_2=1\)	12	6	\((0,0,0,5)\)	0.759179901357
+\(s_1+s_2=1\)	9	6	\((1,0,0,4)\)	0.814190746352
+5.3. Can a larger tolerance recover exactness from shift 5?
+VERIFIED. I reran the optimisation while assigning zero cost to shifts 1 through 4, regardless of their actual tolerances.
+Constraint	Minimum cost with shifts 1–4 free
+Unrestricted	0.810443614036
+\(s_1=0\)	1.040227814375
+\(s_1=0,s_2=1\)	1.040227814375
+\(s_1+s_2=1\)	1.040227814375
+PROVED — Relative to the existing cost table and assignment rules. No increase in the first four tolerances can restore exactness from shift 5 under these constraints. The remaining shifts alone already exceed the budget.
+
+At cap 12, the constrained optimum for exactness from shift 5 is
+\[
+1.133676418276.
+\]
+The corresponding residue choice is \((0,0,4,4)\).
+
+The minimum reduction needed even after making the first four shifts completely free is approximately \(0.04023\) in absolute cost.
+5.4. Minimum total tolerance
+VERIFIED. I also ran a separate optimisation using Lagrange multipliers combined with the assignment dual. For the first two constrained cases, the minimum total tolerance in the existing table is
+\[
+\boxed{36}.
+\]
+A certificate attaining it has residue tuple
+\[
+(0,0,0,0)
+\]
+and profile
+\[
+\boxed{(5,5,4,4,3,4,3,2,2,2,1,1,0,\ldots)}.
+\]
+Its total cost is
+\[
+\boxed{0.998893671012}.
+\]
+For the reverse constraint \(s_1=1,s_2=0\), the minimum is 37, with cost \(0.981963386596\) for the returned witness.
+
+PROVED — Finite optimisation principle. For every positive integer multiplier \(\lambda\), an assignment minimising
+\[
+\text{cost}+\lambda\sum_k c_k
+\]
+gives a lower bound on the total tolerance of every feasible assignment. The script certifies the assignment minimum using matching dual variables and checks a feasible witness meeting the resulting integer lower bound.
+
+These minima concern the same 22 adjustable shifts, fixed tail and cost matrix used in the Round 2 optimisation.
+5.5. What the residue experiment actually buys
+PROVED. Eliminating forced small divisors of \(n-1\) is necessary if we intend to impose primality on \(n-1\) in this population. It does not impose primality by itself.
+
+HEURISTIC. The most promising population for a future prime-sensitive argument is the class
+\[
+n\equiv(0,0,0,5)\pmod{(2,3,5,7)}.
+\]
+It leaves \(n-1\) free of forced prime factors and \(n-2\) with its unavoidable factor 2 alone. It also retains a substantial cost margin at cap 12.
+
+OPEN. Combining that population with the divided Chen theorem remains unresolved. The separate lower bounds cannot be multiplied.
+6. Code executed
+VERIFIED. I executed the following three standalone Python programs using the installed Python interpreter. They use standard-library integer and rational arithmetic.
+Script	Purpose	Final execution
+chen4.py (`chen4.py`)	Chen integrals and six-factor exclusion certificate	Passed
+residues4.py (`residues4.py`)	Exhaustive constrained residue and assignment search	Passed
+total4.py (`total4.py`)	Minimum-total-tolerance certificates	Passed after correcting an initial boundary-case assertion failure
+Run them from the outputs directory with
+python chen4.py
+python residues4.py
+python total4.py
+The analytic references used for the Chen argument are primarily [Heath-Brown–Li, §§2–4](https://arxiv.org/pdf/1504.00533), especially Proposition 1 and Lemma 2. The existing population and cost architecture come from your [public Erdős #413 repository](https://github.com/calmaetvince-tech/erdos-413-414/blob/main/erdos-413/README.md).
+7. Final assessment
+Claim	Status	Weakest remaining point
+Exact truncated \(K=2\) infinitude	OPEN	Simultaneous primality in the main branch
+Exact truncated \(K=3,4\) infinitude	OPEN	Already contains the unresolved two-shift requirement
+Original Chen plus rough \(p-2\) test	OPEN	The forced factor 3 reduces it to \(q,6q+1\) prime
+Exact second shift plus rough \(p-2\) has only \(O(\log^2 X)\) candidates	PROVED — complete	Elementary local argument
+Divided Chen test with profile \((0,1,12)\)	PROVED — argument and certificate supplied	Independent review of the vector-sieve adaptation
+Numerical Chen margin \(>0.01769014\)	VERIFIED	Exact rational enclosures
+Arbitrarily many fixed divided extra shifts	HEURISTIC — proof strategy	Uniform comparison through switching
+Growing window \(10\log\log X\)	OPEN	Distribution errors exceed the available main term
+Exact from shift 6 with \(s_1=0\), cap 8	VERIFIED	Existing cost-matrix assumptions
+Exact from shift 6 with \(s_1=0,s_2=1\), cap 10	VERIFIED	Existing cost-matrix assumptions
+Exact from shift 5 impossible with \(s_1=0\) in this matrix	PROVED — finite certificate	Restricted to this architecture
+Minimum total tolerance 36 under both head constraints	VERIFIED	Fixed assignment and tail model
+My recommendation for Round 5: independently audit the divided Chen proof before optimising any more constants. In particular, check the switched progression density, the applicability of the vector sieve with zero intersection densities, and the forced-divisor remainder sums. Those are the three places where a numerical certificate alone cannot protect us from a mathematical error.

@@ -101,3 +101,13 @@ Logarithmic proof: budget, mass, block losses and summability passed.
 GGPY triple: admissibility and three affine identities passed.
 ```
 Exit 0 (30 assert statements). This round has not been examined by review agents.
+
+## Round 4 (night of 30 December 2026)
+
+```
+$ python3 erdos-413/certificates/round4/chen4.py      # exit 0; net lower 1769014 (units of 1e-8)
+$ python3 erdos-413/certificates/round4/residues4.py  # exit 0
+$ python3 erdos-413/certificates/round4/total4.py     # exit 0
+$ ./mem 300000000                                     # memory ratios 0.9863 0.9823 0.9886 0.9994 0.9993
+```
+The residue-constrained numbers of round 4 were also re-derived with separate code from the round-2 table (identical). One review agent refereed the Chen-type theorem: `review-round4-chen.md`.

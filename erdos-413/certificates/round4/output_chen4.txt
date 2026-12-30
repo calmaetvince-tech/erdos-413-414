@@ -1,0 +1,6 @@
+base lower 265968626 265968627 units of 1e-8
+single integral upper 425326346 425326347 units of 1e-8
+switch integral upper 46257893 46257894 units of 1e-8
+margin lower 5997318 5997319 units of 1e-8
+bad upper 4228304 4228305 units of 1e-8
+net lower 1769014 1769015 units of 1e-8

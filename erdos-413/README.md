@@ -108,6 +108,20 @@ Source: `../codex-replies/413-08-first-shifts-parity-and-logarithmic-proof.txt`.
 - With all shifts but the first two removed, tolerance $(0,0)$ in the progression $n=72m$ is the Sophie Germain prime-pair problem.
 - Complete proof of the logarithmic bound: [`LOGARITHMIC-BOUND.md`](LOGARITHMIC-BOUND.md), checks in `certificates/round3/`.
 
+## 3d. Round 4: a first step from the Chen side
+
+Source: `../codex-replies/413-09-chen-with-divided-third-shift.txt`; proof in [`CHEN-DIVIDED-SHIFT.md`](CHEN-DIVIDED-SHIFT.md); scripts in `certificates/round4/`; review in `../verification/review-round4-chen.md`.
+
+- **Theorem (Chen with a divided third shift).** $\gg X/\log^3X$ primes $p\le X$, $p\equiv23,35\pmod{36}$, have $\Omega((p-1)/2)\le2$ and $\Omega((p-2)/3)\le14$. For $n=p+1$: $\omega(n-1)=1$, $\omega(n-2)\le3$, $\omega(n-3)\le15$, i.e. tolerances $(0,1,12)$. Read the caveat at the top of the proof file.
+- **Local obstruction.** Asking instead that $p-2$ itself be rough forces $p=6q+1$ with $q$ prime (a prime-pair problem); one of three consecutive integers is divisible by 3.
+- **Truncated problem.** Infinitely many $n$ with $\omega(n-1)\le1$ and $\omega(n-2)\le2$ is, as far as we found, open; it contains the Sophie Germain problem as a subfamily.
+- **Residues with $n-1$ free of forced small factors** (necessary if $n-1$ is ever to be prime in our population): exact inequalities then start at shift 6 instead of 5 with the existing cost table (e.g. tolerance 12 for $k\le5$, residues $(0,2,0,4)$, cost $<0.525$); exact from shift 5 is impossible under that constraint in this architecture (`residues4.py`). The numbers were re-derived independently.
+- **No intersection yet.** The Chen-type set has size about $X/\log^3X$; our populations are far smaller, and standard Bombieri–Vinogradov error terms ($X/\log^AX$) exceed their size. A growing window needs a new idea.
+
+### Numerical note: shifts as a survival process
+
+Reading the shift $k$ as time, the fraction of integers that still satisfy all conditions dies off almost entirely at $k\le4$. Among $n\le10^9$ the first violated shift is 1 for 949,148,775 integers, 2 for 47,151,460, 3 for 1,992,119, 4 for 399,871, 5 for 7,818, 6 for 11,354, and none later (1,288,601 barriers remain); shift 7 first kills at $n=16{,}828{,}638{,}834$. `code/mem.c` compares, for $n\le3\cdot10^8$, the actual conditional survival at each shift with the prediction from the residue class of $n$ mod 30030 alone: the ratios are 0.986, 0.982, 0.989, 0.9994, 0.9993 for shifts 2 to 6. So, empirically, the conditions at different shifts are nearly independent given the residue class. This is a measurement, not a theorem.
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.
