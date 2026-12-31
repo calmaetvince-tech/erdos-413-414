@@ -49,3 +49,13 @@ Reading: every dimension separates the two classes exactly on individual integer
 | 8 | r_8(s)/16 = s^3 + 1 exactly | relative excess mean 4.6e-8, max 9.7e-7 |
 
 Pattern over k = 2..8: in odd dimensions the classes are separated exactly by a 2-adic property of the count (parity of the class number for k = 3, one more factor 2 for k = 5, 7) while the sizes agree; in even dimensions the counts themselves differ, by a relative amount of order 1/r, 1/r^2, 1/r^3 for k = 4, 6, 8.
+
+## The second question of #413: barriers for eps*omega (31 December 2026, not reviewed)
+
+erdosproblems.com/413 also asks for an eps > 0 with infinitely many n such that m + eps*omega(m) <= n for all m < n, i.e. omega(n-k) <= k/eps for all k. The page credits Lau (2026) with a positive answer, and with "m + omega(m) <= n for all m <= n - C" for some constant C. Two readings of our existing certificates give explicit values; both are new readings by Claude and have not been through review.
+
+- `../../certificates/eps_unconditional.py`: the unconditional table of `cert_graded.py`, with tolerances floor(4k) - k capped by the table (3, 6, 9, 12, 15, 18, 21, 20, 19, ...), has cost 0.606 < 1. If the high-tolerance entries of that table are right, this gives infinitely many barriers for omega/4 (eps = 1/4), with the same count X exp(-(1/4+o(1))(log log X)^2). eps = 2/7 just fails (cost 1.015), eps = 1/3 costs 1.18, eps = 1/2 costs 2.64.
+- `../../certificates/round9/eps9.py`: the GRH tables of round 9 (which also force n-1 prime) only reach eps = 3/16; they are tuned for small caps, not for this question.
+- Theorem R' (exact from shift 5, unconditional) is an explicit instance of Lau's second statement with C = 5.
+
+Where parity enters: for eps <= 1/2 no primality is required (omega(n-1) <= 2 is allowed); for 1/2 < eps <= 2/3 one needs n-1 prime and omega(n-2) <= 3, which a Chen-type argument can give; for eps > 2/3 one needs omega(n-2) <= 2, which is the parity barrier. So eps = 2/3 is the natural limit of sieve methods for this question, and eps = 1/2 the natural limit without any Chen-type input.
