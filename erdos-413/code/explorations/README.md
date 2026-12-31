@@ -38,3 +38,14 @@ Reading: one-sided and two-sided asymmetries exist outside the sieve family, but
 | 4D, points on x^2+y^2+z^2+w^2 = s, divided by 8 (= sigma(s)) | exactly s+1 in 400 of 400 | never s+1; relative excess (r+u)/s: mean 0.0025, max 0.0100 |
 
 Reading: every dimension separates the two classes exactly on individual integers (genus theory in 3D, Jacobi's formula in 4D), but in the quantities one can average the separation is either absent (2D mean, 3D size) or of relative size about 1/r (4D, like the Hooley-type condition).
+
+`dims7.py` (same 400 + 400 integers, exact counts r_k(s) of lattice points on the sphere in k dimensions, from Jacobi-type divisor formulas for r_4, r_6, r_8 and r_5 = sum r_4(s - x^2), r_7 = sum r_6(s - x^2)):
+
+| k | s prime | s = r*u |
+| --- | --- | --- |
+| 5 | 2^4 exactly divides r_5(s), 400 of 400; r_5/s^1.5 mean 14.866 | 2^5 divides r_5(s), 400 of 400 (exact power 5: 220, 6: 79, 7: 48, higher: 53); mean 14.823 |
+| 6 | r_6(s)/s^2 = 20.00000 (spread 0) | 20.00000, spread 3.6e-4 |
+| 7 | 2^3 exactly divides r_7(s), 400 of 400; r_7/s^2.5 mean 18.802 | 2^4 divides r_7(s), 400 of 400 (exact power 4: 220, 5: 79, 6: 50, higher: 51); mean 18.788 |
+| 8 | r_8(s)/16 = s^3 + 1 exactly | relative excess mean 4.6e-8, max 9.7e-7 |
+
+Pattern over k = 2..8: in odd dimensions the classes are separated exactly by a 2-adic property of the count (parity of the class number for k = 3, one more factor 2 for k = 5, 7) while the sizes agree; in even dimensions the counts themselves differ, by a relative amount of order 1/r, 1/r^2, 1/r^3 for k = 4, 6, 8.
