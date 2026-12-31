@@ -144,3 +144,13 @@ $ python3 check.py        # net 1742089630 (X), 1775110547 (V); slack 9346812861
 $ python3 regression.py; python3 paired.py   # logs identical; 46741 prime pairs; a-shares 46741/24132/12586/14003
 ```
 build6.py, cert6.py, solve6.py and round6-proof.md are unchanged from round 6b.
+
+## Round 8 (31 December 2026)
+
+```
+$ python3 classical8.py; python3 weights8.py; python3 head8.py
+$ python3 tail8.py X V Y Z W P Q R S T U      # 11 JSON tables byte-identical to the shipped ones (about 30 s)
+$ python3 solve8.py P Q R S T U V W X Y Z; python3 sensitivity8.py
+$ python3 types8.py; python3 bandcheck.py; python3 oldwall8.py; python3 wall8.py
+```
+All ten logs identical to the shipped ones. Heads: X 0.132250880654, V 0.132566851497.

@@ -1,0 +1,287 @@
+Erdős #413 — Round 8
+PROVED conditional on Dirichlet GRH: The stronger Chen head improves the certified frontier to \((18,19)\) and reduces the minimum total tolerance from 222 to 213 within the regenerated table family.
+
+PROVED: A tighter obstruction calculation moves the lower endpoint from 10 to 11 for the original certificate family and the new fixed-weight extension.
+
+OPEN: I could not justify importing Wu’s numerical double-sieve improvements or the distribution levels beyond \(1/2\) into our sparse population.
+
+[Download Round 8 — complete ZIP, 52 files]
+
+[Main proof] · [Frontier and sensitivity] · [Literature and transfer audit] · [Obstruction and semiprime bands]
+
+These results have not undergone independent adversarial review.
+1. Translation into the classical Chen normalization
+PROVED. The conversion factors are
+\[
+\boxed{C_{\mathrm{Goldbach}}=4G,\qquad
+C_{\mathrm{twin}}=2G.}
+\]
+The formal prime-pair main term in our normalization is \(\mathcal M/2\). The classical Goldbach convention incorporates an additional factor of two relative to the twin-prime convention.
+
+VERIFIED. At zero block loss, with directed upper and lower integration:
+\(D\)	\(a\)	\(b\)	Certified interval for \(4G\)
+0.486	0.100	1/3	[0.238137, 0.240486]
+0.486	0.096	0.303	[0.387805, 0.390271]
+0.500	0.100	1/3	[0.687542, 0.689808]
+0.500	0.096	0.303	[0.762298, 0.764762]
+The classical-cut calculation agrees with the scale of Chen's 0.67 and Halberstam–Richert's 0.689.
+
+The substantial deterioration when lowering \(D\) from \(0.5\) to \(0.486\) explains why our block budget is so expensive.
+
+[Exact enclosure log]
+2. Upgrading the head
+Results after each step
+VERIFIED. All comparisons below use schedule X, with \(D=0.486\) and its actual block loss.
+Method	Certified lower \(G\)
+Round 6b regression	0.094946706223
+Same weight, improved integration	0.095197926566
+Optimized single-prime weight grid	0.095227643836
+Wu Lemma 4.2, no transferred defect	0.095227643836
+Wu-inspired pair recovery	0.109274995734
+Cai-inspired variant	0.109692300527
+New two-band pair-recovery weight	0.132250880654
+The best head improves the available coefficient by approximately 39.3% on schedule X.
+2.1 Single-prime weights
+VERIFIED. The finite optimization over separate penalties for two prime-factor bands selected \(1/2\) in both bands.
+
+Changing the cut helped slightly. Changing the individual penalties alone did not produce a meaningful improvement on this grid.
+2.2 An important correction concerning Wu
+VERIFIED. I checked the original papers.
+
+Wu's 2004 Lemma 4.2 is an upper-bound inequality involving 21 terms. The lower-bound weighted construction appears in Lemma 9.2. The later paper gives another lower construction in Lemma 2.2.
+- Wu 2004, §§4 and 9
+- Wu 2007, §§2–3
+- Cai 2008, Lemma 6
+PROVED. I implemented the pointwise combinatorial version of Wu's 21-term inequality. The exact test checks all \(7^4=2401\) capped count vectors, together with the forward differences that extend the verification to arbitrary multiplicities.
+
+OPEN. Transferring Wu's positive numerical double-sieve defects would require additional uniform estimates for the actual CRT-restricted, assignment-weighted population. I did not establish them.
+
+The Wu-inspired and Cai-inspired values in the table come from independently justified modifications. They do not claim the authors' original numerical gains.
+2.3 The winning weight
+PROVED conditional on GRH, using the inherited analytic lemmas.
+
+Take
+\[
+a=0.072,\qquad c=0.200,\qquad b=\frac13.
+\]
+For squarefree \(s=(n-2)/2\), let \(i,j,\ell\) count its prime factors in the exponent bands
+\[
+[a,c),\qquad[c,b),\qquad[b,1].
+\]
+Use the raw weight
+\[
+\boxed{
+R(s)=1-\frac58i-\frac38j+\frac14\binom i2.
+}
+\]
+The positive pair term is the important change. It recovers part of the mass lost through repeated small-prime penalties.
+
+For every factorisation type with at least three factors, subtract exactly the positive part of its raw weight.
+
+The compressed pointwise audit is particularly simple.
+Type	Raw weight in eighths
+Prime	8
+Small × large	3
+Middle × large	5
+Large × large	8
+Three or more, \(i=0\)	\(8-3j\)
+Three or more, \(i=1\)	\(3-3j\)
+Three or more, \(i=2\)	\(-3j\)
+Three or more, \(i=3\)	\(-1-3j\)
+Three or more, \(i=4\)	\(-3j\)
+Three or more, \(i\ge5\)	\((i-2)(i-4)-3j\)
+The higher-factor corrections are essential. The pair reward can make the raw weight positive again on products with six or more factors. Omitting these would invalidate the proof.
+
+The implementation accounts for all multiplicities through 13.
+
+[Complete factorisation table]
+2.4 Coefficient audit
+PROVED. The previous normalization rule remains
+\[
+\boxed{I_{\mathrm{class}}=2w\delta.}
+\]
+Every newly charged class was derived using both the unordered bin multiplicities and the alternative ordered-list count.
+
+For the pair reward, the two routes give
+\[
+\frac14\binom i2=\frac18i(i-1).
+\]
+Consequently the ordered two-dimensional recovery integral has coefficient \(1/8\).
+
+The certified head is
+\[
+G=S-J+K_{\rm pair}-V_*.
+\]
+VERIFIED. For schedule X:
+Component	Directed bound used
+Initial lower sieve \(S\)	3.897588276766
+Single-prime subtraction \(J\)	3.403275968218
+Pair recovery \(K_{\rm pair}\)	0.401797680798
+Switched subtractions \(V_*\)	0.763859108693
+Certified \(G\)	0.132250880654
+The final value uses the underlying rational enclosures before display rounding.
+3. Compatibility with the graded tail
+PROVED conditional on GRH. The old tail calculation cannot simply be reused after lowering \(a\) to 0.072.
+
+The useful observation is that the positive part of the final Chen weight satisfies
+\[
+W_+(s)\le
+\frac38\,1_{P^-(s)\ge X^{.072}}
++\frac58\,1_{P^-(s)\ge X^{.200}}.
+\]
+This follows directly from the permitted prime and semiprime types.
+
+It changes the forced-divisor upper multiplier to
+\[
+\boxed{
+\frac{E}{D-t}
+\left[
+\frac38 A\left(\frac{D-t}{.072}\right)
++\frac58
+\right].
+}
+\]
+The second term simplifies because \(D/.200<3\).
+
+This upper envelope prevents the lower roughness cutoff from consuming most of the head improvement.
+
+VERIFIED.
+- All eleven schedules P–Z were regenerated.
+- The original CRT choices and block schedules were retained.
+- The strict level budget \(D+\beta<0.49999\) was checked.
+- The inherited large-shift multiplier 3.3 remains valid for the new envelope.
+- The assignment and matching certificates pass.
+- Schedules X and V regenerated byte-identically again using the final code.
+PROVED conditional on GRH. The switched distribution lemma extends to products of up to thirteen primes through the same twisted prime-polynomial argument. The new proof explicitly records the principal-character correction and accounts for the multiplicity of ordered products.
+4. Beyond level \(1/2\)
+VERIFIED. The published distribution results are genuinely stronger in their stated settings.
+
+Pascadi's Theorem 1.3 gives \(5/8-\epsilon\) for triply well-factorable weights and \(3/5-\epsilon\) for the specified upper linear-sieve weights. Pascadi, 2025
+
+I also checked the corresponding source statements in Lichtman and Runbo Li, version 4.
+
+OPEN. I cannot justify their application to our population.
+
+Three difficulties remain:
+1. The progression residue generally depends on the assignment and block labels.
+2. The combined coefficients have no established decomposition satisfying the required well-factorability hypotheses.
+3. An error of \(X/\log^A X\), for arbitrary fixed \(A\), still exceeds our population scale asymptotically.
+Dirichlet GRH alone, summed absolutely over the expanded moduli, does not remove the last problem beyond level \(1/2\).
+
+No beyond-half improvement enters the certificates.
+5. New frontier
+PROVED conditional on GRH, with the finite inequalities VERIFIED.
+
+The smallest certified caps within the eleven regenerated schedules are:
+First exact shift \(K_0\)	Minimum cap \(C\)
+18 or earlier	No passing row
+19	18
+20	17
+21–26	16
+27 or later	15
+Margins and sensitivity
+Each sensitivity is the percentage change in one component, with the others held fixed, that would approximately exhaust the margin. The exact downward-rounded values in parts per million are in the package.
+Profile	Schedule	Margin	Initial-sieve sensitivity	Tail sensitivity
+(15,27)	T	0.002386753476	0.0612%	1.9187%
+(16,21)	W	0.015537952788	0.3986%	13.3234%
+(17,20)	X	0.033075109314	0.8486%	33.3499%
+(18,19)	X	0.010736504393	0.2754%	8.8355%
+Graded 213	Y	0.003317092091	0.0850%	2.7059%
+(18,20) regression	X	0.062239569519	1.5968%	88.8993%
+(20,19) regression	V	0.049284809175	1.2644%	59.1781%
+I recommend prioritizing (17,20) and (18,19) for independent review. The (15,27) and graded rows deserve particular scrutiny because of their smaller margins.
+
+[Complete component-by-component sensitivity log]
+Minimum total tolerance
+VERIFIED. The minimum within the shipped tables is 213, down from 222.
+
+For shifts \(3,\ldots,22\), respectively:
+\[
+\boxed{
+(19,18,17,18,14,14,14,15,11,12,
+11,9,9,7,6,6,4,5,3,1)
+}
+\]
+All subsequent tolerances are zero.
+
+The schedule is Y, with residues
+\[
+n\equiv(0,6,10,0)\pmod{(5,7,11,13)}.
+\]
+The optimization uses all 1,485 admissible residue choices, the verified discrete convexity and crossing inequalities, and matching dual certificates.
+Semiprime refinement
+PROVED conditional on GRH. For the two regression rows, maximizing the total width of both excluded bands on a \(10^{-4}\) grid gives:
+Profile	Remaining smaller-factor exponent	Remaining margin
+(18,20)	\(0.0721<t<0.4926\)	0.000154060086
+(20,19)	\(0.0721<t<0.4942\)	0.000376711235
+For equal-width exclusions:
+Profile	Excluded width per endpoint	Remaining margin
+(18,20)	0.0031	0.001595262531
+(20,19)	0.0025	0.000274546267
+Important limitation: The new preliminary cutoff is 0.072, compared with Round 7's 0.096. Although the high-end exclusion improves, the overall surviving interval is wider. The Round 7 theorem remains useful independently.
+6. The obstruction moves
+PROVED with directed finite checks.
+
+I recomputed the original H1–H5 obstruction with finer boxes and a stronger endpoint comparison. Separately, I computed the obstruction for the new fixed two-band weight and its modified tail multiplier.
+
+The following entries are upper bounds for \(D\) times the available margin.
+Exact start	Original family, refined calculation	New fixed-weight family
+9	−0.179654	−0.137937
+10	−0.052642	−0.010371
+11	+0.036000	+0.069045
+Negative entries exclude a passing certificate. Positive entries are inconclusive.
+
+Therefore, for the union of the two explicitly defined families,
+\[
+\boxed{11\le K_{0,\mathrm{opt}}\le19.}
+\]
+The lower endpoint improves independently of the stronger head. The older obstruction calculation simply had more numerical slack.
+
+OPEN: This wall does not cover arbitrary future Chen weights, arbitrary positive pair corrections, or other double-sieve architectures.
+
+[Wall proof and exact hypotheses]
+7. Execution, regression and limitations
+VERIFIED. I executed the following programs.
+Program	Purpose
+classical8.py	Two-sided classical normalization enclosures
+weights8.py	Single-prime optimization and Wu's 21-term test
+head8.py	Head integration and Round 6b regression
+tail8.py	Eleven regenerated tail tables
+solve8.py	Frontier, graded optimization and dual checks
+sensitivity8.py	Sensitivity and excluded-band optimization
+types8.py	Independent integer factorisation counts
+bandcheck.py	Ordered versus unordered semiprime counts
+oldwall8.py, wall8.py	Both obstruction calculations
+replay8.py X V	Final byte-identical regeneration
+pilot8.py, search8.py	Exploratory floating-point optimization only
+package8.py	ZIP integrity and contents verification
+Counting self-test
+VERIFIED. The finite test factors squarefree odd integers between two million and four million.
+Weight	Observed switched \(I\)	Upper asymptotic integral
+Original	0.564423	0.768312
+Wu-inspired	0.471966	0.788614
+Cai-inspired	0.458469	0.779823
+New pair weight	0.542084	0.742213
+These finite discrepancies are substantial. Several rare higher-factor types are empty at this scale. The full CSVs preserve those zeros.
+
+The counting tests check the implementation and ordering conventions. They cannot establish asymptotic accuracy. The certificates rest on the analytic derivations and directed arithmetic.
+What remains unchecked
+- Independent adversarial review of the new proof.
+- Positive double-sieve defects for this population.
+- Verbatim transfer of every Cai compensation term.
+- The external authors' numerical computations.
+- Global optimization over arbitrary weight functions and schedules.
+- A universal obstruction covering all stronger heads.
+- Fresh independent review of every inherited Round 5 analytic lemma.
+Final assessment
+Claim	Status
+Classical normalization \(4G\)	PROVED
+Exact recovery of Round 6b head values	VERIFIED
+New two-band pointwise inequality	PROVED
+New head and graded-tail combination	PROVED conditional on GRH
+Frontier \((15,27),(16,21),(17,20),(18,19)\)	PROVED conditional on GRH, finite certificates
+Minimum total 213	VERIFIED within shipped tables
+Certificate-family obstruction \(11\le K_0\le19\)	PROVED within stated scope, upper endpoint conditional on GRH
+Positive Wu double-sieve improvement for our sequence	OPEN
+Distribution beyond \(1/2\) for our sequence	OPEN
+My recommendation for the next review: Audit the positive pair integral, the higher-multiplicity residual switches, and the two-cut tail envelope first. Those are the three substantive mathematical changes responsible for the improved frontier.

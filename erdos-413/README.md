@@ -189,6 +189,28 @@ Write $s=(n-2)/2$. On the round 6b populations $n\equiv0\pmod{12}$, so $n-2=2s$ 
 
 Files: [`round7/round7.md`](round7/round7.md), [`round7/bilinear.md`](round7/bilinear.md); reviews [`review-round7-refinement.md`](../verification/review-round7-refinement.md), [`review-round7-bilinear-sources.md`](../verification/review-round7-bilinear-sources.md). The reviewers' requested wording fixes (define $R$ as a count of assignments; present BI as a bound on the composite mass rather than as a Type II estimate) have not yet been applied to Codex's text.
 
+## 3h. Round 8: a stronger Chen head
+
+**Conditional on GRH for Dirichlet L-functions.** Rounds 5–7 used the basic Chen weight (in the classical normalisation, the 0.67–0.689 computation). Round 8 replaces it. With $s=(n-2)/2$ squarefree, all prime factors at least $X^{0.072}$, let $i$, $j$ count its prime factors with exponent in $[0.072,0.2)$ and $[0.2,1/3)$. The raw weight is
+$$R(s)=1-\tfrac58 i-\tfrac38 j+\tfrac14\binom i2,$$
+and on every type with at least three prime factors the positive part of $R$ is removed by a switched upper-bound sieve (27 such types, up to 13 factors). The positive pair term gives back part of what repeated small-prime penalties remove; it needs a lower-bound sieve with two forced primes. Semiprimes end with weight 3/8, 5/8 or 1 according to the size of the smaller factor, primes with weight 1. The head rises from 0.0949 to 0.1323 on the same schedule (+39%). In the classical normalisation the basic weight at level 1/2 gives $4G\in[0.6875,0.6898]$, in agreement with Chen's 0.67 and Halberstam–Richert's 0.689, which is a genuine test of the normalisation.
+
+| $C$ | $K_0$ | certified margin | comment |
+| ---: | ---: | ---: | --- |
+| 15 | 27 | 0.002387 | thin (fails if the initial sieve term is off by 0.06%) |
+| 16 | 21 | 0.015538 | |
+| 17 | 20 | 0.033075 | recommended main row |
+| 18 | 19 | 0.010737 | moderate |
+| graded, total 213 | (shifts 3–22) | 0.003317 | thin |
+
+Round 6b had $(18,20)$ and $(20,19)$; those rows now have margins 0.062 and 0.049. No row passes with $K_0\le18$ in these tables. The tail charges were re-derived for the new head through the envelope $W_+\le\tfrac38\,1_{P^-(s)\ge X^{0.072}}+\tfrac58\,1_{P^-(s)\ge X^{0.2}}$.
+
+**Obstruction.** With finer boxes, exactness from shift 10 or earlier is excluded both for the original family H1–H5 and for the new fixed-weight family, so $11\le K_0^{\rm opt}\le19$ for their union (a reviewer's non-certified recomputation suggests 11 is excluded as well). It does not cover other weights.
+
+**Not used.** Wu's and Cai's numerical double-sieve gains and the Lichtman–Pascadi levels beyond 1/2 could not be justified on this sparse, CRT-restricted population (errors of size $X/\log^AX$ exceed the population) and do not enter any certificate.
+
+Checked here: all scripts re-run (11 tables byte-identical, 10 logs identical); review agent 1 enumerated the 62 factorisation types independently, re-derived $S$, $J$, $K_{\rm pair}$, $V_*$ with its own sieve-function solver (each certified value on the safe side; total slack about 0.001) and brute-forced the pointwise inequality on 3.04 million integers; review agent 2 re-derived the tail envelope and its normalisation, spot-checked 40 table cells, recomputed all margins with unrestricted assignment and confirmed the frontier and the minimality of 213 within the tables. Files: [`round8/proof8.md`](round8/proof8.md), [`round8/transfer8.md`](round8/transfer8.md), [`round8/wall-and-bands.md`](round8/wall-and-bands.md). The round 7 statement about the second shift is not superseded (the new population starts at exponent 0.072, so its surviving semiprime interval is wider).
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.

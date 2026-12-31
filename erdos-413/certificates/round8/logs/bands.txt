@@ -1,0 +1,6 @@
+72 92 256631 ratio ppm 220654 limit upper ppm 266910
+120 200 542175 ratio ppm 466167 limit upper ppm 606136
+360 500 627922 ratio ppm 539893 limit upper ppm 575365
+450 500 193797 ratio ppm 166628 limit upper ppm 200671
+480 500 51622 ratio ppm 44385 limit upper ppm 80043
+prime normalizer 1163047

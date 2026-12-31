@@ -1,0 +1,6 @@
+Wu 4.2 combinatorial test passed 2401
+schedule X beta upper 13979287757 loss 871/2500000 E 2500000/2499129
+cut, best G, weights/16 296 94632528975 (8, 8)
+cut, best G, weights/16 300 95227643836 (8, 8)
+cut, best G, weights/16 303 95182010844 (8, 8)
+cut, best G, weights/16 306 94736416920 (8, 8)
