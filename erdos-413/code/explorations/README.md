@@ -24,3 +24,17 @@ Same population as `par.c` (n-1 = p prime, s = (n-2)/2 free of primes below 100,
 | `angles.py` | number of ways to write s as a sum of two squares, s = 1 mod 4 (3,000 each) | always 1 | 0 in 1,476 and 2 in 1,524 cases (mean 1.016, mean square 2.03) |
 
 Reading: one-sided and two-sided asymmetries exist outside the sieve family, but the ones that can be summed fade exactly on products of two large primes (the Hooley-type condition detects a proportion about k/r with k bases), and the one that does not fade (the Fermat test) has no known summation. The two-squares counter has the same mean on both classes and differs only in its second moment, which is the divisor-function weight 2^omega in disguise; on rough s that weight is not computable to the required level (for unrestricted s it is the Titchmarsh divisor problem).
+
+## Moment equations and views in several dimensions (31 December 2026)
+
+`mom.py`: in the preliminary population (s with no prime factor below X^0.096; unit = the normalising mass) Hardy-Littlewood/Buchstab predicts masses 0.5000, 1.1213, 0.9006, 0.3356, 0.0614, 0.0053, 0.0002 for s with 1, 2, ..., 7 prime factors (total 2.9244). The "moment equations" sum_j k^j N_j (weights tau_k) take the values 2.924, 20.387, 82.28, 251.1, 642.3, 1451 for k = 1..6; the parity twin (weights 1 + lambda) agrees with them to relative 1e-6, 2e-7, 3e-5, 3e-4, 4e-4, 1e-3. With the first K equations known exactly and only N_j >= 0 assumed, a linear programme allows prime mass in [0, 2.92], [0, 2.91], [0, 1.43], [0, 1.37], [0, 1.00] for K = 1..5 and forces it positive ([0.34, 0.95]) only at K = 6. (Floating-point LP; K = 7 is too ill-conditioned to report.)
+
+`dims.py`: 400 primes s and 400 products s = r*u (r, u > 100), all with s = 3 mod 8, 2s+1 prime, 10^6 < s < 3*10^6.
+
+| View | s prime | s = r*u |
+| --- | --- | --- |
+| 2D, points on the circle x^2+y^2 = s (`angles.py`, s = 1 mod 4) | always one representation | never one: none or two; same mean |
+| 3D, points on the sphere x^2+y^2+z^2 = s, divided by 24 (= class number h(-s)) | odd in 400 of 400 | even in 400 of 400; mean h/sqrt(s) 0.3623 against 0.3649, same spread 0.110 |
+| 4D, points on x^2+y^2+z^2+w^2 = s, divided by 8 (= sigma(s)) | exactly s+1 in 400 of 400 | never s+1; relative excess (r+u)/s: mean 0.0025, max 0.0100 |
+
+Reading: every dimension separates the two classes exactly on individual integers (genus theory in 3D, Jacobi's formula in 4D), but in the quantities one can average the separation is either absent (2D mean, 3D size) or of relative size about 1/r (4D, like the Hooley-type condition).
