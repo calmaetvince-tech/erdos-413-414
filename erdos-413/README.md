@@ -141,6 +141,37 @@ In particular $\omega(n-2)\le3$. The tolerance profile is $(0,1,C,\dots,C,0,0,\d
 - Not claimed: $\omega(n-2)\le2$ (the parity problem), or any unconditional version. Codex notes that an unconditional distribution estimate with exponential saving exists for primes (Ford–Green–Konyagin–Maynard–Tao, with a possible exceptional prime), but the corresponding estimate for the switched sequence, and the treatment of the exceptional prime, are open.
 - GRH itself: on 20 November 2026 L. Alpöge released a Lean formalisation (about 17 million lines) of a proof, found with Claude, of the Riemann hypothesis and of GRH for Dirichlet L-functions. The Lean FRO and the Mathlib Initiative certified the statement and proof of RH; A. Sutherland's verification page covers the Dirichlet GRH statements as well; an independent dashboard lists the status as "announced, machine-checked, not yet refereed" (checked by web search on 31 December 2026: arXiv:2611.38553, arXiv:2612.09198, github.com/nasqret/riemann-rev). Theorem R″ needs exactly Dirichlet GRH and nothing broader. We keep the theorem stated as conditional; neither Codex nor Claude verified the GRH proof.
 
+## 3f. Round 6 (withdrawn) and round 6b: better constants, and an error caught in review
+
+**Conditional on GRH for Dirichlet L-functions**, like round 5.
+
+Round 6 as first delivered moved the Chen cut from 1/3 to 1/4 and claimed tolerance 15–17 with exact inequalities from shift 19–22, exact from 18, and a minimum total tolerance of 200. Two review agents, working separately, found the same error: integers $s=(p-1)/2$ that are a product of three primes all above the cut must be removed with weight 1, and the formula and the code removed them with half of that (coefficient 1/3 instead of 2/3 in $I_3$). The head of the certificate was overstated by about 0.153 and is in fact negative for every schedule with cut 1/4. Those results are **withdrawn**; the files are kept in [`certificates/round6-withdrawn`](certificates/round6-withdrawn/WITHDRAWN.md).
+
+Round 6b corrects the coefficient, states the normalisation rule once (a class with unordered density $\delta$ and subtraction weight $w$ enters with coefficient $2w\delta$), adds a counting self-test, and re-optimises: cut $b=0.303$ with roughness exponent $a=0.094$ or $0.096$ (so that $a+3b>1$ and the four-prime class is empty), level $D\in[0.485,0.487]$.
+
+**Theorem R‴ (round 6b).** For each row, separately, there are at least $X\exp(-(\tfrac14+o(1))(\log\log X)^2)$ integers $X/2<n\le X$ with $n-1=p$ prime, $\Omega((n-2)/2)\le2$, $\omega(n-k)\le k+C$ for $3\le k<K_0$ and $\omega(n-k)\le k$ for all $k\ge K_0$:
+
+| $C$ | $K_0$ | certified margin | charge inflation that exhausts it |
+| ---: | ---: | ---: | ---: |
+| 16 | 22 | 0.005703 | 6.4% |
+| 17 | 21 | 0.028299 | 42.5% |
+| 18 | 20 | 0.025959 | 37.6% |
+| 19 | 19 | 0.000935 | 1.0% (thin) |
+| 20 | 19 | 0.013111 | 16.0% |
+| 21 | 19 | 0.021768 | 29.7% |
+
+Round 5 had $(20,28)$ and $(21,27)$ with margins 0.006–0.008. A graded profile of total tolerance 222 on shifts 3–24 is also certified (margin 0.00046, thin). "Minimum 222" and "no pass below cap 16" are statements about the twelve shipped tables only.
+
+**Obstruction (unconditional, method-specific).** Under five explicit hypotheses (separate Bonferroni blocks within a level below 1/2, this Chen subtraction with $1/4\le b<D$, each violation charged separately by a positive subset integral), no certificate can have $K_0\le9$. So for this family $10\le K_0^{\rm opt}\le19$. It says nothing about other methods.
+
+What was checked here: every script re-run (12 JSON tables byte-identical, 7 logs identical); the disputed coefficient recomputed directly; two review agents on the corrected package — one re-derived the weight inequality for all factorisation types, the coefficients, and the head with an independent delay-equation solver (certified heads are below the independent values by about 0.0005); the other brute-forced the forced-prime count for all $k<2500$ and all 1485 residue vectors, recomputed every margin with unrestricted assignment, and spot-checked the charge tables. Reports: [`review-round6-chen-FATAL.md`](../verification/review-round6-chen-FATAL.md), [`review-round6-tables-and-wall.md`](../verification/review-round6-tables-and-wall.md), [`review-round6b-head.md`](../verification/review-round6b-head.md), [`review-round6b-charges-tail-wall.md`](../verification/review-round6b-charges-tail-wall.md). Proof: [`CONDITIONAL-ROUND6B.md`](CONDITIONAL-ROUND6B.md), which builds on [`CONDITIONAL-ROUND5-REVISED.md`](CONDITIONAL-ROUND5-REVISED.md) (round 5 with the three corrections requested by its reviewers).
+
+Caveats: asymptotic only; conditional on GRH; AI-written and AI-reviewed; the rows with margins below 0.001 should not be relied on; that a serious error passed the author's own checks in the first version is a reason for caution about the rest. The second shift is still not exact: this does not touch the parity barrier.
+
+### Exploratory measurements
+
+Five measurements prompted by analogies with other fields (diffraction, large deviations, statistical-query learning, circuit complexity, arithmetic topology) are summarised in [`code/explorations/README.md`](code/explorations/README.md). Short version: the barriers' diffraction pattern is that of a limit-periodic set and is fully accounted for by residue preferences; conditioned on being a barrier, the first four neighbours sit at their caps and the excluded small primes pile up in $n$, $n-3$, $n-4$, $n-5$; neither residue counts nor low-degree functions of the binary digits distinguish a prime from a product of two large primes in $(n-2)/2$. Note that $\omega(n-2)\le2$ means $n-2=2^a q$ with $q$ prime; $a=1$ in about half of the barriers.
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.

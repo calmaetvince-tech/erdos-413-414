@@ -121,3 +121,17 @@ head 5952084 5952085 units 1e-8
 21 27 finite upper 5162932 net lower 789152 units 1e-8
 ```
 Exit 0. Both review agents re-ran the script unmodified and recomputed its numbers independently (finite costs 0.0536124254 and 0.0516293167 in exact fractions; head margin 0.0603 in floating point against the certified 0.0595).
+
+
+## Round 6 and 6b (31 December 2026)
+
+Round 6 (withdrawn): all scripts exit 0 and the 12 tables regenerate byte-identically, but the head is wrong (coefficient 1/3 for 2/3 in I_3). Direct check: with b = 1/4, the ordered double integral over the two free exponents is 0.883324, the once-per-integer density of zero-small triples is 0.147221, the required contribution is 0.294441 and the code used 0.147221; effect on G at D = 0.48: 0.153355.
+
+Round 6b:
+```
+$ python3 round5_revised.py; python3 effects6.py; python3 regression.py; python3 count_types.py   # exit 0
+$ python3 cert6.py Q R T U S P old V W X Y Z     # 12 JSON tables byte-identical to the shipped ones
+$ python3 solve6.py Q R U T S P old V W X Y Z    # identical to logs/frontier.txt (as a set of lines)
+$ python3 sensitivity6.py; python3 wall6.py; python3 wall6plus.py   # identical to the shipped logs
+```
+Certified heads (units 1e-12): V 95157351448, W 94885696802, X 94946706223, Y 88357895286, Z 102753826560, old 59834755671.

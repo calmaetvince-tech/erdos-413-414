@@ -21,6 +21,8 @@ These are the replies of Codex (OpenAI) to prompts prepared by Alexios Tsakalis 
 | `413-08-first-shifts-parity-and-logarithmic-proof.txt` | Round 3: where the parity barrier really sits (Chen gives tolerances (0,1) on shifts 1–2 in isolation), why this cannot yet be combined with Theorem R′, a complete replacement proof of the $16\log(k+1)$ bound, a small parity lemma. Not yet adversarially reviewed |
 | `413-09-chen-with-divided-third-shift.txt` | Round 4: the truncated problem; local obstruction at the prime 3; **Chen with a divided third shift, profile (0,1,12)**; residue optimisation with $n-1$ free of forced factors |
 | `413-10-conditional-chen-head-with-graded-tail.txt` | Round 5: **conditional on GRH**, the Chen head (n-1 prime, omega(n-2) <= 3) and a graded barrier tail on the same integers; status of the November 2026 GRH announcement as Codex found it; an unconditional exponential-saving distribution result and what is still missing unconditionally |
+| `413-11-round6-WITHDRAWN.txt` | Round 6 as first delivered. **Withdrawn**: fatal coefficient error (see note 9) |
+| `413-12-round6b-corrected.txt` | Round 6b: the correction, coefficient audit, counting self-test, new frontier (18,20), (20,19), obstruction K0 >= 10 |
 
 ## Corrections that later files make to earlier ones
 
@@ -36,6 +38,8 @@ Read the files with these in mind.
 7. **Other self-corrections inside the #414 files and 413-02.** The #414 replies revise their own earlier models and statements in several places (for example in 414-02, 414-04, 414-05 and 414-07); when two files disagree, the later one is the intended reading.
 
 8. **Notes on 413-07 from the round-2 reviews.** (a) The assignment list in its section 5.2 is slot → shift; read the other way it fails. (b) "Minimum 37 / true original frontier" in sections 1 and 1.3 is an artefact of two rounded constants: total 36 already passes in the original schedule with tight constants. (c) Its section 2.3 is a sketch with an unargued step. (d) It says the `--rebuild` cross-check of `allocation.py` was not executed; it was executed for this repository and passes. (e) Its `alloc` output as first received was truncated; the full output is in `erdos-413/certificates/round2/output_allocation.txt`.
+
+9. **413-11 is withdrawn.** Its head used coefficient 1/3 where 2/3 is required for products of three primes above the Chen cut; every result at cut 1/4 in it is unproved. 413-12 is the corrected replacement. (413-12 says 275,950 for one count where its own log has 276,950.)
 
 The replies also contain Codex's judgments about other people's manuscripts (what they prove, how they were produced). These are Codex's unverified readings, not statements of fact by the author.
 
