@@ -1,0 +1,283 @@
+Erdős #413 — Round 9
+PROVED conditional on Dirichlet GRH: The new charge reaches exactness from shift 18, with the original Chen head preserved. The strongest certified cap profile is \((20,18)\), and the minimum total tolerance in the new conservative tables falls from 213 to 191.
+
+The most important result is a recursive factorial-moment inequality. It accounts for nearly all the improvement. The genuinely joint correction also works, but its certified contribution is negligible.
+
+[Download Round 9 — complete ZIP, 95 files]
+
+[Main proof] · [Frontier and sensitivity] · [Third band and obstruction]
+
+These results are pending independent adversarial review.
+A. Joint charging of violations
+A1. The main improvement — recursive witnesses
+PROVED. Suppose a failing shift requires at least \(h\) further distinct prime factors above its assigned cutoff. Let \(t\) be the sum of the exponents of factors already marked.
+
+The remaining factors have total exponent at most \(1-t\).
+
+Choose an order \(r\) and a cutoff \(b<D\) such that
+\[
+d=b-t-\frac rh(1-t)>0.
+\]
+For each ordered list of \(r\) additional distinct factors, write \(u\) for its exponent sum. Define the recursive witness
+\[
+\boxed{
+Q_h(t)=
+\sum_{\text{ordered lists}}
+\frac{(b-t-u)_+}{(h)_r d}
+Q_{h-r}(t+u).
+}
+\]
+A terminal node has value one.
+
+The key freedom is that the order, cutoff and decision to stop may depend on the exponent budget already consumed.
+
+Proof. At any failing node, select any \(h\) remaining factors. Among their ordered \(r\)-tuples, each factor occurs \(r(h-1)_{r-1}\) times. Therefore the mean exponent sum is at most \(r(1-t)/h\).
+
+Consequently,
+\[
+\sum_{\text{ordered lists}}(b-t-u)_+
+\ge (h)_r d.
+\]
+Induction from the terminal nodes proves \(Q_h(t)\ge1\) whenever the shift fails. All other contributions are nonnegative. \(\square\)
+
+The practical consequence is straightforward. When the first marked primes consume little of the modulus budget, we can require more prime factors before paying the upper-sieve charge.
+
+The Round 8 inequality paid immediately after its first selection.
+A2. Certified improvement with the Round 8 head unchanged
+VERIFIED. The following comparison isolates the adaptive charge. The final column additionally includes the improved head from task B.
+Profile	Round 8 margin	Adaptive only	Gain from adaptive charge	Final margin
+(17,19)	−0.029372	+0.054877	0.084249	+0.056897
+(16,20)	−0.030126	+0.053810	0.083936	+0.055829
+\(K_0=18\), saturated earlier reserves	−0.041964	+0.029900	0.071864	+0.032008
+(21,18)	−0.080842	+0.006598	0.087440	+0.008706
+(20,18)	−0.093528	−0.000410	0.093118	+0.001697
+The saturated test uses cap 46, reaching the largest represented reserves. It still pays their residual charges.
+
+PROVED conditional on GRH. The recursive charge uses the existing distribution estimates. Each terminal branch forces one squarefree product on a single label. Its total exponent stays below the allowed level, and the remaining linear-sieve level is at least \(0.001\). There is no separate expenditure of the full modulus budget at each recursive stage.
+
+The complete distribution and integration argument is in §§1–3 of the proof.
+A3. Genuine simultaneous failures — the Hunter correction
+PROVED conditional on GRH. For a forest \(\mathcal T\) on the failing events \(U_i\),
+\[
+1_{\cup U_i}
+\le
+\sum_i1_{U_i}
+-\sum_{ij\in\mathcal T}1_{U_i\cap U_j}.
+\]
+I constructed a positive lower bound for an adjacent pair of failures at each of the requested starts 18, 19 and 20.
+
+The construction prescribes the required numbers of prime factors in the common exponent band
+\[
+(1/Y,10/Y],
+\]
+then uses an additional three-residue block of order 28 and a remaining linear-sieve level of \(0.24\).
+
+VERIFIED: The resulting normalized saving exceeds
+\[
+\boxed{10^{-28}}.
+\]
+That is a rigorous positive saving, but it is below the resolution of our cost tables. I omitted it from every reported frontier margin.
+
+Honest assessment: The simultaneous-failure correction makes no material numerical contribution this round.
+A4. Assessment of the four proposed approaches
+Approach	Status	Finding
+Bonferroni/Hunter intersections	PROVED conditional on GRH	Positive but negligible certified saving
+First failing shift	PROVED limitation	Earlier passing conditions do not themselves reduce the remaining factor requirement
+Total positive excess	PROVED limitation	Higher factorial moments vanish when the excess equals one
+Signed weights	PROVED conditional on GRH	The forest subtraction works. More powerful signed majorants remain open
+Adaptive factorial witnesses	PROVED conditional on GRH	Substantial certified improvement
+PROVED. Negative association would supply the wrong direction for a Hunter subtraction. At fixed marginal probabilities, smaller intersections generally increase the probability of the union.
+
+Your survivor-conditioned census therefore does not directly provide the lower bounds on simultaneous failures that this approach requires. I did not independently recompute that census.
+B. Third-band Chen weight
+B1. The winning modification
+PROVED conditional on GRH. Use four consecutive exponent bins with boundaries
+\[
+0.072,\quad 0.160,\quad 0.200,\quad 1/3,\quad 1.
+\]
+Let \(i,j,k,\ell\) count their prime factors.
+
+The winning raw numerator in eighths is
+\[
+\boxed{
+v=8-5(i+j)-3k+i(i-1)+2ij.
+}
+\]
+The distinction from Round 8 is the removal of the positive middle-middle pair reward.
+
+This keeps the useful recovery on low-low and low-middle pairs while reducing expensive switched residuals.
+
+For every factorisation type having at least three factors, subtract \(v_+/8\).
+
+I also certified a genuine three-rate alternative, with cuts \(0.185,0.215,1/3\) above the initial \(0.072\), and numerator
+\[
+v=8-5i-4j-3k+i(i-1)+ij.
+\]
+B2. Head improvements
+VERIFIED. Schedule X gives the following directed lower bounds.
+Modification	\(G\)
+Round 8 regression	0.132250880654
+Finer integration alone	0.132562395591
+Genuine three-rate weight	0.134093404377
+Winning split-band weight	0.134270548651
+The initial screening used a floating-point LP. Its results are HEURISTIC. The final comparison used exact directed arithmetic on 30 discrete candidate choices.
+
+The higher-multiplicity integration mesh was refined from \(1/3000\) to \(1/9000\).
+
+The isolated certified gain from the finer integration is
+\[
+0.000311514937.
+\]
+This is smaller than the referees' approximate \(0.0005\) estimate of the full discretization loss.
+B3. Coefficient audit and tail compatibility
+PROVED. The unordered pair reward in the winning weight is
+\[
+\frac14\binom i2+\frac14ij.
+\]
+Independently, assigning each small prime its partners gives
+\[
+\frac{i(i-1)+2ij}{8}.
+\]
+The ordered low-low integral therefore has multiplier \(1/8\), while the disjoint low-middle integral has multiplier \(1/4\).
+
+The switched coefficient remains
+\[
+I_{\mathrm{class}}=2w\delta.
+\]
+The corresponding tail envelopes are
+\[
+\frac{3S_{.072}+2S_{.200}+3S_{1/3}}8
+\]
+and, for the distinct-rate alternative,
+\[
+\frac{3S_{.072}+S_{.185}+S_{.215}+3S_{1/3}}8.
+\]
+Here \(S_x=1_{P^-(s)\ge X^x}\).
+
+All higher cutoffs exceed \(D/3\), so their scaled upper-sieve function equals one. Both variants consequently give the same integrated tail multiplier used by the adaptive charge.
+
+The full type tables are included:
+- [Winning split-band factorisation table]
+- [Genuine three-rate factorisation table]
+New certified frontier
+PROVED conditional on GRH, with the numerical inequalities VERIFIED.
+
+The resulting theorem retains the lower count
+\[
+X\exp\left(-\left(\frac14+o(1)\right)
+(\log\log X)^2\right).
+\]
+First exact shift \(K_0\)	Round 8 minimum cap	Round 9 minimum cap
+17 or earlier	No passing row	No passing row
+18	No passing row	20
+19	18	16
+20	17	16
+21–26	16	15
+27 onward	15	15
+These are optima within the eleven regenerated schedules and conservative cost tables.
+Sensitivity
+VERIFIED. The last two columns give the approximate adverse relative change in one component that would exhaust the margin.
+Profile	Schedule	Margin	Initial-sieve sensitivity	Tail sensitivity
+(15,21)	V	0.027413171684	0.7033%	25.5784%
+(16,19)	W	0.022448640024	0.5759%	20.0917%
+(20,18)	Q	0.001697431296	0.0435%	1.3454%
+(21,18)	Q	0.008705501616	0.2233%	7.3060%
+(17,19)	V	0.056896788704	1.4597%	73.2362%
+(16,20)	W	0.055829464526	1.4324%	71.2567%
+Graded 191	Y	0.000151337562	0.0038%	0.1183%
+[Full component-by-component sensitivity log]
+
+I recommend treating (15,21), (16,19) and (21,18) as the primary review targets. The (20,18) and graded 191 results deserve separate scrutiny.
+Minimum total tolerance
+VERIFIED. The minimum within the new conservative tables is 191, compared with 213 previously.
+
+Schedule Y, with residues \((0,6,10,0)\) modulo \((5,7,11,13)\), gives the profile for shifts 3–21
+\[
+\boxed{
+18,17,16,17,13,13,12,13,10,11,
+10,8,8,6,5,5,3,4,2
+}
+\]
+and zero thereafter.
+
+The adaptive-only calculation already reaches total 192, with the substantially better margin \(0.003588486218\).
+
+I would retain 192 as the more robust graded result until 191 has survived independent review.
+C. The obstruction with accurate logarithms
+PROVED with finite certificates.
+
+The corrected logarithm calculation confirms the referees' estimates.
+Exact start	Original family	Round 8 fixed-weight family	Fixed-weight with finer level boxes
+11	−0.087850	−0.046389	−0.078515
+12	−0.038024	+0.001707	−0.025466
+13	+0.026352	+0.049436	+0.041378
+Entries are upper bounds for \(D\) times the available margin.
+
+The improved logarithms alone exclude start 12 for the original family and start 11 for the fixed-weight family. Refining the latter's level boxes also excludes start 12.
+
+Therefore, for both previously defined certificate families,
+\[
+\boxed{13\le K_{0,\mathrm{opt}}\le19.}
+\]
+Why this wall does not apply to Round 9
+PROVED. The recursive charge violates H4's requirement that each exact shift pays a single fixed-order integral.
+
+I checked this quantitatively on schedule X, slot zero, reserve \(h=20\).
+Charge	Certified bound
+Every admissible old one-stage choice	\(\ge 0.01374777636828\)
+New adaptive charge	\(\le 0.007309353791\)
+This comparison covers every old legal order and cutoff by a directed lower integration.
+
+The separate signed intersection correction also departs from H5.
+
+OPEN: There is currently no corresponding continuous-family lower wall for the recursive method. In particular, the failed start-17 table search does not establish that start 17 is impossible.
+D. Regression, execution and limitations
+Regression results
+VERIFIED.
+- Both Round 8 reference heads reproduced exactly.
+- All seven Round 8 margins reproduced exactly.
+- The previous classical calculation reproduced exactly.
+- The tightened classical enclosure at \(D=1/2\) is
+\[
+\boxed{
+0.687542823999\le4G\le0.689684739564.
+}
+\]
+- All eleven adaptive tables and revised head tables were generated.
+- An independent Python-integer implementation reproduced the first-slot adaptive costs of Q, V and W through reserve 32.
+- All 95 ZIP entries passed the package integrity check.
+A numerical issue found during development
+VERIFIED. The raw adaptive tables failed the inherited convexity test near reserve 32, where the program switches back to the old estimates.
+
+I introduced an upward-only majorant restoring the required marginal-saving inequalities. The published frontier and graded minimum use those conservative costs. No charge is reduced by the repair.
+
+This should be checked independently alongside the recursion.
+Programs executed
+The certificate programs include:
+- charge9.py, audit9.py, joint9.py, separate9.py
+- solve9.py, front9.py, sensitivity9.py
+- head9.py, bands9.py, final9.py, types9.py
+- oldwall9.py, wall9.py, sharpwall9.py
+- classical9.py, the Round 8 regression programs and package9.py
+I also executed exploratory floating-point programs. Their outputs are excluded from the rigorous certificate inputs.
+
+The README records the execution commands, changes, unsuccessful development checks and limitations.
+Not independently verified
+- The supplied empirical barrier census.
+- Every inherited analytic lemma from Rounds 5–8.
+- Every adaptive slot through a second implementation.
+- A global optimum over arbitrary schedules, weights and recursive policies.
+- A theoretical lower wall for the recursive family.
+- External or formal verification of the new proofs.
+Final assessment
+Claim	Status
+Recursive factorial-moment pointwise inequality	PROVED
+Integration into the graded population	PROVED conditional on GRH
+Positive Hunter correction	PROVED conditional on GRH, negligible certified gain
+Third-band head upgrade	PROVED conditional on GRH
+Exactness from shift 18	PROVED conditional on GRH, pending review
+Minimum total 191	VERIFIED within conservative tables, exceptionally thin
+Old-family obstruction \(K_0\ge13\)	PROVED
+Recursive-family obstruction	OPEN
+Erdős #413	OPEN
+My recommendation for the referees: Review the recursive witness and its transition from pointwise inequalities to terminal sieve integrals first. That is the mathematical step responsible for the substantial improvement. The next priorities are the directed cell recurrence, the conservative convexity repair and the new pair-recovery coefficients.

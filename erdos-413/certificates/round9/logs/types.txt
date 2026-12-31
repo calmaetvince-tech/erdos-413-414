@@ -1,0 +1,6 @@
+split160 [2, 11, 20, 158, 4000000] primes 134213 types 60
+positive switched types 62 I observed ppm 542076 I upper ppm 739555
+finite-only patterns outside limiting simplex 0 0
+three185 [2, 16, 26, 158, 4000000] primes 134213 types 60
+positive switched types 46 I observed ppm 560988 I upper ppm 737898
+finite-only patterns outside limiting simplex 0 0

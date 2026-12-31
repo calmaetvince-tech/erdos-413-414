@@ -211,6 +211,33 @@ Round 6b had $(18,20)$ and $(20,19)$; those rows now have margins 0.062 and 0.04
 
 Checked here: all scripts re-run (11 tables byte-identical, 10 logs identical); review agent 1 enumerated the 62 factorisation types independently, re-derived $S$, $J$, $K_{\rm pair}$, $V_*$ with its own sieve-function solver (each certified value on the safe side; total slack about 0.001) and brute-forced the pointwise inequality on 3.04 million integers; review agent 2 re-derived the tail envelope and its normalisation, spot-checked 40 table cells, recomputed all margins with unrestricted assignment and confirmed the frontier and the minimality of 213 within the tables. Files: [`round8/proof8.md`](round8/proof8.md), [`round8/transfer8.md`](round8/transfer8.md), [`round8/wall-and-bands.md`](round8/wall-and-bands.md). The round 7 statement about the second shift is not superseded (the new population starts at exponent 0.072, so its surviving semiprime interval is wider).
 
+## 3i. Round 9: a recursive charge for failing shifts
+
+**Conditional on GRH for Dirichlet L-functions.** In rounds 5–8 a failing exact shift (one that needs at least $h$ further prime factors above its cutoff) was charged by one Markov step: choose $r<\rho h$ of the factors and average $(\rho-u)_+$ over $r$-subsets. Round 9 iterates. With $t$ the exponent already marked, choose $r$ and $b<D$ (depending on $h$ and $t$) with $d=b-t-\tfrac rh(1-t)>0$ and put
+$$Q_h(t)=\sum_{\text{ordered lists of }r\text{ further factors}}\frac{(b-t-u)_+}{(h)_r\,d}\,Q_{h-r}(t+u),\qquad Q=1\text{ at a terminal node}.$$
+Then $Q_h(t)\ge1$ whenever the shift fails, because the remaining factors have total exponent at most $1-t$. The one-step Markov inequality is tight only for equal exponents; the recursion re-averages over the remaining primes with the remaining budget, continuing when the marked primes are small and stopping when they are large. On the reference cell (schedule X, slot 0, reserve 20) every one-stage choice costs at least 0.0137 and the recursive policy at most 0.0073. The sieve multiplier is applied once, at the terminal exponent, with the existing distribution estimates. The Chen head also gains a little from splitting the lowest band (0.1343 against 0.1323).
+
+| $C$ | $K_0$ | certified margin | comment |
+| ---: | ---: | ---: | --- |
+| 15 | 21 | 0.027413 | |
+| 16 | 19 | 0.022449 | recommended main row |
+| 16 | 20 | 0.055829 | |
+| 17 | 19 | 0.056897 | |
+| 21 | 18 | 0.008706 | exactness from 18; moderate margin, passes with the round 8 head as well |
+| 46 | 18 | 0.032008 | exactness from 18 with a very large cap |
+| 20 | 18 | 0.001697 | thin |
+| graded, total 191 | (shifts 3–21) | 0.000151 | very thin; 192 has margin 0.0036 |
+
+No row with $K_0\le17$ passes in these tables (short by 0.043 even with cap 46); that is a statement about the tables, not an impossibility result. Round 8 had $(17,20)$ and $(18,19)$.
+
+**Joint failures.** A Hunter-type correction for two simultaneous failures was proved but its certified saving is below $10^{-28}$ and is not used. Charging by the first failing shift, or by the total excess, gives nothing. The negative association seen in the census of barriers cannot be used: smaller intersections make a union bound worse, not better.
+
+**Obstruction.** With accurate logarithms the wall of round 8 becomes $13\le K_0^{\rm opt}\le19$ for the two earlier certificate families. The recursive charge violates one of the wall's hypotheses (a single fixed-order integral per shift), which is how it reaches 18; no lower wall is known for the recursive family.
+
+Checked here: every script re-run (22 tables byte-identical, 17 logs identical). Review agent 1 re-proved the pointwise inequality, evaluated $Q$ exactly on 2,864 exponent multisets (minimum 1 to $10^{-15}$), recomputed the cost of the same policy by its own dynamic programme and by Monte Carlo (0.00701 against the tabulated 0.00731), swept 1,147 table cells (all on the safe side), and checked that the convexity repair only raises entries. Review agent 2 enumerated the factorisation types of the new head (151, identical to the shipped table), recomputed its components, and confirmed all margins and the frontier with unrestricted assignment. Files: [`round9/proof9.md`](round9/proof9.md), [`round9/bands-and-wall9.md`](round9/bands-and-wall9.md).
+
+Caveats: as before (asymptotic, GRH, AI-written and AI-reviewed, inherited lemmas from rounds 5–8); with the split-band weight the pointwise weight inequality holds only for large $X$ (four exceptional types disappear above about $10^{15}$); the second shift is untouched.
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.

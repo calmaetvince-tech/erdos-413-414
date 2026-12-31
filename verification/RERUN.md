@@ -154,3 +154,7 @@ $ python3 solve8.py P Q R S T U V W X Y Z; python3 sensitivity8.py
 $ python3 types8.py; python3 bandcheck.py; python3 oldwall8.py; python3 wall8.py
 ```
 All ten logs identical to the shipped ones. Heads: X 0.132250880654, V 0.132566851497.
+
+## Round 9 (31 December 2026)
+
+README command list run in order (charge9.py for all eleven schedules takes about 25 s, audit9.py 30 s). d9_*.json (11) and f9_*.json (11) byte-identical to the shipped ones; 17 logs identical (classical, regressions, audit, joint, solverA, head, bands, types, final, solver, sensitivity, oldwall, wall, sharpwall, separation). The files a9_P/V/X.json in Codex's package are not read or written by any program and were not copied.

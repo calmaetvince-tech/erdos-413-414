@@ -1,0 +1,31 @@
+schedule V beta upper 13979380152 loss 1559/5000000 E 5000000/4998441
+profile 15 21 V margin 27413171684 cost 107172983847 ppm S J K V charges 7033 8055 68344 36018 255784
+three185 alternative margin 27235898222
+schedule W beta upper 13979716877 loss 359/1000000 E 1000000/999641
+profile 16 19 W margin 22448640024 cost 111730499040 ppm S J K V charges 5759 6596 55971 29493 200917
+three185 alternative margin 22271533166
+schedule Q beta upper 14958951651 loss 313/1250000 E 1250000/1249687
+profile 20 18 Q margin 1697431296 cost 126162093637 ppm S J K V charges 435 498 4252 2225 13454
+three185 alternative margin 1450226915
+Round8 (-93528367255, 'V', (0, 3, 6, 12)) adaptive (-409868059, 'Q', (0, 3, 6, 4)) gain 93118499196
+same witness previous margin -95399918102 new adaptive at same slots -409868059
+profile 21 18 Q margin 8705501616 cost 119154023317 ppm S J K V charges 2233 2555 21808 11415 73060
+three185 alternative margin 8458297235
+Round8 (-80841829290, 'Q', (0, 3, 6, 12)) adaptive (6598202261, 'Q', (0, 3, 6, 12)) gain 87440031551
+same witness previous margin -80841829290 new adaptive at same slots 6598202261
+profile 17 19 V margin 56896788704 cost 77689366827 ppm S J K V charges 14597 16718 141851 74756 732362
+three185 alternative margin 56719515242
+Round8 (-29371849758, 'V', (3, 4, 7, 0)) adaptive (54877484670, 'V', (3, 4, 7, 0)) gain 84249334428
+same witness previous margin -29371849758 new adaptive at same slots 54877484670
+profile 16 20 W margin 55829464526 cost 78349674538 ppm S J K V charges 14324 16404 139199 73350 712567
+three185 alternative margin 55652357668
+Round8 (-30126416755, 'W', (4, 5, 8, 0)) adaptive (53809691114, 'W', (4, 5, 7, 0)) gain 83936107869
+same witness previous margin -30162639482 new adaptive at same slots 53809691114
+schedule P beta upper 14957021812 loss 2911/10000000 E 10000000/9997089
+profile 46 18 P margin 32007982711 cost 95500381473 ppm S J K V charges 8211 9395 80189 41969 335160
+three185 alternative margin 31760947640
+Round8 (-41963560952, 'P', (0, 3, 6, 3)) adaptive (29900302650, 'P', (0, 3, 6, 3)) gain 71863863602
+same witness previous margin -41963560952 new adaptive at same slots 29900302650
+schedule Y beta upper 14979393933 loss 2331/10000000 E 10000000/9997669
+profile 0 22 Y margin 151337562 cost 127857443600 ppm S J K V charges 38 44 379 198 1183
+three185 alternative margin -95938782

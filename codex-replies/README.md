@@ -25,6 +25,7 @@ These are the replies of Codex (OpenAI) to prompts prepared by Alexios Tsakalis 
 | `413-12-round6b-corrected.txt` | Round 6b: the correction, coefficient audit, counting self-test, new frontier (18,20), (20,19), obstruction K0 >= 10 |
 | `413-13-round7-second-shift.txt` | Round 7: refined alternative at shift 2 (prime, or semiprime with unbalanced factors), what would suffice, literature audit, conditional full statement |
 | `413-14-round8-stronger-head.txt` | Round 8: two-band Chen weight with pair recovery, new frontier (17,20), (18,19), obstruction K0 >= 11 |
+| `413-15-round9-recursive-charge.txt` | Round 9: recursive factorial-moment charge, exactness from shift 18, split-band head, wall with accurate logarithms (the summary table misquotes one wall value: fixed-weight family, start 13 is +0.065140) |
 
 ## Corrections that later files make to earlier ones
 
