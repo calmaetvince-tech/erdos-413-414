@@ -23,6 +23,7 @@ These are the replies of Codex (OpenAI) to prompts prepared by Alexios Tsakalis 
 | `413-10-conditional-chen-head-with-graded-tail.txt` | Round 5: **conditional on GRH**, the Chen head (n-1 prime, omega(n-2) <= 3) and a graded barrier tail on the same integers; status of the November 2026 GRH announcement as Codex found it; an unconditional exponential-saving distribution result and what is still missing unconditionally |
 | `413-11-round6-WITHDRAWN.txt` | Round 6 as first delivered. **Withdrawn**: fatal coefficient error (see note 9) |
 | `413-12-round6b-corrected.txt` | Round 6b: the correction, coefficient audit, counting self-test, new frontier (18,20), (20,19), obstruction K0 >= 10 |
+| `413-13-round7-second-shift.txt` | Round 7: refined alternative at shift 2 (prime, or semiprime with unbalanced factors), what would suffice, literature audit, conditional full statement |
 
 ## Corrections that later files make to earlier ones
 

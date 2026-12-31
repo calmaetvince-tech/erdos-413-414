@@ -1,0 +1,216 @@
+Round 7 — The second shift
+PROVED conditional on Dirichlet GRH: We can strengthen both accepted Round 6b results by excluding two ranges of semiprime factorizations while preserving the graded tail on the same integers.
+
+OPEN: I cannot prove exactness at shift 2. I also cannot establish the universal parity-blindness theorem as formulated. There is an important distinction between ordinary Type I estimates and arbitrary progression information.
+
+[Download the complete Round 7 package — proofs, certificates, source audit and execution logs]
+
+[Read the main proof] · [Bilinear requirements] · [Literature audit]
+1. The strongest result obtained
+Write \(s=(n-2)/2\) and retain the Round 6b normalization \(\mathcal M\).
+
+PROVED conditional on Dirichlet GRH. For each of the following profiles separately, at least \(0.0017\mathcal M\) integers satisfy the original graded conditions and either
+- \(s\) is prime, or
+- \(s=ru\), with distinct primes \(r<u\) satisfying the indicated bounds.
+Round 6b profile	Schedule	Required range of \(r\)	Certified remaining margin
+(18,20)	X	\(X^{0.0965}<r<X^{0.498}\)	0.001742089630
+(20,19)	V	\(X^{0.0962}<r<X^{0.499}\)	0.001775110547
+Both margins are VERIFIED with directed exact arithmetic.
+
+The resulting count retains the exponent
+\[
+X\exp\left(-\left(\frac14+o(1)\right)(\log\log X)^2\right).
+\]
+The improvement is modest but genuine. It excludes sufficiently balanced semiprimes and a narrow interval immediately above the existing roughness threshold.
+
+OPEN: Every remaining integer could still belong to the semiprime branch. The proof gives no separate positive lower bound for primes or semiprimes.
+Why the improvement works
+PROVED conditional on GRH. The two additional charges are
+\[
+U(x)=
+E\log(x/\eta)
+\frac{A((D-\eta)/\eta)}{D-x},
+\]
+and
+\[
+V(y)=\frac ED\log\frac{1-y}{y},
+\]
+where \(\eta=0.096\) and \(D=0.486\).
+
+The first charge uses the forced-prime estimate. The second uses a switched upper sieve on products of two large primes.
+
+Crucially, the first charge enters with coefficient \(1/2\), because the Chen weight already subtracts half for a small prime divisor. The remaining margin is therefore
+\[
+\boxed{m-\tfrac12U(x)-V(y).}
+\]
+The full derivation and normalization checks are in §E of the proof.
+2. Task A — Where blindness actually begins
+The unchanged certificate family
+PROVED. There is an elementary obstruction inside H1–H5.
+
+If exact shift 2 must be charged using H4, then
+\[
+s_2\ge1,\qquad h_2\le2+1-s_2\le2.
+\]
+But H4 requires
+\[
+1\le r<\rho h_2,\qquad \rho<D<\frac12.
+\]
+Consequently,
+\[
+1\le r<1,
+\]
+which is impossible.
+
+That completely settles this particular extension of H4.
+The proposed universal theorem
+PROVED: Arbitrary Type I information is too broad a formulation for the requested indistinguishability theorem.
+
+For example, exact progression counts through level \(X^\theta\), with \(\theta>1/2\), determine the entire underlying sequence by Fourier reconstruction at roots of unity. The proof is included in the package.
+
+There is an even simpler issue on the final \(\Omega(s)\le2\) population. Sufficiently accurate divisibility counts with interval restrictions can identify the composite mass by summing over the smaller prime divisor.
+The Selberg witnesses
+PROVED conditional on an additional cancellation hypothesis. The natural witnesses are
+\[
+u_s^+=u_s(1+\lambda(s)),\qquad
+u_s^-=u_s(1-\lambda(s)),
+\]
+where \(u_s\) includes the actual CRT restrictions, primality of \(2s+1\), and the graded tail.
+
+They have disjoint parity supports. The precise cancellation and error-budget conditions needed for both witnesses to pass are stated in the proof.
+
+OPEN: Those conditions have not been established for our population. In particular, simply multiplying the classical Selberg example by the graded-tail indicator does not preserve its known distribution estimates.
+
+Ford and Maynard's general sieve framework is particularly relevant here. Their comparison sequence and Type I hypotheses must be distinguished from our restricted population. [Ford–Maynard, On the theory of prime-producing sieves](https://arxiv.org/abs/2407.14368).
+3. Task B — A concrete bilinear target
+PROVED conditional on GRH and the explicit BI hypothesis in the package.
+
+A sufficient bilinear range is
+\[
+\boxed{0.100\le\alpha\le0.480,\qquad
+M=X^\alpha,\quad N=X^{1-\alpha}.}
+\]
+This uses the least-prime-factor decomposition of composites in the preliminary population. The two omitted endpoint ranges are handled by the preceding charges.
+
+The required sum has the form
+\[
+C_*=
+\sum_{\substack{X^{.100}<m<X^{.480}\\m\text{ prime}}}
+\ \sum_{\substack{v\ge m\\P^-(v)\ge m}}
+R(mv)\,1_{\mathbb P}(2mv+1),
+\]
+with the actual graded-population filters attached through \(R\).
+
+A sufficient one-sided estimate is
+\[
+\boxed{\limsup_{X\to\infty}
+\frac{C_*}{\mathcal M}
+\le \frac{79}{32}+0.07.}
+\]
+VERIFIED: The available slack before the additional \(0.07\) allowance is
+Schedule	Available slack
+X	0.093468128611
+V	0.080526629159
+PROVED: The benchmark \(79/32\) follows from an elementary upper bound on the corresponding Buchstab integrals.
+
+HEURISTIC: Transferring that benchmark to the actual prime-filtered bilinear sum is the missing distribution estimate.
+
+This is a sufficient range for this decomposition. I have not established that it is optimal.
+Which named hypotheses suffice?
+Hypothesis	Assessment
+Dirichlet GRH	PROVED conditional: supplies the inherited progression estimates and switched endpoint bounds.
+GRH + EH	OPEN: I found no deduction of BI.
+GEH	OPEN: convolution distribution in progressions does not directly supply the required shifted-prime correlation.
+Fixed-form Hardy–Littlewood	OPEN for the graded population without additional uniformity.
+Explicit uniform two-form Hardy–Littlewood + GRH	PROVED conditional: sufficient for exact shift 2 with the graded tail.
+The distinction concerning GEH is supported by its actual formulation and the separate parity discussion in [Polymath, Claims 2.2, 2.6 and §8](https://arxiv.org/pdf/1407.4897).
+
+I have no proof of logical nonimplication from GRH, EH or GEH.
+4. Task C — Does the power of two help?
+PROVED: Both accepted Round 6b populations impose \(n\equiv0\pmod{12}\). They therefore already fix
+\[
+v_2(n-2)=1.
+\]
+Allowing larger exponents requires changing the population.
+
+HEURISTIC: For the unrestricted pair \(q,2^a q+1\), the odd-prime singular-series factors are independent of \(a\). The leading contribution is consequently proportional to \(2^{-a}\).
+
+I independently counted the corresponding prime pairs in \(20\,000\,000<p\le40\,000\,000\).
+\(a\)	Heuristic share	Independent count	Independent share	Your barrier share
+1	50%	46,741	47.96%	49%
+2	25%	24,132	24.76%	25%
+3	12.5%	12,586	12.91%	12%
+≥4	12.5%	14,003	14.37%	14%
+The independent counts are VERIFIED. They have no barrier filter.
+
+HEURISTIC: The freedom in \(a\) approximately doubles the unrestricted pair count relative to \(a=1\). I found no convincing mechanism giving a genuinely useful additional bilinear variable.
+
+PROVED: The entire collection of higher-power cases \(2^a q^j+1\), \(j\ge2\), contains only
+\[
+O(\sqrt X\log^2X)
+\]
+candidates. These could conceivably matter for infinitude, but they are negligible for the desired quantitative lower bound.
+5. Task D — Special prime-producing sequences
+OPEN: I found no applicable theorem producing infinitely many primes of the requested form, even after allowing the exponent \(a\) to vary.
+
+The source audit covers the eight requested directions.
+Result	Main obstacle to transfer
+Friedlander–Iwaniec, 1998	Fixing a coordinate destroys the available two-variable average.
+Heath-Brown, 2001	The cubic norm theorem does not impose a fixed coordinate and a prime remaining coordinate.
+Fouvry–Iwaniec, 1997	A prime coordinate is available, but the other coordinate cannot simply be fixed to 1.
+Heath-Brown–Li, 2015	The \(P_2\) alternative remains.
+Maynard, 2019 version	Digit restrictions do not enforce primality of the shifted quotient.
+Bourgain, 2013	Prescribing binary positions can control the valuation but leaves the quotient's primality unresolved.
+Xylouris, 2009	Divisibility by \(2^a q\) leaves an uncontrolled multiplier.
+Runbo Li, 2025	The stated large-prime-factor result leaves a cofactor that need not be a power of two.
+The last comparison uses the [2025 preprint's stated exponent \(0.679\)](https://arxiv.org/abs/2508.18285). I checked its abstract, without independently auditing its proof.
+
+Source limitations: The Heath-Brown cubic paper and the Fouvry–Iwaniec paper were accessible through indexed original-paper excerpts, but their full PDFs did not open successfully. The package records these limitations explicitly.
+6. Task F — Full barriers
+PROVED conditional on a separate uniform growing-tuple Hardy–Littlewood hypothesis.
+
+The package gives a complete conditional deduction of
+\[
+\boxed{
+B(X)=X\exp\left(
+-\left(\frac14+o(1)\right)(\log\log X)^2
+\right).
+}
+\]
+[Read the full conditional proof]
+
+The hypothesis specifies the required progression lengths, local factors, prescribed divisors and uniform upper bounds for the remaining violations.
+
+PROVED: The matching upper exponent is unconditional by the weighted Bonferroni argument included there.
+
+OPEN: I cannot obtain this full-barrier conclusion from BI alone. Exactness at shift 2 on either accepted population still leaves the middle tolerances. I therefore cannot identify BI as a sufficient hypothesis for the original problem.
+7. Execution and regression checks
+VERIFIED: I executed the following scripts.
+Script	Result
+replay.py	X and V regenerated byte-identically
+check.py	Both refined margins and bilinear slack inequalities passed
+regression.py	Independent prime-product enumeration and rational simplex enclosures
+paired.py	Independent shifted prime and semiprime counts
+package.py	ZIP integrity and byte-for-byte contents verified
+The scripts use the Python standard library. The certificate calculations use exact rational and integer arithmetic.
+Independent normalization test
+VERIFIED: With primality imposed on \(2s+1\), the independent test found 46,741 prime pairs and the following semiprime counts.
+Moving roughness cut	Semiprimes	Observed ratio to prime pairs	Asymptotic model
+0.096	103,067	2.2051	2.2425
+0.36	26,458	0.5661	0.5754
+0.45	9,061	0.1939	0.2007
+The final column is HEURISTIC for these finite prime-filtered counts. The regression supports the normalization, without establishing the bilinear hypothesis.
+
+I did not independently repeat your Walsh tests, residue chi-square tests, billion-scale barrier statistics, all twelve Round 6b schedules or the earlier external reviews.
+Final assessment
+Claim	Status
+H4 cannot charge exact shift 2	PROVED
+Arbitrary exact AP information defeats universal blindness	PROVED
+Selberg witnesses on the actual graded support	PROVED conditional on additional cancellation
+Refined semiprime size alternative on both accepted populations	PROVED conditional on GRH
+Exact shift 2 under the explicit BI estimate	PROVED conditional on GRH + BI
+Power-of-two shares proportional to \(2^{-a}\)	HEURISTIC
+Exact shift 2 under GRH alone	OPEN
+Full exponent under the specified growing-tuple hypothesis	PROVED conditional
+Erdős #413	OPEN
+My recommendation for Round 8: Focus on the one-sided bilinear estimate in §B. It gives a specific numerical target, a specified coefficient structure and explicit factor ranges. The most useful next question is whether divisor switching and dispersion can remove a substantial portion of that range while keeping the aggregate error below the certified slack

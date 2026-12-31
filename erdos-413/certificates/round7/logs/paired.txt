@@ -1,0 +1,4 @@
+n=0 mod12 prime pair count 46741
+12/125 semis 103067 ratio ppm 2205066 asymptotic model upper ppm 2242482
+9/25 semis 26458 ratio ppm 566055 asymptotic model upper ppm 575365
+9/20 semis 9061 ratio ppm 193855 asymptotic model upper ppm 200671

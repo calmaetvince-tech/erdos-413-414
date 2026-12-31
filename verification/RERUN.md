@@ -135,3 +135,12 @@ $ python3 solve6.py Q R U T S P old V W X Y Z    # identical to logs/frontier.tx
 $ python3 sensitivity6.py; python3 wall6.py; python3 wall6plus.py   # identical to the shipped logs
 ```
 Certified heads (units 1e-12): V 95157351448, W 94885696802, X 94946706223, Y 88357895286, Z 102753826560, old 59834755671.
+
+## Round 7 (31 December 2026)
+
+```
+$ python3 replay.py       # X and V tables byte-identical (and identical to round 6b)
+$ python3 check.py        # net 1742089630 (X), 1775110547 (V); slack 93468128611, 80526629159 (units 1e-12)
+$ python3 regression.py; python3 paired.py   # logs identical; 46741 prime pairs; a-shares 46741/24132/12586/14003
+```
+build6.py, cert6.py, solve6.py and round6-proof.md are unchanged from round 6b.
