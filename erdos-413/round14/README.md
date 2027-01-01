@@ -1,4 +1,4 @@
-# Round 14 — eps = 1/3 conditional on GRH (refereed once by an AI; proof of the transfer not written out)
+# Round 14 — eps = 1/3 conditional on GRH (full written proof in proof14.md; three AI referee reports; not read by a mathematician)
 
 Claude alone, 1 January 2027. Status: **certificate computed exactly; the proof is a transplant of Theorems G/G′
 to the sequence p+1 that is described here but not written out line by line.** Treat as a claim awaiting review.
@@ -43,3 +43,12 @@ modulus W·(assigned primes) are taken from the unconditional proof and from the
 
 To become a theorem it needs a written proof: population of round 5 sec. 1–2 without the Chen head, C2/C3 restated with phi,
 Lemma 1 with sum u <= 2, the repaired tail, the far range, explicit a_k.
+
+## Written proof (added later on 1 January 2027)
+
+`proof14.md` — complete line-by-line proof (written by an AI agent): GRH transfer lemma and remainders, population lower bound,
+entropy count (exponent 1/4, explicit a_k), pointwise inequality with constant 2, Selberg bound with forced divisor, charge table,
+tails, far range. Refereed by two further AI agents: `verification/review-round14-proof-analytic.md` (sections 1–3, 6, 7) and
+`verification/review-round14-proof-charges.md` (sections 4–5, scripts). Neither found a mathematical error; editorial fixes are listed
+in the note at the top of proof14.md. `certificates/check_extra_round14.py` asserts 79 small inequalities exactly.
+Reproduce: `cd erdos-413/certificates && python3 cert_eps_grh.py && python3 check_extra_round14.py`.
