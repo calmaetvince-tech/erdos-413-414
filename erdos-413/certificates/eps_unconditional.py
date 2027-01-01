@@ -1,3 +1,5 @@
+# Refereed in round 11 (verification/review-round11-eps-quarter.md): all table entries recomputed independently in floating point.
+# Run without -O. A lower-reserve variant is eps_quarter_low.py. Corollary of Theorems G/G', same caveats.
 # Barriers for eps*omega read off the unconditional certificate cert_graded.py (run from this folder; importing it takes a minute or two).
 # n is a barrier for eps*omega iff omega(n-k) <= k/eps for all 1 <= k < n.  Profile c_k = floor(M k) - k, M = 1/eps, capped by the table.
 # Written by Claude on 31 December 2026 as a new reading of an existing table. NOT independently reviewed:
