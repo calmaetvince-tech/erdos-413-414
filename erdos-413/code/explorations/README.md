@@ -163,3 +163,13 @@ Same two classes (20,000 each). The 191 blind features give 49.5%. Adding one fe
 Euler's criterion on p = 2s+1: 49.5%; one modular squaring: 49.5%; 20 squarings: 49.5%; 39 of about 40 squarings
 (low bit of 2^((s-1)/2) mod s): 49.3%; the complete Fermat test 2^(s-1) ≡ 1 (mod s): 100.0%.
 All or nothing: the information appears only when the whole modular exponentiation is carried out and compared exactly.
+
+## The tolerance ladder (1 January 2027) — `tolerance_ladder.py`
+
+n with omega(n-k) <= k + c for all k. Counts up to 10^8: c = 0: 200,202; c = 1: 11,327,992; c = 2: 53,107,075; c = 3: 87,444,101;
+c = 4: 98,347,136. Share with n-1 prime: 1.000 (c = 0), 0.169 (c = 1). At this size almost every n passes for c = 4; the theorems
+are asymptotic, where the typical omega tends to infinity and all these sets become sparse.
+Status: c = 4 is proved unconditionally (tolerance-4 theorem, round 1); c = 1, 2, 3 are open but need no primality at n-2
+(for c = 1: omega(n-1) <= 2 and omega(n-2) <= 3, which Chen-type information allows), so they are not parity problems;
+c = 0 is Erdős's question and is. A "shifted barrier on average over h" is NOT a useful intermediate: the rule itself pins the
+constraint omega(n-2) <= 2 at distance 2, so moving the "2 × prime" elsewhere does not produce a barrier-like object.
