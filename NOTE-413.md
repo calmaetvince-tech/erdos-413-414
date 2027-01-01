@@ -29,6 +29,9 @@ statement on a sparse set. A heuristic linear-programming model suggests that ca
 p ≡ 1 (mod 2d), for d up to about X^(1/4), would suffice on that population (`erdos-413/code/explorations/parity_level_lp.py`).
 This is a model, not a theorem.
 
+A floating-point search over block schedules (`erdos-413/round16`, scouting only) indicates that the same method cannot give
+omega(n-k) <= k + 3 for all k: the two nearest shifts alone cost more than the whole budget.
+
 **Known weak points.** All proofs are asymptotic with no explicit threshold. Referee reports are by AI instances
 (`verification/`, 28 reports; one earlier round was found fatally wrong by them and withdrawn). Three classical theorems in
 round 15 are cited from memory. Sections labelled "model", "diagnostic" or "scouting" are not refereed at all.
