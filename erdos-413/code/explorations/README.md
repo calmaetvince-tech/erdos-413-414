@@ -80,3 +80,23 @@ lacks at n-2 (a Chowla-type statement for shifted primes). Measurement only. Lit
 conjecture (Wang–Yi, arXiv:2609.14492); Lü–Wang–Wu (arXiv:2610.20242, preprint, Nov 2026) announce an unconditional proof of
 sum_{p<=x} mu(p+2) = o(pi(x)). That is qualitative (no uniformity in residue classes), so it does not give what the sieve at n-2
 would need (the same cancellation for p ≡ 1 mod d, uniformly for d up to a power of x), but it is the first crack in this wall.
+
+## How much parity information would be enough? (1 January 2027) — `parity_level_lp.py`
+
+A "partial identification" linear programme (heuristic model, not a theorem). Unknown: a non-negative measure on the
+factorisation types of s = (n-2)/2 (all prime factors >= X^0.1, exponents on a grid). Known exactly: the ordinary divisor
+statistics for d <= X^0.5 (what GRH gives) and, as the hypothetical new input, the parity-twisted statistics
+sum lambda(s)·[d | s] for d <= X^theta, both set to their Hardy–Littlewood values. Output: the largest composite mass compatible
+with the data, relative to the truth (the certificate of round 7 needs a ratio <= 1.119), and the least possible prime mass (truth 0.5).
+
+| parity level theta | none | 0 (global only) | 0.10 | 0.20 | 0.24 | 0.26 | 0.30 | 0.40 | 0.50 |
+|---|---|---|---|---|---|---|---|---|---|
+| ratio, grid 50 | 1.201 | 1.201 | 1.201 | 1.129 | 1.106 | 1.091 | 1.064 | 1.019 | 1.002 |
+| ratio, grid 60 | 1.219 | 1.219 | 1.219 | 1.141 | 1.124 | 1.114 | 1.078 | 1.032 | 1.015 |
+| min prime mass (grid 60) | 0 | 0 | 0 | 0.188 | 0.236 | 0.263 | 0.353 | 0.469 | 0.500 |
+
+Reading: without parity data the model reproduces the parity witness (1.20 = 2.73/2.27). A global parity statement alone
+(theta = 0) changes nothing, and nothing happens below theta = 0.1 (no divisors exist there because s is rough). From
+theta ≈ 0.2 primes are forced; the 1.119 needed by round 7 is reached at theta ≈ 0.22–0.26. So the measurable target is:
+**cancellation of lambda((p-1)/(2d)) over primes p ≡ 1 (mod 2d), on the population, for d up to about X^(1/4)**,
+with errors small compared with the population. Idealisations: exact equalities, exact roughness, coarse grid.
