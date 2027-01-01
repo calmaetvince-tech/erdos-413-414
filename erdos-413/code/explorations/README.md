@@ -59,3 +59,14 @@ erdosproblems.com/413 also asks for an eps > 0 with infinitely many n such that 
 - Theorem R' (exact from shift 5, unconditional) is an explicit instance of Lau's second statement with C = 5.
 
 Where parity enters: for eps <= 1/2 no primality is required (omega(n-1) <= 2 is allowed); for 1/2 < eps <= 2/3 one needs n-1 prime and omega(n-2) <= 3, which a Chen-type argument can give; for eps > 2/3 one needs omega(n-2) <= 2, which is the parity barrier. So eps = 2/3 is the natural limit of sieve methods for this question, and eps = 1/2 the natural limit without any Chen-type input.
+
+## Are failures at different shifts independent? (1 January 2027, measurement)
+
+`indep_om.c` (writes `om.bin`) and `indep_an.py`: the 2,000,535 integers n = 60060 m <= 6.006*10^11 with n-1 prime; omega(n-k) for k = 2..22 (sieve, spot-checked against direct factoring). "Failure" at shift k is the proxy event omega(n-k) >= t_k with t_k the smallest threshold of frequency at most the target. At this height the real failure events of the theorems never occur, so this only tests the dependence structure.
+
+| regime | sum of the 20 risks | union bound 1 - sum | product of (1 - p_k) | actual frequency of "no failure" | pairwise ratio P(both)/(p_j p_k), mean [min, max] |
+| --- | ---: | ---: | ---: | ---: | --- |
+| rare | 0.128 | 0.872 | 0.8794 | 0.8772 | 0.69 [0.27, 2.83] |
+| common | 1.496 | -0.496 | 0.2109 | 0.1839 | 0.91 [0.85, 1.46] |
+
+With the extra condition omega(n-2) <= 3 the numbers are 0.132 / 0.868 / 0.8763 / 0.8739 and 1.519 / -0.519 / 0.2058 / 0.1788. Reading: the events are close to independent with a mild negative association (joint failures 10-30% rarer than the product), so the survival frequency is about 87% of the product when the union bound is already negative. All certificates in this repository use the union bound.
