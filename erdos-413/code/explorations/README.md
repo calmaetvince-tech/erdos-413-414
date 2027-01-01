@@ -137,3 +137,12 @@ neural net. Test accuracy on 20,000 held-out numbers (chance 50%, one s.d. 0.35%
 while the net memorises the training set (up to 99.8%). Control: the same net learns a visible XOR of three symbols to 100%.
 A first run had 60% for the trees: a leak (factors a below the feature primes give symbol 0, i.e. divisibility); fixed by a > 1000.
 Reading: periodic partial parities carry no information about the total parity on rough numbers, as the theory predicts.
+
+## Sign triplets around n ("structure invariants") (1 January 2027) — `sign_triplets.py`
+
+1,270,582 primes p < 2·10^7. Target: lambda((p-1)/2). Partners: lambda at p+1, (p+1)/2, p±2, p±3, p±4, p-6, 2p±1, 2p+3.
+298 products of the target with one, two or three partner signs: largest |z| = 3.25, median 0.70 (chance: about 3.3 and 0.67).
+On the sifted set ((p-1)/2 with no prime factor <= 50): 56,025 primes against 56,031-ish decoys (55,031 products of two primes);
+298 tests whether a sign or a product of two or three signs differs between the two classes: largest |z| = 2.94, median 0.82.
+Nothing. Unlike crystallography, where atomicity makes sign triplets biased, no coupling between the hidden sign and
+neighbouring signs is visible; this is what Chowla-type independence predicts.
