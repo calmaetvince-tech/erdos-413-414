@@ -116,3 +116,14 @@ Reading: neither the union bound (1 step) nor the head (1 step) nor even the fac
 cause. About 10 of the 16 are forced by the population itself: with roughness X^(1/4129) a neighbour typically has 8–10 large prime
 factors. Lowering the tolerance substantially needs a rougher population at the middle shifts, i.e. more sieve level than the
 Chen head leaves — a budget problem, not a bookkeeping problem.
+
+## Can the Chen head give up level to clean the middle neighbours? (1 January 2027) — `head_vs_level.py`, `head_vs_cleaning_tradeoff.py`
+
+Head constant of the round-8/9 two-band Chen weight (a = 0.072, c = 0.2), recomputed with the repository's own `head8.report`
+at smaller levels D (total level 0.5): D = 0.486: 0.132; 0.480: 0.087; 0.470: 0.002; 0.460: negative. So the head needs at
+least 94% of the level just to stay positive, and the other neighbours can get at most about 6% (today 2.8%).
+Along that short range the roughness only moves from X^(1/4129) to X^(1/1992) (mean number of large prime factors 8.35 → 7.6)
+while the head shrinks from 0.132 to 0.011; the best-case cap (model-true charges) goes 12, 12, 12, 13, 14. No gain.
+(The band parameters were not re-optimised for each D; heads at D < 0.486 are for the fixed weight.)
+Reading: with a Chen-type head at level 1/2 the tolerance of the middle neighbours cannot be removed by re-splitting the level.
+It needs level beyond 1/2, or a head that does not cost a linear sieve on n-2.
