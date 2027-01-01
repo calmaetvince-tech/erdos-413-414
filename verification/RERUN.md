@@ -158,3 +158,7 @@ All ten logs identical to the shipped ones. Heads: X 0.132250880654, V 0.1325668
 ## Round 9 (31 December 2026)
 
 README command list run in order (charge9.py for all eleven schedules takes about 25 s, audit9.py 30 s). d9_*.json (11) and f9_*.json (11) byte-identical to the shipped ones; 17 logs identical (classical, regressions, audit, joint, solverA, head, bands, types, final, solver, sensitivity, oldwall, wall, sharpwall, separation). The files a9_P/V/X.json in Codex's package are not read or written by any program and were not copied.
+
+## Round 10 (1 January 2027)
+
+Needs numba. `dp10.py` for the eleven schedules (about one minute), `fine10.py W Y V`, `fine10.py P Q`, `extra10.py`: cost_*.json (11), fine_*.json (5), extra_*.json (2) byte-identical to the shipped ones. `front10.py`, `solver10.py`, `deficit10.py`, `wall10.py`, `toy10.py`, both fine runs and `extra10.py`: logs identical. `test10.py` exit 0.

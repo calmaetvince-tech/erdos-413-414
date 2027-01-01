@@ -1,0 +1,4 @@
+rigorous deficit lower 16 194999690056 P (4, 0, 4, 12)
+deficit upper 194999690067
+rigorous deficit lower 17 36768053160 P (0, 0, 5, 3)
+deficit upper 36768053171

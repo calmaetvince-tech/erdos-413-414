@@ -1,0 +1,6 @@
+3000 multisets, 500 brute-force cut searches passed
+[(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 0, 1, 1), (0, 0, 0, 0, 0, 0)]
+base all node action counts Counter({1: 2558839, 0: 1429100, 3: 186025, 2: 65577})
+schedule X beta upper 13979287757 loss 871/2500000 E 2500000/2499129
+grid 1000 X slot0 h20 7110662462
+grid 2000 X slot0 h20 7011794285

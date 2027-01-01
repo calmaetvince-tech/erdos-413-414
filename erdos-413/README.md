@@ -238,6 +238,28 @@ Checked here: every script re-run (22 tables byte-identical, 17 logs identical).
 
 Caveats: as before (asymptotic, GRH, AI-written and AI-reviewed, inherited lemmas from rounds 5–8); with the split-band weight the pointwise weight inequality holds only for large $X$ (four exceptional types disappear above about $10^{15}$); the second shift is untouched.
 
+## 3j. Round 10: optimal recursive policy and a wall for the recursive method
+
+**Conditional on GRH for Dirichlet L-functions**; head unchanged from round 9.
+
+The recursive witness of round 9 is valid for any deterministic choice of action at each node (remaining reserve, exponent already marked). Round 10 computes the cost-minimising policy by backward induction over a finite menu (mark 1, 2 or 3 further primes with any grid cutoff, or stop), extends the recursion to reserve 46 (no fallback to the old charge, no convexity repair), and uses grids of 2000, 4000 and 8000 cells. At the reference cell the certified cost goes from 0.007309 to 0.007012 (true cost of the new policy about 0.006920).
+
+| $C$ | $K_0$ | certified margin | comment |
+| ---: | ---: | ---: | --- |
+| 16 | 19 | 0.028188 | recommended main row |
+| 15 | 21 | 0.032514 | |
+| 21 | 18 | 0.013581 | exactness from 18 |
+| 20 | 18 | 0.007123 | moderate |
+| 15 | 20 | 0.000336 | thin; needs the 4000-cell table |
+| 14 | 29 | 0.000228 | thin; needs the 8000-cell table |
+| graded, total 190 | (shifts 3–21) | 0.001074 | thin; the 191 profile has margin 0.0064 |
+
+In these tables no row passes with $K_0\le17$: with cap 46 the shortfall is 0.0368 at 17 and 0.195 at 16.
+
+**Wall for the recursive family (unconditional, method-specific).** For certificates whose charges are recursive witnesses with nonnegative kernels depending only on the marked exponents (any order, any depth; this contains everything round 10 optimises over), with the pair-weight heads and a block budget below level 1/2, exactness from shift 10 or earlier is impossible. The proof tests an arbitrary witness against independent logarithmically distributed exponents and bounds all depths at once. So $11\le K_0^{\rm opt}\le18$ for this family. Reviewer's scope note, not yet in Codex's text: the wall assumes the witness is at least 1 on every sub-tuple of marks with total at most 1; witnesses exploiting "exponents sum to exactly 1", joint or signed charges are outside.
+
+Checked here: all scripts re-run (11 base, 5 fine and 2 extra tables byte-identical; 8 logs identical). Review agent 1 proved the validity of each action from scratch, evaluated the stored policies exactly on 8,200 exponent multisets (no violation), re-implemented the integer enclosure independently (all 18 tables reproduced exactly; integers only, normalisation applied once) and estimated the true cost by Monte Carlo in all 4,278 table cells (certified value never below; ratio 1.002–1.066 on the cells sampled at high precision). Review agent 2 checked the wall proof step by step, reproduced its numbers, compared 4,902 certified cells with the wall (smallest ratio 1.33), searched 400 finite toy problems by linear programming for a counterexample (none; the bound is attained), and recomputed the frontier with unrestricted assignment. One packaging defect: `regress10.py --rebuild` needs `r6_X.json` and `r6_V.json`, which Codex's archive omits (they are in `certificates/round9`).
+
 ## 4. What is open
 
 - **Tolerance 3 (uniform).** Open in general; excluded for one family of schedules by Theorem D (section 3b). An earlier "impossible within this family" argument was **withdrawn** by Codex (wrong formula in a Jensen step). What survives is narrower: with the roughness cutoff fixed at $X^{1/36}$, the first two shifts alone cost more than 1.00489 (`certificates/cert_first_two_shifts.py`), so the present parameters cannot reach tolerance 3; other allocations of the roughness exponents are not excluded. Note that `cert_tolerance4.py` still contains three final assertions about the withdrawn obstruction; they are true as arithmetic but the argument they served is withdrawn.

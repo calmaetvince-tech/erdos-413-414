@@ -1,0 +1,28 @@
+schedule P beta upper 14957021812 loss 2911/10000000 E 10000000/9997089
+P base OK 9
+P fine OK 5
+schedule Q beta upper 14958951651 loss 313/1250000 E 1250000/1249687
+Q base OK 8
+Q fine OK 5
+schedule R beta upper 14956801400 loss 617/2000000 E 2000000/1999383
+R base OK 8
+schedule S beta upper 14958494446 loss 41/625000 E 625000/624959
+S base OK 9
+schedule T beta upper 14956977376 loss 1317/10000000 E 10000000/9998683
+T base OK 9
+schedule U beta upper 14959144784 loss 33/312500 E 312500/312467
+U base OK 7
+schedule V beta upper 13979380152 loss 1559/5000000 E 5000000/4998441
+V base OK 9
+V fine OK 5
+schedule W beta upper 13979716877 loss 359/1000000 E 1000000/999641
+W base OK 9
+W fine OK 5
+schedule X beta upper 13979287757 loss 871/2500000 E 2500000/2499129
+X base OK 11
+schedule Y beta upper 14979393933 loss 2331/10000000 E 10000000/9997669
+Y base OK 7
+Y fine OK 5
+schedule Z beta upper 12979198043 loss 2359/10000000 E 10000000/9997641
+Z base OK 7
+fine counts Counter({1: 736555, 0: 668930})
