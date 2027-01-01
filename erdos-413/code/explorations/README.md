@@ -156,3 +156,10 @@ their products with (a/b), and the cross-term symbol ((xv-yu)/b) of Burde's quar
 Two apparent signals, cos(4·angle a) and cos(8·angle a) at z = -4 and -5, appear identically in the control (-3.7, -6.4): an
 artefact of the sampling (the smaller factor is drawn log-uniformly, so small primes a repeat many times and the z-scores of
 functions of a alone are inflated). Nothing distinguishes decoys with 2ab+1 prime from arbitrary products.
+
+## What single extra feature covers the gap? (1 January 2027) — `what_covers_the_gap.py`
+
+Same two classes (20,000 each). The 191 blind features give 49.5%. Adding one feature at a time (logistic regression):
+Euler's criterion on p = 2s+1: 49.5%; one modular squaring: 49.5%; 20 squarings: 49.5%; 39 of about 40 squarings
+(low bit of 2^((s-1)/2) mod s): 49.3%; the complete Fermat test 2^(s-1) ≡ 1 (mod s): 100.0%.
+All or nothing: the information appears only when the whole modular exponentiation is carried out and compared exactly.
