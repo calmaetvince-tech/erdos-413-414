@@ -76,4 +76,7 @@ With the extra condition omega(n-2) <= 3 the numbers are 0.132 / 0.868 / 0.8763 
 S(x) = sum over odd primes p <= x of lambda((p-1)/2), lambda = (-1)^Omega. Measured: S = 20, -131, 159, 568, 3373 at
 x = 1e4, 1e5, 1e6, 1e7, 5e7 (S / sqrt(pi(x)) = 0.57, -1.34, 0.57, 0.70, 1.95): square-root cancellation, like a fair coin.
 The statement S(x) = o(pi(x)), with uniformity in residue classes, is the "second, summable equation" that the sieve
-lacks at n-2 (a Chowla-type statement for shifted primes). Measurement only; as far as we know the statement is open.
+lacks at n-2 (a Chowla-type statement for shifted primes). Measurement only. Literature (checked 1 Jan 2027, abstracts/summaries only): for lambda(p+1) the statement is called a folklore
+conjecture (Wang–Yi, arXiv:2609.14492); Lü–Wang–Wu (arXiv:2610.20242, preprint, Nov 2026) announce an unconditional proof of
+sum_{p<=x} mu(p+2) = o(pi(x)). That is qualitative (no uniformity in residue classes), so it does not give what the sieve at n-2
+would need (the same cancellation for p ≡ 1 mod d, uniformly for d up to a power of x), but it is the first crack in this wall.
