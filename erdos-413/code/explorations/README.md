@@ -100,3 +100,19 @@ Reading: without parity data the model reproduces the parity witness (1.20 = 2.7
 theta ≈ 0.2 primes are forced; the 1.119 needed by round 7 is reached at theta ≈ 0.22–0.26. So the measurable target is:
 **cancellation of lambda((p-1)/(2d)) over primes p ≡ 1 (mod 2d), on the population, for d up to about X^(1/4)**,
 with errors small compared with the population. Idealisations: exact equalities, exact roughness, coarse grid.
+
+## Where does the "tolerance 16" of the GRH rounds come from? (1 January 2027) — `middle_shift_diagnostic.py`
+
+Round 10, schedule W, cap 16, exact from shift 19 (the script reproduces the certificate's own accounting: sum of certified charges
+0.0386 + tail against the head 0.0488 of the population mass 2.749; minimal passing cap 16). Model truth: shift in slot s is
+X^(1/(4129·1.9^s))-rough, number of large prime factors = Poisson(log(1/(36E))) + model law at X^(1/36). Heuristic.
+
+- Mean number of large prime factors of a neighbour in slots 0..3: 8.35, 9.0, 9.64, 10.28. The population is barely cleaned,
+  because the Chen head uses almost the whole level (0.486 of 0.5).
+- Certified charges are 16–23 times the model failure probabilities at the reserves actually used (deep tail).
+- Yet the minimal cap would be: 16 (certified) → 12 (model-true charges, same head) → 11 (and the true prime share 0.171 instead
+  of the certified head 0.0488) → 10 (and product instead of sum).
+Reading: neither the union bound (1 step) nor the head (1 step) nor even the factor-20 loss in the charges (4 steps) is the main
+cause. About 10 of the 16 are forced by the population itself: with roughness X^(1/4129) a neighbour typically has 8–10 large prime
+factors. Lowering the tolerance substantially needs a rougher population at the middle shifts, i.e. more sieve level than the
+Chen head leaves — a budget problem, not a bookkeeping problem.
