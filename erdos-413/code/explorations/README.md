@@ -146,3 +146,13 @@ On the sifted set ((p-1)/2 with no prime factor <= 50): 56,025 primes against 56
 298 tests whether a sign or a product of two or three signs differs between the two classes: largest |z| = 2.94, median 0.82.
 Nothing. Unlike crystallography, where atomicity makes sign triplets biased, no coupling between the hidden sign and
 neighbouring signs is visible; this is what Chowla-type independence predicts.
+
+## The symbol between the two factors of a decoy, and two-square angles (1 January 2027) — `redei_symbol_and_angles.py`
+
+150,000 decoys s = ab (a < b primes > 1000, s near 10^12) with 2ab+1 prime, and 150,000 control products without that condition.
+Legendre symbol (a/b): mean +0.0007 (z = 0.27) for decoys, -0.0009 (z = -0.35) for the control; no tilt, also not within a mod 4.
+For a, b ≡ 1 (mod 4) (37,551 pairs): angles of the vectors (x,y), (u,v) with a = x²+y², b = u²+v², angle differences and sums,
+their products with (a/b), and the cross-term symbol ((xv-yu)/b) of Burde's quartic law: 19 tests, median |z| 0.65.
+Two apparent signals, cos(4·angle a) and cos(8·angle a) at z = -4 and -5, appear identically in the control (-3.7, -6.4): an
+artefact of the sampling (the smaller factor is drawn log-uniformly, so small primes a repeat many times and the z-scores of
+functions of a alone are inflated). Nothing distinguishes decoys with 2ab+1 prime from arbitrary products.
