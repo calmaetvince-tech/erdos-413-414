@@ -1,4 +1,4 @@
-# Round 15 — GRH can be replaced by a zero-free half-plane (deduction refereed once by an AI; NOT a written proof)
+# Round 15 — GRH can be replaced by a zero-free half-plane (written proof in proof15.md; two AI referee reports; not read by a mathematician)
 
 Claude, 1 January 2027. Referee report: `verification/review-round15-quasi-grh-transfer.md` (verdict: sound with fixes).
 
@@ -21,5 +21,10 @@ integers n <= X with n-1 prime and omega(n-k) <= 3k for all 2 <= k < n (eps = 1/
   Lemma 2.2 has to be replaced by an aggregated transfer (total remainder <= 2·max_D c(D)·sum_D max |E(y; WD, a)| with
   multiplicity c(D) <= exp(O(L^5 log L)) = X^(o(1))). With that the total remainder is again X^(0.999+o(1)) = o(population).
 
-**Not done.** The aggregated transfer lemma is described, not written line by line; rounds 5–10 (Chen head, switched product
+**Written proof (added later the same day).** `proof15.md` proves Lemma A, Lemma B, the aggregated transfer lemma T and the
+multiplicity bounds M1–M3 line by line. A fresh referee (`verification/review-round15-proof.md`) found it sound, with two cosmetic
+remarks (write 2 <= y <= x in Lemma B; make two implicit facts explicit in Lemma M3). The three classical theorems (explicit
+formula, zero counting, Vaughan's large sieve inequality) are cited from memory, not re-checked against the books.
+
+**Not done.** Rounds 5–10 (Chen head, switched product
 sequence) are not checked; and everything rests on an unexamined external claim.
