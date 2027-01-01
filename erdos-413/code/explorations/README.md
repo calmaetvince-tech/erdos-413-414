@@ -70,3 +70,10 @@ Where parity enters: for eps <= 1/2 no primality is required (omega(n-1) <= 2 is
 | common | 1.496 | -0.496 | 0.2109 | 0.1839 | 0.91 [0.85, 1.46] |
 
 With the extra condition omega(n-2) <= 3 the numbers are 0.132 / 0.868 / 0.8763 / 0.8739 and 1.519 / -0.519 / 0.2058 / 0.1788. Reading: the events are close to independent with a mild negative association (joint failures 10-30% rarer than the product), so the survival frequency is about 87% of the product when the union bound is already negative. All certificates in this repository use the union bound.
+
+## Parity along shifted primes (1 January 2027) — `chowla_shifted_primes.py`
+
+S(x) = sum over odd primes p <= x of lambda((p-1)/2), lambda = (-1)^Omega. Measured: S = 20, -131, 159, 568, 3373 at
+x = 1e4, 1e5, 1e6, 1e7, 5e7 (S / sqrt(pi(x)) = 0.57, -1.34, 0.57, 0.70, 1.95): square-root cancellation, like a fair coin.
+The statement S(x) = o(pi(x)), with uniformity in residue classes, is the "second, summable equation" that the sieve
+lacks at n-2 (a Chowla-type statement for shifted primes). Measurement only; as far as we know the statement is open.
