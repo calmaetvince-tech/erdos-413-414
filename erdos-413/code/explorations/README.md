@@ -127,3 +127,13 @@ while the head shrinks from 0.132 to 0.011; the best-case cap (model-true charge
 (The band parameters were not re-optimised for each D; heads at D < 0.486 are for the fixed weight.)
 Reading: with a Chen-type head at level 1/2 the tolerance of the middle neighbours cannot be removed by re-splitting the level.
 It needs level beyond 1/2, or a head that does not cost a linear sieve on n-2.
+
+## Many partial XORs, embedded and fed to learners (1 January 2027) — `partial_xor_learning.py`
+
+40,000 primes s and 40,000 products s = ab of two primes (a, b > 1000), all with 2s+1 prime, s in [10^12, 2·10^12].
+Features: the 41 bits of s, and 150 "partial XORs" = Legendre symbols (s/l) for the first 150 odd primes l (each is the parity of
+the number of prime factors of s that are non-residues mod l). Learners: logistic regression, gradient-boosted trees, a 2×128
+neural net. Test accuracy on 20,000 held-out numbers (chance 50%, one s.d. 0.35%): between 49.0% and 50.1% in all nine runs,
+while the net memorises the training set (up to 99.8%). Control: the same net learns a visible XOR of three symbols to 100%.
+A first run had 60% for the trees: a leak (factors a below the feature primes give symbol 0, i.e. divisibility); fixed by a > 1000.
+Reading: periodic partial parities carry no information about the total parity on rough numbers, as the theory predicts.
