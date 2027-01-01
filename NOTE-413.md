@@ -5,12 +5,17 @@ instances and by exact-arithmetic scripts. **No mathematician has read it.** It 
 claim of priority. Repository: https://github.com/calmaetvince-tech/erdos-413-414
 
 **Problem.** n is a barrier for omega if m + omega(m) <= n for all m < n. Second question: is there eps > 0 with infinitely
-many n such that m + eps·omega(m) <= n for all m < n? The problem page credits Lau (arXiv:2604.15042) with a positive answer;
-we did not find an explicit eps or a count there (we read the abstract and summaries, not the paper line by line).
+many n such that m + eps·omega(m) <= n for all m < n? The problem page credits Lau (arXiv:2604.15042) with a positive answer:
+his Theorem 1.3 gives omega(n-k) <= C log k for infinitely many n (unspecified C) and his Corollary 1.5 gives omega(n-k) <= k
+for all k >= k_0 (unspecified k_0). As far as we could see (summaries of the paper, not a line-by-line read) no numerical eps,
+k_0 or count up to X is stated there.
 
 **1. Unconditional: eps = 1/4.** At least X·exp(-(1/4+o(1))(log log X)^2) integers n <= X satisfy omega(n-k) <= 4k for all
 1 <= k < n. Block sieve lower bound for a sparse population plus Selberg upper-bound charges for each shift; an exact-arithmetic
 certificate (total 0.606 < 1). Files: `erdos-413/round11`, `erdos-413/certificates/eps_unconditional.py`.
+
+**1b. Unconditional: k_0 = 5.** At least X·exp(-(1/4+o(1))(log log X)^2) integers n <= X satisfy omega(n-k) <= k for all
+5 <= k < n (and omega(n-k) <= k + 12 for k <= 4). By Codex, refereed by AI agents in an earlier round; see `erdos-413/README.md`.
 
 **2. Conditional: eps = 1/3.** Assume GRH for Dirichlet L-functions. Then at least X·exp(-(1/4+o(1))(log log X)^2) integers
 n <= X have n-1 prime and omega(n-k) <= 3k for all 2 <= k < n. Certificate total 0.915 < 1; written proof
