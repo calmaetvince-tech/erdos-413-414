@@ -51,3 +51,15 @@ with omega(P-1) <= 2.
 (2.27 in the range X^0.100 < least prime factor < X^0.480). Needed: an upper bound 2.54 for that composite mass, i.e. within 12% of
 the predicted 2.27. The parity witness has 2.73 there, so any proof must be parity-sensitive: a Type II estimate for primes of the
 form 2mv+1 with m, v prime on our population. No such estimate is known for unmarked variables.
+
+# Reading note 3: averaged results (Lichtman 2020/22; Lichtman–Teräväinen arXiv:2111.08912) and the "average over d" idea
+
+Read 1 January 2027 via a summarising fetch (Lichtman–Teräväinen) and search snippets (Lichtman). Averaging there is over the
+SHIFT h <= H, with H as small as a power of log X; nothing is averaged over moduli or dilations.
+
+Does the requirement of `parity_level_lp.py` (cancellation of lambda((p-1)/(2d)) over p ≡ 1 mod 2d for all d <= X^(1/4)) contain a
+genuinely new averaging variable? No: since lambda is completely multiplicative, sum_d c_d sum_{p ≡ 1 (2d)} lambda((p-1)/(2d))
+= sum_p lambda((p-1)/2) * sum_{d | (p-1)/2} c_d lambda(d). It is ONE sum over primes of lambda(p-1) times a divisor weight.
+So the target is: the Lü–Wang–Wu / OpenAI theorem with a weight w(p-1) = sum_{d | p-1, d <= X^(1/4)} c_d (a sieve weight on prime
+factors >= X^0.1). What the new method has, as far as we read: multiplicative weights on prime factors of size exp((log X)^0.1..0.4)
+and uniformity in residue classes to moduli up to exp(O((log X)^0.98)) = X^(o(1)). The gap is between exp((log X)^0.98) and X^(1/4).
